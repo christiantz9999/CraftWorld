@@ -1,0 +1,26 @@
+{
+  "name": "CraftWorld",
+  "short_name": "CraftWorld",
+  "description": "Jogo web 3D de blocos com modo criativo e sobrevivência.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#79b5e0",
+  "theme_color": "#79b5e0",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
