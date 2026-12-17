@@ -34,9 +34,14 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="CraftWorld">
-<link rel="icon" href="data:,">
-<!-- PWA hospedado: manifest.webmanifest e icons/icon-192.png + icons/icon-512.png
-     são ligados pelo script (initPwa) só fora da prévia do Muse. -->
+<!-- PWA/APK: manifesto e ícones ligados de forma ESTÁTICA no <head> para o
+     PWABuilder detectar sem executar JavaScript. Na prévia do Muse esses
+     arquivos podem não existir: o navegador só ignora (sem erro fatal).
+     No site publicado (Cloudflare/GitHub Pages) eles ficam na raiz. -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
 <title>CraftWorld — Jogo Web</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -653,7 +658,7 @@
       <button class="mcBtn hidden" id="installBtn">⬇ Instalar app</button>
     </nav>
   </div>
-  <div class="menuVersion" id="versionTag">Versão 1.2.0</div>
+  <div class="menuVersion" id="versionTag">Versão 1.2.1</div>
   <div class="menuCloudStatus" id="menuCloudStatus">☁ Nuvem ativa ✓</div>
 </div>
 
@@ -891,7 +896,7 @@
    ⚠️ NUNCA cole aqui a chave service_role: ela ignora todas as
    proteções do banco. Só a chave publicável/anon pode ficar no jogo.
    ===================================================================== */
-var GAME_VERSION = "1.2.0";
+var GAME_VERSION = "1.2.1";
 window.CRAFTWORLD_CONFIG = {
   supabaseUrl: "https://qzpimeqhmisaopjglusq.supabase.co",
   supabasePublishableKey: "sb_publishable_9n7Ic26lavOXceackZaZbw_69daEX77"
@@ -3583,16 +3588,9 @@ function checkApk(){
   }catch(e){unavailable();}
 }
 function initPwa(){
+  /* manifesto e ícones já estão estáticos no <head> (PWABuilder);
+     aqui só o service worker, e só fora da prévia do Muse */
   if(!isHosted())return; /* na prévia do Muse nada disso roda, e nada quebra */
-  [['manifest','manifest.webmanifest',''],
-   ['apple-touch-icon','icons/icon-192.png','192x192'],
-   ['icon','icons/icon-192.png','192x192'],
-   ['icon','icons/icon-512.png','512x512']].forEach(function(pair){
-    var l=document.createElement('link');
-    l.rel=pair[0];l.href=pair[1];
-    if(pair[2]){l.type='image/png';l.sizes=pair[2];}
-    document.head.appendChild(l);
-  });
   if('serviceWorker' in navigator){
     navigator.serviceWorker.register('sw.js').then(function(reg){
       swRegistration=reg;
