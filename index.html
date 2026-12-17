@@ -361,7 +361,7 @@
   <div class="panel">
     <h1 class="logo">Craft<span class="accent">World</span></h1>
     <p class="tagline">Construa, explore e sobreviva à noite — direto no navegador do celular ou do computador.</p>
-    <div class="versionWrap"><span class="versionTag" id="versionTag">Versão 1.0.2</span></div>
+    <div class="versionWrap"><span class="versionTag" id="versionTag">Versão 1.0.3</span></div>
     <div class="updateBanner hidden" id="updateBanner" role="status">
       <div class="uTitle">🎉 Nova versão disponível!</div>
       <div class="uText" id="updateText">Atualize para jogar com as novidades. Seu mundo salvo não será apagado.</div>
@@ -455,7 +455,7 @@
    CONFIGURAÇÃO DO CRAFTWORLD — é aqui que o Muse mexe nas atualizações
    =====================================================================
    VERSÃO DO JOGO: a cada atualização publicada, troque o número abaixo
-   (ex.: "1.0.2", "1.1.0") E o mesmo número em version.json e no nome do
+   (ex.: "1.0.3", "1.1.0") E o mesmo número em version.json e no nome do
    cache dentro de sw.js. É isso que faz o aviso "Nova versão disponível"
    aparecer para quem já joga.
 
@@ -466,7 +466,7 @@
    ⚠️ NUNCA cole aqui a chave service_role: ela ignora todas as
    proteções do banco. Só a chave publicável/anon pode ficar no jogo.
    ===================================================================== */
-var GAME_VERSION = "1.0.2";
+var GAME_VERSION = "1.0.3";
 window.CRAFTWORLD_CONFIG = {
   supabaseUrl: "",
   supabasePublishableKey: ""
@@ -1518,12 +1518,13 @@ function checkApk(){
 }
 function initPwa(){
   if(!isHosted())return; /* na prévia do Muse nada disso roda, e nada quebra */
-  [['manifest','manifest.webmanifest'],
-   ['apple-touch-icon','icons/icon-192.png'],
-   ['icon','icons/icon-192.png']].forEach(function(pair){
+  [['manifest','manifest.webmanifest',''],
+   ['apple-touch-icon','icons/icon-192.png','192x192'],
+   ['icon','icons/icon-192.png','192x192'],
+   ['icon','icons/icon-512.png','512x512']].forEach(function(pair){
     var l=document.createElement('link');
     l.rel=pair[0];l.href=pair[1];
-    if(pair[0]==='icon'){l.type='image/png';l.sizes='192x192';}
+    if(pair[2]){l.type='image/png';l.sizes=pair[2];}
     document.head.appendChild(l);
   });
   if('serviceWorker' in navigator){
