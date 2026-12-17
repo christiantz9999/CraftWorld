@@ -329,6 +329,91 @@
     background:linear-gradient(180deg,#6f6f6f,#545454);text-shadow:1px 1px 0 rgba(0,0,0,.5)}
   .toggleBtn.on{background:linear-gradient(180deg,#5da83a,#2f7023)}
 
+
+  /* ===== Multiplayer: salas, chat, jogadores ===== */
+  #roomPlate{cursor:pointer;text-align:left;color:#fff;font-family:inherit;pointer-events:auto}
+  #roomPlate:active{background:rgba(255,210,63,.65);color:#231a00}
+  #chatBtn{position:relative}
+  #chatBadge{position:absolute;top:-7px;right:-7px;min-width:19px;height:19px;padding:0 4px;
+    background:#e23b3b;border:2px solid #fff;border-radius:10px;font-size:11px;font-weight:900;
+    line-height:15px;text-align:center;color:#fff}
+  #chatFeed{position:absolute;left:calc(var(--sa-left) + 10px);
+    top:calc(var(--sa-top) + 118px);width:min(440px,calc(var(--stage-w,100vw)*.47));
+    pointer-events:none;z-index:5;display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+  .chatLine{background:rgba(0,0,0,.48);border-left:3px solid rgba(255,210,63,.85);
+    padding:4px 9px;font-size:13px;font-weight:700;line-height:1.4;text-shadow:1px 1px 1px #000;
+    max-width:100%;word-break:break-word;transition:opacity .6s}
+  .chatLine.system{border-left-color:#57b93c;color:#dff5d8}
+  .chatLine .who{color:#ffd23f;font-weight:900}
+  #chatPanel{position:absolute;left:calc(var(--sa-left) + 10px);
+    top:calc(var(--sa-top) + 54px);width:min(470px,calc(var(--stage-w,100vw)*.55));
+    max-height:calc(var(--stage-h,100dvh)*.78);z-index:8;display:flex;flex-direction:column;
+    background:rgba(16,18,16,.92);border:3px solid #000;padding:10px;
+    box-shadow:inset 2px 2px 0 rgba(255,255,255,.2),0 16px 40px rgba(0,0,0,.55);
+    pointer-events:auto}
+  .chatHead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+  .chatHead b{font-size:15px;text-shadow:2px 2px 0 rgba(0,0,0,.55)}
+  .chatHead .mcBtn{width:38px;height:34px;padding:0;margin:0;font-size:15px;flex:0 0 auto}
+  #chatHistory{overflow-y:auto;touch-action:pan-y;min-height:64px;
+    max-height:calc(var(--stage-h,100dvh)*.42);display:flex;flex-direction:column;gap:3px;
+    align-items:flex-start;padding-right:2px}
+  #chatHistory .chatLine{transition:none}
+  .chatForm{display:flex;gap:7px;margin-top:9px}
+  .chatForm .textInput{flex:1 1 auto;min-width:0}
+  .chatForm .mcBtn{width:auto;margin:0;padding:10px 16px;font-size:15px;flex:0 0 auto}
+  .mpNameRow{display:flex;align-items:center;gap:10px;text-align:left;margin-bottom:10px}
+  .mpNameRow label{font-size:13px;font-weight:900;letter-spacing:.04em;white-space:nowrap}
+  .mpNameRow .textInput{flex:1 1 auto;min-width:0}
+  .mpTabs{display:flex;gap:7px;margin-bottom:12px}
+  .mpTabs .tab{flex:1 1 0}
+  .mpGrid{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;text-align:left}
+  .mpGrid .fieldLbl:first-child{margin-top:0}
+  .mpFull{grid-column:1/-1}
+  .mpNote{font-size:12.5px;font-weight:700;color:#cfe3d2;line-height:1.5;margin:9px 0 0;text-align:left}
+  .mpStatus{min-height:20px;font-size:13.5px;font-weight:800;color:#ffd23f;
+    line-height:1.45;margin:10px 0 2px;text-align:center}
+  .mpStatus.err{color:#ff9c9c}
+  .mpStatus.ok{color:#9fe870}
+  #mpCodeInput{text-align:center;font-size:27px;font-weight:900;letter-spacing:.34em;
+    text-transform:uppercase;padding:12px 8px 12px 16px}
+  select.textInput{appearance:auto}
+  .pauseMp{background:rgba(0,0,0,.42);border:2px solid rgba(255,255,255,.25);
+    padding:9px 11px;margin:0 0 12px;text-align:left}
+  .pauseMp .roomRow{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .pauseMp .roomCode{font-size:21px;font-weight:900;letter-spacing:.22em;color:#ffd23f;
+    text-shadow:2px 2px 0 #000;-webkit-user-select:text;user-select:text}
+  .pauseMp .mcBtn{width:auto;margin:0;padding:7px 12px;font-size:13px}
+  .pauseMp .players{font-size:13px;font-weight:700;color:#e6efe2;line-height:1.55;
+    margin-top:6px;max-height:74px;overflow-y:auto;touch-action:pan-y;word-break:break-word}
+  html.landscape-ui #chatFeed{top:calc(var(--sa-top) + 104px)}
+  html.landscape-ui .chatLine{font-size:12.5px;padding:3px 8px}
+  html.landscape-ui #chatPanel{top:calc(var(--sa-top) + 48px)}
+  html.landscape-ui #mpOverlay .panel{padding:12px 16px 10px}
+  html.landscape-ui #mpOverlay .panel h2.title{font-size:22px;margin-bottom:6px}
+  html.landscape-ui #mpOverlay .panel p.sub{display:none}
+  html.landscape-ui .mpNameRow{margin-bottom:8px}
+  html.landscape-ui .mpTabs{margin-bottom:9px}
+  html.landscape-ui #mpCodeInput{font-size:23px;padding:9px 6px 9px 14px}
+  html.landscape-ui .mpStatus{margin-top:7px;min-height:18px;font-size:12.5px}
+
+  /* multiplayer cabendo sem rolagem na horizontal baixa do celular */
+  html.landscape-short #mpOverlay .panel{padding:9px 14px 8px}
+  html.landscape-short #mpOverlay .panel h2.title{font-size:19px;margin-bottom:4px}
+  html.landscape-short .mpNameRow{margin-bottom:6px}
+  html.landscape-short .mpTabs{margin-bottom:7px}
+  html.landscape-short .mpTabs .tab{padding:7px 6px}
+  html.landscape-short #mpOverlay .fieldLbl{margin:4px 0 3px;font-size:11px}
+  html.landscape-short #mpOverlay .modePick button{padding:6px 9px}
+  html.landscape-short #mpOverlay .modePick button small{display:none}
+  html.landscape-short #mpOverlay .mpNote{display:none}
+  html.landscape-short #mpOverlay #mpExistingInfo{display:block;font-size:11.5px;margin-top:5px}
+  html.landscape-short #mpOverlay .mcBtn{padding:8px 12px;margin-bottom:6px;font-size:15px}
+  html.landscape-short .mpStatus{min-height:16px;margin:5px 0 4px;font-size:12px}
+  html.landscape-short #mpCodeInput{font-size:21px;padding:7px 6px 7px 13px}
+  html.stage-narrow .mpGrid{grid-template-columns:1fr}
+  html.stage-narrow #chatPanel{width:calc(var(--stage-w,100vw)*.88)}
+  html.stage-narrow #chatFeed{width:calc(var(--stage-w,100vw)*.72)}
+
   /* ===== Horizontal em tela baixa (palco altura <= 620px) ===== */
   html.landscape-ui{--slot:40px}
   html.landscape-ui .plate{padding:4px 8px;font-size:12px}
@@ -401,6 +486,7 @@
   /* mundos/configurações cabendo na horizontal baixa, sem rolagem */
   html.landscape-ui #worldsOverlay .panel p.sub{display:none}
   html.landscape-ui #worldsOverlay .panel h2.title{font-size:22px;margin-bottom:8px}
+  html.landscape-ui #worldsOverlay.creating #worldsMultiplayerBtn,
   html.landscape-ui #worldsOverlay.creating #worldList,
   html.landscape-ui #worldsOverlay.creating #newWorldBtn{display:none}
   html.landscape-ui .fieldLbl{margin:8px 0 4px;font-size:12px}
@@ -487,12 +573,25 @@
   <div id="topLeft">
     <div class="plate" id="clockPlate"><span id="sunIcon">☀</span> <span id="clockText">Dia 1 · 08:00</span><span id="modeText"></span> <span id="cloudHud" class="hidden" title="Salvamento na nuvem"></span></div>
     <div class="plate hidden" id="coordPlate"></div>
+    <button class="plate hidden" id="roomPlate" title="Toque para copiar o código da sala"></button>
   </div>
   <div id="topRight">
+    <button class="hudBtn hidden" id="chatBtn" aria-label="Abrir chat da sala">💬<span id="chatBadge" class="hidden">0</span></button>
     <button class="hudBtn" id="invBtn" aria-label="Abrir inventário">▦</button>
     <button class="hudBtn" id="pauseBtn" aria-label="Pausar e abrir menu">☰</button>
   </div>
   <div id="toast"></div>
+  <div id="chatFeed" aria-live="polite"></div>
+  <div id="chatPanel" class="hidden">
+    <div class="chatHead"><b id="chatTitle">💬 Chat da sala</b>
+      <button class="mcBtn" id="chatCloseBtn" aria-label="Fechar chat">✕</button></div>
+    <div id="chatHistory"></div>
+    <form class="chatForm" id="chatForm">
+      <input class="textInput" id="chatInput" maxlength="140" placeholder="Escreva para a sala…"
+        autocomplete="off" enterkeyhint="send" aria-label="Mensagem do chat">
+      <button class="mcBtn green" id="chatSendBtn" type="submit">Enviar</button>
+    </form>
+  </div>
   <div id="joyBase" aria-label="Joystick para andar"><div id="joyKnob"></div></div>
   <div id="actions">
     <div class="actRow">
@@ -543,7 +642,10 @@
     <nav class="menuBtns" aria-label="Menu principal">
       <button class="mcBtn green" id="playBtn">▶&nbsp; Jogar</button>
       <button class="mcBtn hidden" id="continueBtn">Continuar mundo salvo</button>
-      <button class="mcBtn" id="menuSettingsBtn">Configurações</button>
+      <div class="menuRow">
+        <button class="mcBtn blue" id="multiplayerBtn">👥 Multiplayer</button>
+        <button class="mcBtn" id="menuSettingsBtn">Configurações</button>
+      </div>
       <div class="menuRow">
         <button class="mcBtn" id="accountBtn">☁ Conta / Nuvem</button>
         <a class="mcBtn blue apkBtn disabled" id="apkBtn" href="/downloads/craftworld.apk" download aria-disabled="true">📱 Verificando APK…</a>
@@ -551,7 +653,7 @@
       <button class="mcBtn hidden" id="installBtn">⬇ Instalar app</button>
     </nav>
   </div>
-  <div class="menuVersion" id="versionTag">Versão 1.1.1</div>
+  <div class="menuVersion" id="versionTag">Versão 1.2.0</div>
   <div class="menuCloudStatus" id="menuCloudStatus">☁ Nuvem ativa ✓</div>
 </div>
 
@@ -589,6 +691,7 @@
     <div class="howto" style="margin:0 0 12px">
       <div>📱 <b>Celular:</b> o jogo vira sozinho para a horizontal. Joystick anda, arraste para olhar, <b>segure</b> num bloco para quebrar, <b>toque</b> para colocar. Botão ▦ abre o inventário e a criação de itens.</div>
       <div>💻 <b>Computador:</b> clique para capturar o mouse, <b>W A S D</b> anda, <b>Espaço</b> pula, segure o clique esquerdo para quebrar, direito coloca, <b>E</b> inventário, <b>1–9</b> troca o item, <b>F</b> voa (criativo).</div>
+      <div>👥 <b>Multiplayer:</b> toque em <b>Multiplayer</b>, crie uma sala e mande o código para os amigos — ou entre com o código de alguém. Botão 💬 abre o chat da sala; na pausa você vê quem está online.</div>
       <div>🌍 O mundo é <b>infinito</b>: ande para qualquer direção e novos biomas, cavernas e minérios aparecem. À noite, cuidado com os monstros!</div>
     </div>
     <button class="mcBtn green" id="howtoBackBtn">Voltar</button>
@@ -600,6 +703,7 @@
   <div class="panel" style="width:min(680px,calc(var(--stage-w,100vw)*.98))">
     <h2 class="title">Mundos</h2>
     <p class="sub">Escolha um mundo para jogar ou crie um novo, com nome, modo e semente próprios.</p>
+    <button class="mcBtn blue" id="worldsMultiplayerBtn">👥 Jogar com amigos (multiplayer)</button>
     <div id="worldList"></div>
     <button class="mcBtn green" id="newWorldBtn">＋ Criar novo mundo</button>
     <div id="createWorldBox" class="hidden" style="text-align:left">
@@ -616,6 +720,59 @@
       <button class="mcBtn green" id="createWorldBtn">Criar e jogar</button>
     </div>
     <button class="mcBtn" id="worldsBackBtn">Voltar</button>
+  </div>
+</div>
+
+<!-- Multiplayer: criar sala / entrar com código -->
+<div class="overlay dim hidden" id="mpOverlay">
+  <div class="panel" style="width:min(700px,calc(var(--stage-w,100vw)*.98))">
+    <h2 class="title">👥 Jogar com amigos</h2>
+    <p class="sub">Crie uma sala e mande o código para os amigos, ou entre na sala de alguém. Até 8 jogadores no mesmo mundo infinito, em tempo real.</p>
+    <div class="mpNameRow">
+      <label for="mpNameInput">SEU NOME</label>
+      <input class="textInput" id="mpNameInput" maxlength="16" placeholder="Ex.: Christian" autocomplete="nickname">
+    </div>
+    <div class="mpTabs" role="tablist">
+      <button class="tab sel" id="mpTabCreate" role="tab">＋ Criar sala</button>
+      <button class="tab" id="mpTabJoin" role="tab">➜ Entrar com código</button>
+    </div>
+    <div id="mpCreatePane">
+      <div class="mpGrid">
+        <div>
+          <label class="fieldLbl" for="mpWorldSelect">MUNDO DA SALA</label>
+          <select class="textInput" id="mpWorldSelect"></select>
+          <div id="mpExistingInfo" class="mpNote hidden"></div>
+          <div id="mpNewNameBox">
+            <label class="fieldLbl" for="mpWorldNameInput">NOME DO MUNDO NOVO</label>
+            <input class="textInput" id="mpWorldNameInput" maxlength="32" placeholder="Mundo dos amigos">
+          </div>
+        </div>
+        <div id="mpNewOptsBox">
+          <label class="fieldLbl">MODO DE JOGO</label>
+          <div class="modePick">
+            <button id="mpPickSurvival" class="sel">Sobrevivência<small>Vida, fome e monstros</small></button>
+            <button id="mpPickCreative">Criativo<small>Blocos ilimitados e voo</small></button>
+          </div>
+          <label class="fieldLbl" for="mpSeedInput">SEMENTE (OPCIONAL)</label>
+          <input class="textInput" id="mpSeedInput" maxlength="32" placeholder="Vazio = aleatória">
+        </div>
+        <div class="mpFull">
+          <p class="mpNote">Ao entrar, o <b>código da sala</b> aparece no canto da tela — toque nele para copiar e mandar para os amigos. Quem entra joga no mesmo mundo, com os mesmos blocos e o mesmo horário.</p>
+          <div class="spacerSm" style="height:10px"></div>
+          <button class="mcBtn green" id="mpCreateBtn">👥 Criar sala e jogar</button>
+        </div>
+      </div>
+    </div>
+    <div id="mpJoinPane" class="hidden">
+      <label class="fieldLbl" for="mpCodeInput" style="text-align:center">CÓDIGO DA SALA</label>
+      <input class="textInput" id="mpCodeInput" maxlength="9" placeholder="ABC123"
+        autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go">
+      <p class="mpNote" style="text-align:center">Peça o código de 6 letras/números para quem criou a sala. Você entra no mundo dele, do ladinho dele — seu mundo salvo não é apagado.</p>
+      <div class="spacerSm" style="height:10px"></div>
+      <button class="mcBtn green" id="mpJoinBtn">➜ Entrar na sala</button>
+    </div>
+    <p class="mpStatus" id="mpStatus" aria-live="polite"></p>
+    <button class="mcBtn" id="mpBackBtn">Voltar</button>
   </div>
 </div>
 
@@ -684,6 +841,12 @@
     <h2 class="title" id="pauseTitle">Pausado</h2>
     <p class="sub" id="pauseInfo"></p>
     <p class="cloudLine" id="pauseCloud"></p>
+    <div class="pauseMp hidden" id="pauseMp">
+      <div class="roomRow"><span style="font-weight:900">👥 Sala</span>
+        <span class="roomCode" id="pauseRoomCode"></span>
+        <button class="mcBtn blue" id="pauseCopyCodeBtn">Copiar código</button></div>
+      <div class="players" id="pausePlayers"></div>
+    </div>
     <button class="mcBtn green" id="resumeBtn">Continuar jogando</button>
     <button class="mcBtn" id="pauseSettingsBtn">Configurações</button>
     <button class="mcBtn" id="saveMenuBtn">Salvar e sair</button>
@@ -728,7 +891,7 @@
    ⚠️ NUNCA cole aqui a chave service_role: ela ignora todas as
    proteções do banco. Só a chave publicável/anon pode ficar no jogo.
    ===================================================================== */
-var GAME_VERSION = "1.1.1";
+var GAME_VERSION = "1.2.0";
 window.CRAFTWORLD_CONFIG = {
   supabaseUrl: "https://qzpimeqhmisaopjglusq.supabase.co",
   supabasePublishableKey: "sb_publishable_9n7Ic26lavOXceackZaZbw_69daEX77"
@@ -923,6 +1086,15 @@ function saveSettings(){try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(set
 var supabaseClient=null,cloudUser=null,cloudConfigured=false,cloudBusy=false;
 var cloudState='offline',cloudPendingData=null,cloudSaveTimer=null,lastCloudSaveAt=0,cloudLoadedFor=null;
 var deferredInstallPrompt=null,apkAvailable=false,swRegistration=null,lastUpdateCheckAt=0,updateReloading=false;
+/* multiplayer (salas via Supabase Realtime: Broadcast + Presence) */
+var MP_MAX_PLAYERS=8,MP_NAME_KEY='craftworld-player-name-v1';
+var mpActive=false,mpConnecting=false,mpIsHost=false,mpCode='',mpChannel=null;
+var mpSelfId='p-'+Date.now().toString(36)+Math.floor(Math.random()*1e9).toString(36);
+var mpSelfName='',mpRoom=null,mpPlayers={},mpRemotes={},mpKnownIds={};
+var mpDesired=false,mpChannelGen=0,mpReconnectTimer=null,mpReconnectDelay=2000;
+var mpSendTimer=0,mpLastSent=null,mpLastSentAt=0,mpTimeTimer=0,mpChatOpen=false;
+var mpUnread=0,mpSuppressSave=false,mpHostGoneTimer=null,mpInitialSyncDone=false;
+var mpPendingEdits=[],mpJoinState=null,mpBlockRate={},mpLastChatAt=0;
 
 /* ================= Texturas procedurais próprias (atlas 8x8) ================= */
 function makeAtlas(){
@@ -1453,7 +1625,7 @@ function markChunkDirty(cx,cz){
   var ch=chunks.get(chunkKey(cx,cz));
   if(ch)ch.dirty=true;
 }
-function editBlock(x,y,z,t){
+function editBlock(x,y,z,t,fromRemote){
   if(y<0||y>=WH)return;
   var cx=Math.floor(x/CH),cz=Math.floor(z/CH);
   var ch=chunks.get(chunkKey(cx,cz));
@@ -1472,6 +1644,7 @@ function editBlock(x,y,z,t){
   if(!editsByChunk[ck])editsByChunk[ck]={};
   editsByChunk[ck][lx+','+y+','+lz]=t;
   scheduleSave();
+  if(!fromRemote&&mpActive)mpBroadcastBlock(x,y,z,t);
 }
 /* streaming: fila ordenada por distância, orçamento por quadro */
 function streamChunks(centerX,centerZ,immediate){
@@ -2140,7 +2313,13 @@ function sleepInBed(){
   });
   if(nearMonster){toast('Há monstros por perto! Afaste-se para dormir.');return;}
   spawn={x:player.x,y:player.y,z:player.z};
+  if(mpActive&&!mpIsHost){
+    health=Math.min(20,health+4);updateVitals();
+    toast('🛏 Ponto de renascimento marcado aqui. No multiplayer, o horário segue o anfitrião da sala.');
+    scheduleSave();return;
+  }
   clockHours=6.4;dayCount++;
+  if(mpActive)mpBroadcastTime();
   health=Math.min(20,health+4);
   mobs.forEach(function(m){scene.remove(m.group);});
   mobs=[];
@@ -2484,7 +2663,7 @@ function skyColor(){
   return {color:new THREE.Color(0x87c5eb),sun:1.08,amb:.8};
 }
 function updateSky(dt){
-  if(playing&&!paused&&!dead&&!invOpen){
+  if(playing&&(mpActive||(!dead&&!paused&&!invOpen&&!mpChatOpen))){
     clockHours+=dt*(24/DAY_SECONDS);
     if(clockHours>=24){
       clockHours-=24;dayCount++;
@@ -2492,7 +2671,7 @@ function updateSky(dt){
       scheduleSave();
     }
     weatherTimer-=dt;
-    if(weatherTimer<=0){
+    if(weatherTimer<=0&&(!mpActive||mpIsHost)){
       if(weather==='clear'&&Math.random()<.4){
         weather='rain';weatherTimer=70+Math.random()*70;
         toast('🌧 Começou a chover…');
@@ -2897,6 +3076,7 @@ function mergeWorldSave(data){
   if(!existing||(data.savedAt||0)>=(existing.savedAt||0))upsertWorldSave(data);
 }
 function saveGame(forceCloud){
+  if(mpSuppressSave)return; /* convidado: o mundo é do anfitrião, não grava por cima do seu */
   var data=buildSaveData();
   try{localStorage.setItem(SAVE_KEY,JSON.stringify(data));}catch(e){}
   upsertWorldSave(data);
@@ -3020,6 +3200,7 @@ function startGame(newMode,save,opts){
   ensureAudio();
   requestLandscapeMode();
   opts=opts||{};
+  mpSuppressSave=!!opts.mpGuest;
   mode=newMode;
   clearEntities();
   closeInventory();
@@ -3081,6 +3262,8 @@ function startGame(newMode,save,opts){
   if(collides(player.x,player.y,player.z)||player.y<gy-6)player.y=gy+.01;
   $('menuOverlay').classList.add('hidden');
   $('worldsOverlay').classList.add('hidden');
+  $('mpOverlay').classList.add('hidden');
+  mpCloseChat();
   $('pauseOverlay').classList.add('hidden');
   $('deathOverlay').classList.add('hidden');
   $('hud').classList.remove('hidden');
@@ -3094,12 +3277,14 @@ function startGame(newMode,save,opts){
   $('coordPlate').classList.toggle('hidden',!settings.coords);
   updateHotbar();updateVitals();updateXpBar();
   saveGame(true);
+  if(opts.mpToast){toast(opts.mpToast);return;}
   toast(mode==='creative'
     ?'Modo Criativo em "'+worldName+'": mundo infinito, blocos ilimitados. Toque em VOAR para voar!'
     :'Modo Sobrevivência em "'+worldName+'": colete madeira, crie ferramentas e prepare-se para a noite!');
 }
 function toMenu(){
   if(playing)saveGame(true);
+  mpLeave();
   playing=false;paused=false;closeInventory();
   $('hud').classList.add('hidden');
   $('pauseOverlay').classList.add('hidden');
@@ -3251,6 +3436,7 @@ function onCloudUser(user){
   var wasLogged=!!cloudUser;
   cloudUser=user||null;
   refreshCloudUI();
+  mpSuggestName();
   if(cloudUser){
     if(cloudLoadedFor!==cloudUser.id){
       cloudLoadedFor=cloudUser.id;
@@ -3278,7 +3464,9 @@ function cloudCredentials(){
   }
   return {email:email,password:password};
 }
+var cloudScriptLoading=false;
 function initCloud(){
+  if(supabaseClient||cloudScriptLoading)return;
   var cfg=cloudConfig();
   if(!cfg){
     cloudConfigured=false;refreshCloudUI();
@@ -3287,12 +3475,14 @@ function initCloud(){
   }
   cloudConfigured=true;refreshCloudUI();
   setCloudStatus('busy','Nuvem ativa ✓ Conectando com a sua conta…');
+  cloudScriptLoading=true;
   var s=document.createElement('script');
   /* biblioteca oficial, versão fixa com hash de integridade */
   s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js';
   s.integrity='sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7';
   s.crossOrigin='anonymous';
   s.onload=function(){
+    cloudScriptLoading=false;
     try{
       supabaseClient=window.supabase.createClient(cfg.url,cfg.key);
     }catch(e){
@@ -3308,6 +3498,7 @@ function initCloud(){
     });
   };
   s.onerror=function(){
+    cloudScriptLoading=false;
     setCloudStatus('error','Sem conexão com a nuvem agora. Seu mundo continua salvo neste aparelho e o jogo funciona offline.');
   };
   document.head.appendChild(s);
@@ -3354,13 +3545,7 @@ function applyUpdate(){
   if(updateReloading)return;
   updateReloading=true;
   if(playing)saveGame(true); /* mundo salvo antes de recarregar */
-  var reload=function(){
-    try{
-      var u=new URL(location.href);
-      u.searchParams.set('v',Date.now());
-      location.replace(u.toString());
-    }catch(e){location.reload();}
-  };
+  var reload=function(){location.reload();};
   if(swRegistration&&swRegistration.waiting){
     var done=false;
     navigator.serviceWorker.addEventListener('controllerchange',function(){
@@ -3638,6 +3823,8 @@ function openPause(){
     ' · Posição '+Math.floor(player.x)+', '+Math.floor(player.y)+', '+Math.floor(player.z)+
     '. O mundo é infinito e salvo automaticamente neste aparelho'+
     (cloudUser?' e na sua conta na nuvem.':'.');
+  mpCloseChat();
+  mpRenderPause();
   $('pauseOverlay').classList.remove('hidden');
   if(document.exitPointerLock)document.exitPointerLock();
 }
@@ -3784,8 +3971,12 @@ function initControls(){
     }
     if(e.code==='KeyQ')btnHeld.break=true;
     if(e.code==='KeyR')eatSelected();
+    if(mpActive&&(e.code==='Enter'||e.code==='KeyT')&&!paused&&!invOpen&&!mpChatOpen){
+      e.preventDefault();mpOpenChat();return;
+    }
     if(e.code==='KeyP'||e.code==='Escape'){
-      if(invOpen)closeInventory();
+      if(mpChatOpen)mpCloseChat();
+      else if(invOpen)closeInventory();
       else if(paused){paused=false;$('pauseOverlay').classList.add('hidden');}
       else openPause();
     }
@@ -3797,7 +3988,7 @@ function initControls(){
   document.addEventListener('visibilitychange',function(){
     if(document.hidden&&playing)saveGame();
   });
-  addEventListener('beforeunload',function(){if(playing)saveGame();});
+  addEventListener('beforeunload',function(){if(playing)saveGame();mpLeaveFast();});
 
   /* menus */
   $('playBtn').addEventListener('click',function(){
@@ -3830,7 +4021,7 @@ function initControls(){
   (function(){
     var frases=['Mundo infinito!','Feito no Brasil!','Construa sem limites!',
       'Cuidado com a noite!','Diamantes no fundo!','Explore novos biomas!',
-      'Sua aventura começa aqui!','Bloco a bloco!'];
+      'Sua aventura começa aqui!','Bloco a bloco!','Multiplayer com amigos!'];
     var el=$('splashText'),i=Math.floor(Math.random()*frases.length);
     el.textContent=frases[i];
     setInterval(function(){
@@ -3927,6 +4118,964 @@ function initControls(){
   });
 }
 
+
+/* ================= Multiplayer: salas com código (Supabase Realtime) =================
+   Sem servidor dedicado e sem custo extra: cada sala é um canal público do
+   Supabase Realtime ("craftworld-room-CODIGO") com Presence (quem está
+   online) + Broadcast (posição, blocos, chat e horário). Funciona logado ou
+   como visitante; o único dado compartilhado é o nome escolhido pelo
+   jogador. O anfitrião manda a semente/modo/edições/horário da sala; quem
+   entra gera o mesmo mundo infinito localmente e recebe as alterações. */
+var mpCreateMode='survival',mpConnectArgs=null,mpHelloRate={},mpEditsSyncCount=0,mpEditsAnnounced=false;
+
+function mpSanitizeName(name){
+  var n=String(name||'').replace(/[<>\u0000-\u001f\u007f]/g,' ')
+    .replace(/\s+/g,' ').trim().slice(0,16).trim();
+  return n;
+}
+function mpLoadName(){
+  try{return mpSanitizeName(localStorage.getItem(MP_NAME_KEY)||'');}catch(e){return '';}
+}
+function mpSuggestName(){
+  var input=$('mpNameInput');
+  if(!input||mpLoadName())return;
+  if(input.value.trim())return;
+  if(cloudUser&&cloudUser.email){
+    var base=String(cloudUser.email).split('@')[0].replace(/[^a-zA-ZÀ-ÿ0-9 ]/g,' ').trim();
+    if(base)input.value=mpSanitizeName(base.charAt(0).toUpperCase()+base.slice(1));
+  }
+}
+function mpGetName(){
+  var name=mpSanitizeName($('mpNameInput').value)||mpLoadName();
+  if(!name)name='Jogador'+Math.floor(10+Math.random()*90);
+  $('mpNameInput').value=name;
+  mpSelfName=name;
+  try{localStorage.setItem(MP_NAME_KEY,name);}catch(e){}
+  return name;
+}
+function mpMakeCode(){
+  var abc='ABCDEFGHJKMNPQRSTUVWXYZ23456789',code='';
+  for(var i=0;i<6;i++)code+=abc.charAt(Math.floor(Math.random()*abc.length));
+  return code;
+}
+function mpNormalizeCode(text){
+  return String(text||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
+}
+function mpSetStatus(msg,kind){
+  var el=$('mpStatus');
+  el.textContent=msg||'';
+  el.className='mpStatus'+(kind?' '+kind:'');
+}
+function mpSetBusy(busy){
+  $('mpCreateBtn').disabled=busy;
+  $('mpJoinBtn').disabled=busy;
+  $('mpCreateBtn').textContent=busy?'Conectando…':'👥 Criar sala e jogar';
+  $('mpJoinBtn').textContent=busy?'Conectando…':'➜ Entrar na sala';
+}
+function mpPlayerCount(){return Math.max(1,Object.keys(mpPlayers).length);}
+function mpOthersCount(){
+  return Object.keys(mpPlayers).filter(function(id){return id!==mpSelfId;}).length;
+}
+
+/* ---------- tela de criar/entrar ---------- */
+function mpSetTab(tab){
+  $('mpTabCreate').classList.toggle('sel',tab==='create');
+  $('mpTabJoin').classList.toggle('sel',tab==='join');
+  $('mpCreatePane').classList.toggle('hidden',tab!=='create');
+  $('mpJoinPane').classList.toggle('hidden',tab!=='join');
+}
+function mpPopulateWorlds(){
+  var sel=$('mpWorldSelect');
+  var current=sel.value;
+  sel.innerHTML='';
+  var optNew=document.createElement('option');
+  optNew.value='';optNew.textContent='＋ Mundo novo (nome, modo e semente abaixo)';
+  sel.appendChild(optNew);
+  loadWorlds().forEach(function(w){
+    var o=document.createElement('option');
+    o.value=w.id;
+    o.textContent=(w.name||'Meu mundo')+' — '+(w.mode==='creative'?'Criativo':'Sobrevivência')+
+      ', Dia '+(w.dayCount||1);
+    sel.appendChild(o);
+  });
+  sel.value=current;
+  if(sel.selectedIndex<0)sel.selectedIndex=0;
+  mpRefreshCreatePane();
+}
+function mpSelectedSave(){
+  var id=$('mpWorldSelect').value;
+  if(!id)return null;
+  var found=null;
+  loadWorlds().forEach(function(w){if(w.id===id)found=w;});
+  return found?migrateSave(found):null;
+}
+function mpRefreshCreatePane(){
+  var save=mpSelectedSave();
+  $('mpNewNameBox').classList.toggle('hidden',!!save);
+  $('mpNewOptsBox').classList.toggle('hidden',!!save);
+  var info=$('mpExistingInfo');
+  info.classList.toggle('hidden',!save);
+  if(save){
+    var n=save.edits?Object.keys(save.edits).length:0;
+    info.textContent='A sala abre neste mundo seu ('+
+      (save.mode==='creative'?'Criativo':'Sobrevivência')+', Dia '+(save.dayCount||1)+
+      ', '+n+' bloco(s) alterado(s)). O que os amigos quebrarem/colocarem fica salvo nele.';
+  }
+}
+function mpOpenOverlay(tab){
+  ensureAudio();SFX.click();
+  mpPopulateWorlds();
+  var saved=mpLoadName();
+  if(saved)$('mpNameInput').value=saved;
+  mpSuggestName();
+  mpSetStatus('');
+  mpSetBusy(mpConnecting);
+  mpSetTab(tab||'create');
+  $('mpOverlay').classList.remove('hidden');
+}
+
+/* ---------- conexão com a sala ---------- */
+function mpEnsureClient(ok,fail){
+  if(supabaseClient){ok();return;}
+  if(!cloudConfigured){
+    fail('A nuvem do CraftWorld não está configurada neste aparelho, então o multiplayer não abre agora. O modo solo continua normal.');
+    return;
+  }
+  initCloud();
+  var waited=0;
+  var timer=setInterval(function(){
+    if(supabaseClient){clearInterval(timer);ok();return;}
+    waited+=200;
+    if(waited>12000){
+      clearInterval(timer);
+      fail('Não consegui conectar com o serviço multiplayer. Confira sua internet e tente de novo — o modo solo continua normal.');
+    }
+  },200);
+}
+function mpSend(event,payload){
+  if(!mpChannel||!mpDesired)return;
+  try{
+    var r=mpChannel.send({type:'broadcast',event:event,payload:payload});
+    if(r&&r.catch)r.catch(function(){});
+  }catch(e){}
+}
+function mpConnect(code,role,onReady,onFail){
+  mpDesired=true;mpConnecting=true;mpCode=code;mpIsHost=(role==='host');
+  mpConnectArgs={code:code,role:role,onReady:onReady,onFail:onFail,readyFired:false};
+  mpOpenChannel();
+}
+function mpOpenChannel(){
+  var args=mpConnectArgs;
+  if(!args||!supabaseClient)return;
+  var gen=++mpChannelGen;
+  function alive(){return gen===mpChannelGen&&mpDesired;}
+  var channel=supabaseClient.channel('craftworld-room-'+args.code,{
+    config:{broadcast:{self:false,ack:false},presence:{key:mpSelfId}}
+  });
+  mpChannel=channel;
+  channel.on('presence',{event:'sync'},function(){if(alive())mpOnPresenceSync();});
+  channel.on('broadcast',{event:'state'},function(m){if(alive())mpOnState(m.payload||{});});
+  channel.on('broadcast',{event:'block'},function(m){if(alive())mpOnBlock(m.payload||{});});
+  channel.on('broadcast',{event:'chat'},function(m){if(alive())mpOnChat(m.payload||{});});
+  channel.on('broadcast',{event:'hello'},function(m){if(alive())mpOnHello(m.payload||{});});
+  channel.on('broadcast',{event:'room-info'},function(m){if(alive())mpOnRoomInfo(m.payload||{});});
+  channel.on('broadcast',{event:'edits'},function(m){if(alive())mpOnEdits(m.payload||{});});
+  channel.on('broadcast',{event:'time'},function(m){if(alive())mpOnTime(m.payload||{});});
+  channel.on('broadcast',{event:'bye'},function(m){if(alive())mpOnBye(m.payload||{});});
+  channel.on('broadcast',{event:'kick'},function(m){if(alive())mpOnKick(m.payload||{});});
+  channel.subscribe(function(status){
+    if(!alive())return;
+    if(status==='SUBSCRIBED'){
+      mpReconnectDelay=2000;
+      try{
+        var tr=channel.track({id:mpSelfId,name:mpSelfName||'Jogador',
+          host:mpIsHost,joinedAt:Date.now()});
+        if(tr&&tr.catch)tr.catch(function(){});
+      }catch(e){}
+      if(!args.readyFired){
+        args.readyFired=true;
+        if(args.onReady)args.onReady();
+      }else if(mpActive){
+        /* reconectou no meio do jogo: avisa a sala e ressincroniza */
+        mpAppendChat(null,'Conexão com a sala restabelecida. ✓','system');
+        if(mpIsHost){mpBroadcastRoomInfo(null);mpSendEditsTo(null);mpBroadcastTime();}
+        else mpSend('hello',{id:mpSelfId,name:mpSelfName,version:GAME_VERSION});
+        mpSendState(true);
+      }
+    }else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED'){
+      mpScheduleReconnect();
+    }
+  });
+}
+function mpScheduleReconnect(){
+  if(!mpDesired||mpReconnectTimer)return;
+  if(mpActive)mpAppendChat(null,'Conexão com a sala caiu — tentando reconectar…','system');
+  var delay=mpReconnectDelay;
+  mpReconnectDelay=Math.min(10000,mpReconnectDelay*1.7);
+  mpReconnectTimer=setTimeout(function(){
+    mpReconnectTimer=null;
+    if(!mpDesired)return;
+    var old=mpChannel;mpChannel=null;
+    mpChannelGen++; /* ignora callbacks do canal velho */
+    if(old&&supabaseClient){try{supabaseClient.removeChannel(old);}catch(e){}}
+    mpOpenChannel();
+  },delay);
+}
+function mpClearJoinTimers(){
+  if(mpJoinState){
+    if(mpJoinState.helloTimer)clearInterval(mpJoinState.helloTimer);
+    if(mpJoinState.earlyTimer)clearTimeout(mpJoinState.earlyTimer);
+    if(mpJoinState.timeoutTimer)clearTimeout(mpJoinState.timeoutTimer);
+    if(mpJoinState.connectTimer)clearTimeout(mpJoinState.connectTimer);
+    mpJoinState=null;
+  }
+}
+function mpLeave(){
+  var wasActive=mpActive;
+  if(wasActive&&mpChannel)mpSend('bye',{id:mpSelfId,name:mpSelfName});
+  mpDesired=false;mpConnecting=false;mpActive=false;
+  mpChannelGen++;
+  if(mpReconnectTimer){clearTimeout(mpReconnectTimer);mpReconnectTimer=null;}
+  if(mpHostGoneTimer){clearTimeout(mpHostGoneTimer);mpHostGoneTimer=null;}
+  mpClearJoinTimers();
+  if(mpChannel){
+    try{mpChannel.untrack();}catch(e){}
+    if(supabaseClient){try{supabaseClient.removeChannel(mpChannel);}catch(e){}}
+    mpChannel=null;
+  }
+  Object.keys(mpRemotes).forEach(mpRemoveRemote);
+  mpRemotes={};mpPlayers={};mpKnownIds={};mpRoom=null;mpCode='';
+  mpIsHost=false;mpInitialSyncDone=false;mpPendingEdits=[];mpLastSent=null;
+  mpCloseChat();
+  $('chatFeed').innerHTML='';
+  $('chatHistory').innerHTML='';
+  mpEditsAnnounced=false;
+  mpUnread=0;
+  mpRenderRoomUI();
+  mpSetBusy(false);
+}
+function mpLeaveFast(){
+  mpDesired=false;mpChannelGen++;
+  if(mpChannel){
+    try{mpChannel.untrack();}catch(e){}
+    if(supabaseClient){try{supabaseClient.removeChannel(mpChannel);}catch(e){}}
+    mpChannel=null;
+  }
+}
+function mpFail(msg){
+  mpLeave();
+  mpSetStatus(msg,'err');
+  $('mpOverlay').classList.remove('hidden');
+}
+
+/* ---------- criar sala ---------- */
+function mpCreateRoom(){
+  if(mpConnecting)return;
+  var name=mpGetName();
+  var save=mpSelectedSave();
+  var roomName,roomMode,roomSeed;
+  if(save){
+    roomName=save.name||'Meu mundo';roomMode=save.mode||'creative';roomSeed=save.seed;
+  }else{
+    roomName=$('mpWorldNameInput').value.trim()||'Mundo dos amigos';
+    roomMode=mpCreateMode;
+    roomSeed=parseSeed($('mpSeedInput').value);
+  }
+  mpSetBusy(true);
+  mpSetStatus('Conectando e criando a sala…');
+  mpEnsureClient(function(){
+    if($('mpOverlay').classList.contains('hidden')){mpSetBusy(false);return;}
+    var attempts=0;
+    function attempt(){
+      attempts++;
+      var code=mpMakeCode();
+      var connectTimer=setTimeout(function(){
+        if(!mpActive)mpFail('Não consegui criar a sala agora. Confira sua internet e tente de novo.');
+      },15000);
+      mpJoinState={connectTimer:connectTimer};
+      mpConnect(code,'host',function(){
+        /* espera a presença para garantir que o código não colidiu com outra sala */
+        setTimeout(function(){
+          if(!mpDesired||mpActive)return;
+          if(mpOthersCount()>0){
+            clearTimeout(connectTimer);
+            mpLeave();
+            mpSetBusy(true);
+            if(attempts<3){
+              mpSetStatus('Esse código já estava em uso — gerando outro…');
+              attempt();
+            }else mpFail('Não consegui gerar um código livre agora. Tente de novo em instantes.');
+            return;
+          }
+          clearTimeout(connectTimer);mpJoinState=null;
+          mpRoom={code:code,name:roomName,mode:roomMode,seed:roomSeed,
+            hostId:mpSelfId,hostName:name};
+          mpActive=true;mpConnecting=false;mpSetBusy(false);
+          startGame(roomMode,save,{name:roomName,seed:roomSeed,
+            mpToast:'👥 Sala '+code+' criada! Toque no código no canto da tela para copiar e mandar pros amigos.'});
+          mpRenderRoomUI();
+          mpAppendChat(null,'Sala '+code+' criada. Mande o código para os amigos entrarem! (pausa ☰ também mostra o código)','system');
+          mpBroadcastRoomInfo(null);
+          mpBroadcastTime();
+          mpSendState(true);
+        },750);
+      },null);
+    }
+    attempt();
+  },function(msg){mpSetBusy(false);mpSetStatus(msg,'err');});
+}
+
+/* ---------- entrar na sala ---------- */
+function mpJoinRoom(){
+  if(mpConnecting)return;
+  var name=mpGetName();
+  var code=mpNormalizeCode($('mpCodeInput').value);
+  $('mpCodeInput').value=code;
+  if(code.length!==6){
+    mpSetStatus('Digite o código de 6 letras/números da sala.','err');
+    return;
+  }
+  mpSetBusy(true);
+  mpSetStatus('Procurando a sala '+code+'…');
+  mpEnsureClient(function(){
+    if($('mpOverlay').classList.contains('hidden')){mpSetBusy(false);return;}
+    var connectTimer=setTimeout(function(){
+      if(!mpActive)mpFail('Não consegui conectar agora. Confira sua internet e tente de novo.');
+    },15000);
+    mpConnect(code,'guest',function(){
+      clearTimeout(connectTimer);
+      mpSetStatus('Sala encontrada! Entrando no mundo do anfitrião…','ok');
+      var hello=function(){
+        mpSend('hello',{id:mpSelfId,name:name,version:GAME_VERSION});
+      };
+      hello();
+      mpJoinState={
+        helloTimer:setInterval(hello,1600),
+        earlyTimer:setTimeout(function(){
+          if(!mpActive&&mpOthersCount()===0)
+            mpFail('Sala '+code+' não encontrada. Confira o código e se o anfitrião está com o jogo aberto na sala.');
+        },3800),
+        timeoutTimer:setTimeout(function(){
+          if(!mpActive)
+            mpFail('O anfitrião da sala '+code+' não respondeu. Ele pode ter saído — peça um código novo.');
+        },10000)
+      };
+    },null);
+    mpJoinState={connectTimer:connectTimer};
+  },function(msg){mpSetBusy(false);mpSetStatus(msg,'err');});
+}
+function mpOnHello(payload){
+  if(!mpIsHost||!mpActive||!payload.id||payload.id===mpSelfId)return;
+  var now=Date.now();
+  if(mpHelloRate[payload.id]&&now-mpHelloRate[payload.id]<2000)return;
+  mpHelloRate[payload.id]=now;
+  mpBroadcastRoomInfo(payload.id);
+  mpSendEditsTo(payload.id);
+  mpBroadcastTime();
+}
+function mpBroadcastRoomInfo(toId){
+  if(!mpRoom)return;
+  mpSend('room-info',{
+    to:toId||null,
+    room:mpRoom,
+    hostPos:{x:player.x,y:player.y,z:player.z},
+    dayCount:dayCount,clockHours:clockHours,
+    weather:weather,weatherTimer:weatherTimer,sentAt:Date.now()
+  });
+}
+function mpSendEditsTo(toId){
+  var keys=Object.keys(edits);
+  var total=Math.max(1,Math.ceil(keys.length/350));
+  for(var seq=0;seq<total;seq++){
+    var entries=[];
+    keys.slice(seq*350,(seq+1)*350).forEach(function(k){
+      var p=k.split(',');
+      entries.push([+p[0],+p[1],+p[2],edits[k]]);
+    });
+    (function(entriesCopy,seqCopy){
+      setTimeout(function(){
+        mpSend('edits',{to:toId,seq:seqCopy,total:total,entries:entriesCopy});
+      },seqCopy*60);
+    })(entries,seq);
+  }
+}
+function mpOnRoomInfo(payload){
+  if(mpIsHost||!payload.room)return;
+  if(payload.to&&payload.to!==mpSelfId)return;
+  var room=payload.room;
+  if(mpActive){
+    /* reconexão: só ressincroniza horário/clima (edições vêm em seguida) */
+    mpApplyTime(payload,true);
+    return;
+  }
+  if(!mpConnecting)return;
+  mpClearJoinTimers();
+  mpRoom=room;
+  mpActive=true;mpConnecting=false;mpSetBusy(false);
+  startGame(room.mode==='creative'?'creative':'survival',null,{
+    name:room.name||'Mundo dos amigos',seed:room.seed,mpGuest:true,
+    mpToast:'👥 Você entrou na sala '+mpCode+' de '+(room.hostName||'um amigo')+'!'
+  });
+  /* nasce do ladinho do anfitrião */
+  if(payload.hostPos&&isFinite(payload.hostPos.x)){
+    player.x=payload.hostPos.x+2.5;
+    player.z=payload.hostPos.z+2.5;
+    player.vx=player.vy=player.vz=0;
+    streamChunks(player.x,player.z,true);
+    player.y=surfaceY(Math.floor(player.x),Math.floor(player.z))+.01;
+    if(collides(player.x,player.y,player.z))player.y+=2;
+  }
+  mpApplyTime(payload,true);
+  if(mpPendingEdits.length){
+    var pending=mpPendingEdits;mpPendingEdits=[];
+    mpApplyEdits(pending);
+  }
+  mpRenderRoomUI();
+  mpAppendChat(null,'Você entrou na sala '+mpCode+' ('+(room.name||'mundo')+
+    ') com '+mpPlayerCount()+' jogador(es). Diga oi no chat! 💬','system');
+  mpSendState(true);
+}
+function mpApplyEdits(entries){
+  var applied=0;
+  (entries||[]).forEach(function(e){
+    if(!e||e.length<4)return;
+    var x=e[0]|0,y=e[1]|0,z=e[2]|0,t=e[3]|0;
+    if(y<0||y>=WH||(t!==0&&!isBlockId(t)))return;
+    editBlock(x,y,z,t,true);
+    applied++;
+  });
+  return applied;
+}
+function mpOnEdits(payload){
+  if(mpIsHost)return;
+  if(payload.to&&payload.to!==mpSelfId)return;
+  var entries=payload.entries||[];
+  if(!mpActive){mpPendingEdits=mpPendingEdits.concat(entries);return;}
+  mpEditsSyncCount+=mpApplyEdits(entries);
+  if(payload.seq>=payload.total-1){
+    if(mpEditsSyncCount>0&&!mpEditsAnnounced){
+      mpAppendChat(null,'Mundo sincronizado: '+mpEditsSyncCount+' bloco(s) alterado(s) pelo grupo. ✓','system');
+      mpEditsAnnounced=true;
+    }
+    mpEditsSyncCount=0;
+  }
+}
+
+/* ---------- presença / lista de jogadores ---------- */
+function mpOnPresenceSync(){
+  if(!mpChannel)return;
+  var state={};
+  try{state=mpChannel.presenceState()||{};}catch(e){}
+  var players={};
+  Object.keys(state).forEach(function(key){
+    var metas=state[key]||[];
+    if(!metas.length)return;
+    var m=metas[0];
+    players[key]={name:mpSanitizeName(m.name)||'Jogador',host:!!m.host,
+      joinedAt:m.joinedAt||0,self:key===mpSelfId};
+  });
+  if(!players[mpSelfId])
+    players[mpSelfId]={name:mpSelfName||'Jogador',host:mpIsHost,joinedAt:Date.now(),self:true};
+  var firstSync=!mpInitialSyncDone;
+  Object.keys(players).forEach(function(id){
+    if(id===mpSelfId||mpKnownIds[id])return;
+    if(!firstSync&&mpActive)
+      mpAppendChat(null,'👋 '+players[id].name+' entrou na sala.','system');
+  });
+  Object.keys(mpKnownIds).forEach(function(id){
+    if(id===mpSelfId||players[id])return;
+    var gone=mpPlayers[id];
+    if(mpActive&&gone)mpAppendChat(null,'👋 '+gone.name+' saiu da sala.','system');
+    mpRemoveRemote(id);
+  });
+  mpPlayers=players;
+  mpKnownIds={};
+  Object.keys(players).forEach(function(id){mpKnownIds[id]=true;});
+  mpInitialSyncDone=true;
+  /* sala cheia: convidado nem entra; anfitrião expulsa o excedente */
+  var count=Object.keys(players).length;
+  if(!mpIsHost&&mpConnecting&&!mpActive&&mpOthersCount()>=MP_MAX_PLAYERS){
+    mpFail('A sala '+mpCode+' está cheia ('+MP_MAX_PLAYERS+' jogadores). Peça para criarem outra sala.');
+    return;
+  }
+  if(mpIsHost&&mpActive&&count>MP_MAX_PLAYERS){
+    var newest=null;
+    Object.keys(players).forEach(function(id){
+      if(id===mpSelfId)return;
+      if(!newest||players[id].joinedAt>players[newest].joinedAt)newest=id;
+    });
+    if(newest)mpSend('kick',{to:newest,reason:'full'});
+  }
+  /* anfitrião sumiu: dá um tempo para ele reconectar antes de encerrar */
+  if(!mpIsHost&&mpActive&&mpRoom&&mpRoom.hostId){
+    if(players[mpRoom.hostId]){
+      if(mpHostGoneTimer){clearTimeout(mpHostGoneTimer);mpHostGoneTimer=null;
+        mpAppendChat(null,'O anfitrião voltou. ✓','system');}
+    }else if(!mpHostGoneTimer){
+      mpAppendChat(null,'O anfitrião desconectou — aguardando ele voltar…','system');
+      mpHostGoneTimer=setTimeout(function(){
+        mpHostGoneTimer=null;
+        if(mpActive&&!mpIsHost){
+          toast('O anfitrião saiu e a sala foi encerrada.');
+          toMenu();
+        }
+      },15000);
+    }
+  }
+  mpRenderRoomUI();
+}
+function mpOnBye(payload){
+  if(!payload.id||payload.id===mpSelfId)return;
+  var gone=mpPlayers[payload.id];
+  if(mpActive&&gone)mpAppendChat(null,'👋 '+gone.name+' saiu da sala.','system');
+  delete mpPlayers[payload.id];
+  delete mpKnownIds[payload.id];
+  mpRemoveRemote(payload.id);
+  mpRenderRoomUI();
+}
+function mpOnKick(payload){
+  if(payload.to!==mpSelfId)return;
+  toast('A sala está cheia ('+MP_MAX_PLAYERS+' jogadores).');
+  if(playing)toMenu();
+  else mpFail('A sala está cheia ('+MP_MAX_PLAYERS+' jogadores). Peça para criarem outra sala.');
+}
+
+/* ---------- avatares dos outros jogadores ---------- */
+var MP_SHIRTS=[0x2f6fb4,0x3e8e2f,0xc0453a,0x7a4fd0,0xe08a1e,0x1fa8a0,0xd94f8a,0x546e7a];
+var MP_PANTS=[0x2e4a6b,0x3a3f4a,0x5b4630,0x274036,0x4a2e5b,0x6b2e2e];
+var MP_SKINS=[0xf2c49b,0xe0ac7e,0xc98a5e,0xa66a42,0x7c4a2d];
+var MP_HAIRS=[0x3a2a1a,0x141414,0x6b4a26,0xb58a4e,0x8a8a8a,0xc0453a];
+function mpNameSprite(name){
+  var c=document.createElement('canvas');c.width=320;c.height=80;
+  var g=c.getContext('2d');
+  g.fillStyle='rgba(0,0,0,.48)';
+  var label=name;
+  g.font='900 40px "Trebuchet MS",Verdana,sans-serif';
+  var tw=Math.min(300,g.measureText(label).width+34);
+  g.fillRect((320-tw)/2,10,tw,58);
+  g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=3;
+  g.strokeRect((320-tw)/2,10,tw,58);
+  g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';
+  g.shadowColor='rgba(0,0,0,.8)';g.shadowOffsetX=2;g.shadowOffsetY=2;
+  g.fillText(label,160,41,292);
+  var tex=new THREE.CanvasTexture(c);
+  tex.colorSpace=THREE.SRGBColorSpace;
+  var sprite=new THREE.Sprite(new THREE.SpriteMaterial({
+    map:tex,transparent:true,depthWrite:false}));
+  var w=clamp(.85+name.length*.115,1.25,2.7);
+  sprite.scale.set(w,w/4,1);
+  sprite.position.y=2.32;
+  return sprite;
+}
+function mpBuildAvatar(entry){
+  var h=hashStr(entry.id);
+  var shirt=MP_SHIRTS[h%MP_SHIRTS.length];
+  var pants=MP_PANTS[(h>>3)%MP_PANTS.length];
+  var skin=MP_SKINS[(h>>5)%MP_SKINS.length];
+  var hair=MP_HAIRS[(h>>7)%MP_HAIRS.length];
+  var group=new THREE.Group();
+  group.rotation.order='YXZ';
+  var matShirt=new THREE.MeshLambertMaterial({color:shirt});
+  var matPants=new THREE.MeshLambertMaterial({color:pants});
+  var matSkin=new THREE.MeshLambertMaterial({color:skin});
+  var matHair=new THREE.MeshLambertMaterial({color:hair});
+  var matDark=new THREE.MeshBasicMaterial({color:0x181818});
+  var matShoe=new THREE.MeshLambertMaterial({color:0x333333});
+  function box(w,hh,d,mat,x,y,z,parent){
+    var m=new THREE.Mesh(new THREE.BoxGeometry(w,hh,d),mat);
+    m.position.set(x,y,z);(parent||group).add(m);return m;
+  }
+  var legs=[],arms=[];
+  [-1,1].forEach(function(side){
+    var leg=new THREE.Group();leg.position.set(side*.15,.78,0);group.add(leg);
+    box(.24,.72,.26,matPants,0,-.36,0,leg);
+    box(.26,.12,.34,matShoe,0,-.72,.04,leg);
+    legs.push(leg);
+    var arm=new THREE.Group();arm.position.set(side*.42,1.44,0);group.add(arm);
+    box(.2,.52,.22,matShirt,0,-.24,0,arm);
+    box(.19,.2,.21,matSkin,0,-.6,0,arm);
+    arms.push(arm);
+  });
+  box(.62,.72,.34,matShirt,0,1.14,0);                 /* tronco */
+  box(.64,.1,.36,matDark,0,.8,0);                     /* cinto */
+  box(.2,.2,.03,new THREE.MeshBasicMaterial({color:0xffd23f}),0,1.24,.18); /* emblema */
+  var headGroup=new THREE.Group();headGroup.position.set(0,1.5,0);group.add(headGroup);
+  box(.52,.52,.52,matSkin,0,.28,0,headGroup);         /* cabeça */
+  box(.56,.16,.56,matHair,0,.56,0,headGroup);         /* cabelo topo */
+  box(.56,.34,.1,matHair,0,.4,-.24,headGroup);        /* cabelo atrás */
+  box(.09,.11,.03,matDark,-.13,.3,.27,headGroup);     /* olhos */
+  box(.09,.11,.03,matDark,.13,.3,.27,headGroup);
+  box(.2,.05,.03,matDark,0,.12,.27,headGroup);        /* sorriso */
+  var heldMesh=box(.22,.22,.22,new THREE.MeshLambertMaterial({color:0xffffff}),
+    0,-.72,.14,arms[1]);
+  heldMesh.visible=false;
+  var sprite=mpNameSprite(entry.name);
+  group.add(sprite);
+  group.position.set(entry.tx,entry.ty,entry.tz);
+  scene.add(group);
+  entry.group=group;entry.legs=legs;entry.arms=arms;entry.headGroup=headGroup;
+  entry.heldMesh=heldMesh;entry.sprite=sprite;
+  entry.x=entry.tx;entry.y=entry.ty;entry.z=entry.tz;entry.yaw=entry.tyaw;
+}
+function mpEnsureRemote(id,name){
+  var entry=mpRemotes[id];
+  if(!entry){
+    entry={id:id,name:name||'Jogador',group:null,legs:[],arms:[],headGroup:null,
+      heldMesh:null,sprite:null,x:0,y:0,z:0,yaw:0,tx:0,ty:0,tz:0,tyaw:0,tpitch:0,
+      anim:'idle',speed:0,held:0,walkPhase:Math.random()*6,lastSeen:Date.now(),
+      hasPos:false};
+    mpRemotes[id]=entry;
+  }
+  if(name&&entry.name!==name){
+    entry.name=name;
+    if(entry.group&&entry.sprite){
+      var old=entry.sprite;
+      entry.sprite=mpNameSprite(name);
+      entry.group.remove(old);
+      if(old.material.map)old.material.map.dispose();
+      old.material.dispose();
+      entry.group.add(entry.sprite);
+    }
+  }
+  return entry;
+}
+function mpRemoveRemote(id){
+  var entry=mpRemotes[id];
+  if(!entry)return;
+  if(entry.group){
+    scene.remove(entry.group);
+    entry.group.traverse(function(o){
+      if(o.geometry)o.geometry.dispose();
+      if(o.material){
+        if(o.material.map)o.material.map.dispose();
+        o.material.dispose();
+      }
+    });
+  }
+  delete mpRemotes[id];
+}
+function mpOnState(payload){
+  if(!mpActive||!payload.id||payload.id===mpSelfId)return;
+  if(!isFinite(payload.x)||!isFinite(payload.y)||!isFinite(payload.z))return;
+  var known=mpPlayers[payload.id];
+  var entry=mpEnsureRemote(payload.id,known?known.name:mpSanitizeName(payload.name));
+  var first=!entry.hasPos;
+  entry.tx=payload.x;entry.ty=payload.y;entry.tz=payload.z;
+  entry.tyaw=isFinite(payload.yaw)?payload.yaw:0;
+  entry.tpitch=clamp(isFinite(payload.pitch)?payload.pitch:0,-1.52,1.52);
+  entry.anim=payload.anim||'idle';
+  entry.speed=clamp(isFinite(payload.speed)?payload.speed:0,0,16);
+  entry.held=payload.held|0;
+  entry.lastSeen=Date.now();
+  entry.hasPos=true;
+  if(!entry.group)mpBuildAvatar(entry);
+  else if(first){entry.x=entry.tx;entry.y=entry.ty;entry.z=entry.tz;entry.yaw=entry.tyaw;}
+}
+function mpAngleLerp(a,b,t){
+  var d=b-a;
+  while(d>Math.PI)d-=Math.PI*2;
+  while(d<-Math.PI)d+=Math.PI*2;
+  return a+d*t;
+}
+function mpUpdateRemotes(dt){
+  var now=Date.now();
+  Object.keys(mpRemotes).forEach(function(id){
+    var e=mpRemotes[id];
+    if(now-e.lastSeen>15000&&!mpPlayers[id]){mpRemoveRemote(id);return;}
+    if(!e.group||!e.hasPos)return;
+    var dist=Math.hypot(e.tx-e.x,e.ty-e.y,e.tz-e.z);
+    if(dist>60){e.x=e.tx;e.y=e.ty;e.z=e.tz;e.yaw=e.tyaw;}
+    else{
+      var k=1-Math.exp(-dt*11);
+      e.x+=(e.tx-e.x)*k;e.y+=(e.ty-e.y)*k;e.z+=(e.tz-e.z)*k;
+      e.yaw=mpAngleLerp(e.yaw,e.tyaw,1-Math.exp(-dt*12));
+    }
+    var moving=e.speed>.4&&e.anim!=='fly';
+    if(moving)e.walkPhase+=dt*(3+e.speed*2.1);
+    var swing=moving?Math.sin(e.walkPhase)*clamp(.28+e.speed*.09,.3,.72):0;
+    var crouch=e.anim==='sneak';
+    e.group.position.set(e.x,e.y,e.z);
+    e.group.rotation.y=e.yaw+Math.PI; /* modelo olha para +z; jogador olha para -z */
+    e.group.rotation.x=e.anim==='swim'?.8:0;
+    e.group.scale.y=crouch?.86:1;
+    if(e.headGroup)e.headGroup.rotation.x=-e.tpitch+(crouch?.35:0);
+    if(e.anim==='fly'){
+      e.legs[0].rotation.x=.45;e.legs[1].rotation.x=.2;
+      e.arms[0].rotation.x=-.5;e.arms[1].rotation.x=-.5;
+      e.arms[0].rotation.z=.55;e.arms[1].rotation.z=-.55;
+    }else if(e.anim==='swim'){
+      e.legs[0].rotation.x=Math.sin(e.walkPhase)*.5;
+      e.legs[1].rotation.x=-Math.sin(e.walkPhase)*.5;
+      e.arms[0].rotation.x=Math.sin(e.walkPhase)*.9;
+      e.arms[1].rotation.x=-Math.sin(e.walkPhase)*.9;
+      e.arms[0].rotation.z=0;e.arms[1].rotation.z=0;
+    }else{
+      e.legs[0].rotation.x=swing;e.legs[1].rotation.x=-swing;
+      e.arms[0].rotation.x=-swing*.85;e.arms[1].rotation.x=swing*.85;
+      e.arms[0].rotation.z=.06;e.arms[1].rotation.z=-.06;
+    }
+    if(e.heldMesh){
+      e.heldMesh.visible=e.held>0;
+      if(e.held>0){
+        var col=colorOf(e.held);
+        e.heldMesh.material.color.setRGB(col[0],col[1],col[2]);
+      }
+    }
+    if(e.sprite)e.sprite.position.y=crouch?2.05:2.32;
+  });
+}
+
+/* ---------- posição / blocos / horário ---------- */
+function mpSendState(force){
+  if(!mpActive||!playing||!mpChannel)return;
+  var speed=Math.hypot(player.vx,player.vz);
+  var anim=player.flying?'fly':(inWater()?'swim':(player.sneaking?'sneak':
+    (speed>5.6?'sprint':(speed>.4?'walk':'idle'))));
+  var payload={id:mpSelfId,name:mpSelfName,
+    x:Math.round(player.x*100)/100,y:Math.round(player.y*100)/100,
+    z:Math.round(player.z*100)/100,
+    yaw:Math.round(player.yaw*1000)/1000,pitch:Math.round(player.pitch*1000)/1000,
+    anim:anim,speed:Math.round(speed*10)/10,held:selectedId()};
+  var now=Date.now(),last=mpLastSent;
+  var changed=!last||Math.abs(payload.x-last.x)>.03||Math.abs(payload.y-last.y)>.03||
+    Math.abs(payload.z-last.z)>.03||Math.abs(payload.yaw-last.yaw)>.015||
+    Math.abs(payload.pitch-last.pitch)>.015||payload.anim!==last.anim||
+    payload.held!==last.held;
+  if(!force&&!changed&&now-mpLastSentAt<1000)return;
+  mpLastSent=payload;mpLastSentAt=now;
+  mpSend('state',payload);
+}
+function mpBroadcastBlock(x,y,z,t){
+  mpSend('block',{id:mpSelfId,x:x,y:y,z:z,t:t});
+}
+function mpOnBlock(payload){
+  if(!mpActive||!payload.id||payload.id===mpSelfId)return;
+  var x=payload.x|0,y=payload.y|0,z=payload.z|0,t=payload.t|0;
+  if(y<=0||y>=WH||(t!==0&&!isBlockId(t)))return;
+  if(Math.abs(x)>30000000||Math.abs(z)>30000000)return;
+  var now=Date.now(),rate=mpBlockRate[payload.id];
+  if(!rate||now-rate.start>1000)mpBlockRate[payload.id]={start:now,count:1};
+  else if(++rate.count>80)return;
+  var old=getBlock(x,y,z);
+  if(old===t)return;
+  editBlock(x,y,z,t,true);
+  var dist=Math.hypot(player.x-(x+.5),player.y-(y+.5),player.z-(z+.5));
+  if(dist<26){
+    burst(x,y,z,t||old||B.DIRT,16);
+    if(t)SFX.place();else SFX.breakBlock();
+  }
+}
+function mpBroadcastTime(){
+  if(!mpIsHost)return;
+  mpSend('time',{dayCount:dayCount,clockHours:clockHours,weather:weather,
+    weatherTimer:weatherTimer,sentAt:Date.now()});
+}
+function mpApplyTime(payload,hard){
+  if(mpIsHost||!isFinite(payload.clockHours))return;
+  var target=payload.clockHours;
+  if(payload.sentAt)
+    target+=(Date.now()-payload.sentAt)/1000*(24/DAY_SECONDS);
+  var diff=target-clockHours;
+  while(diff>12)diff-=24;
+  while(diff<-12)diff+=24;
+  if(hard||Math.abs(diff)>.35)clockHours=((target%24)+24)%24;
+  else clockHours=((clockHours+diff*.55)%24+24)%24;
+  if(payload.dayCount)dayCount=payload.dayCount;
+  if(payload.weather==='rain'||payload.weather==='clear'){
+    weather=payload.weather;
+    if(isFinite(payload.weatherTimer))weatherTimer=Math.max(5,payload.weatherTimer);
+  }
+}
+function mpOnTime(payload){
+  if(mpActive&&!mpIsHost)mpApplyTime(payload,false);
+}
+function mpTick(dt){
+  if(!mpActive)return;
+  mpSendTimer-=dt;
+  if(mpSendTimer<=0){mpSendTimer=.08;mpSendState(false);}
+  if(mpIsHost){
+    mpTimeTimer-=dt;
+    if(mpTimeTimer<=0){mpTimeTimer=5;mpBroadcastTime();}
+  }
+  mpUpdateRemotes(dt);
+}
+
+/* ---------- chat da sala ---------- */
+function mpChatLine(name,text,kind){
+  var line=document.createElement('div');
+  line.className='chatLine'+(kind==='system'?' system':'');
+  if(name){
+    var who=document.createElement('span');
+    who.className='who';who.textContent=name+': ';
+    line.appendChild(who);
+  }
+  line.appendChild(document.createTextNode(text));
+  return line;
+}
+function mpAppendChat(name,text,kind){
+  text=String(text||'').slice(0,200);
+  if(!text)return;
+  var history=$('chatHistory');
+  history.appendChild(mpChatLine(name,text,kind));
+  while(history.children.length>50)history.removeChild(history.firstChild);
+  history.scrollTop=history.scrollHeight;
+  var feed=$('chatFeed');
+  var feedLine=mpChatLine(name,text,kind);
+  feed.appendChild(feedLine);
+  while(feed.children.length>5)feed.removeChild(feed.firstChild);
+  setTimeout(function(){feedLine.style.opacity='0';},9000);
+  setTimeout(function(){
+    if(feedLine.parentNode)feedLine.parentNode.removeChild(feedLine);
+  },9800);
+  if(!mpChatOpen&&kind!=='self'){
+    mpUnread++;
+    var badge=$('chatBadge');
+    badge.textContent=mpUnread>9?'9+':String(mpUnread);
+    badge.classList.remove('hidden');
+  }
+}
+function mpOnChat(payload){
+  if(!mpActive||!payload.id||payload.id===mpSelfId)return;
+  var known=mpPlayers[payload.id];
+  var name=known?known.name:(mpSanitizeName(payload.name)||'Jogador');
+  var text=String(payload.text||'').replace(/[\u0000-\u001f\u007f]/g,' ').trim().slice(0,140);
+  if(text)mpAppendChat(name,text,'remote');
+}
+function mpOpenChat(){
+  if(!mpActive)return;
+  mpChatOpen=true;
+  $('chatPanel').classList.remove('hidden');
+  mpUnread=0;$('chatBadge').classList.add('hidden');
+  keys={};btnHeld={jump:false,down:false,break:false,place:false,sneak:false};
+  if(document.exitPointerLock)document.exitPointerLock();
+  var history=$('chatHistory');
+  history.scrollTop=history.scrollHeight;
+  setTimeout(function(){try{$('chatInput').focus();}catch(e){}},60);
+}
+function mpCloseChat(){
+  mpChatOpen=false;
+  var panel=$('chatPanel');
+  if(panel)panel.classList.add('hidden');
+  var input=$('chatInput');
+  if(input&&document.activeElement===input)input.blur();
+}
+function mpSendChat(){
+  var input=$('chatInput');
+  var text=input.value.replace(/\s+/g,' ').trim().slice(0,140);
+  if(!text||!mpActive)return;
+  var now=Date.now();
+  if(now-mpLastChatAt<600)return;
+  mpLastChatAt=now;
+  input.value='';
+  mpAppendChat(mpSelfName,text,'self');
+  mpSend('chat',{id:mpSelfId,name:mpSelfName,text:text});
+}
+
+/* ---------- HUD da sala / pausa / copiar código ---------- */
+function mpRenderRoomUI(){
+  var plate=$('roomPlate');
+  plate.classList.toggle('hidden',!mpActive);
+  if(mpActive)
+    plate.textContent='👥 Sala '+mpCode+' · '+mpPlayerCount()+'/'+MP_MAX_PLAYERS+' ⧉';
+  $('chatBtn').classList.toggle('hidden',!mpActive);
+  if(mpActive)$('chatTitle').textContent='💬 Chat · Sala '+mpCode;
+  mpRenderPause();
+}
+function mpRenderPause(){
+  var box=$('pauseMp');
+  if(!box)return;
+  box.classList.toggle('hidden',!mpActive);
+  $('saveMenuBtn').textContent=mpActive
+    ?(mpIsHost?'Salvar e sair da sala':'Sair da sala e voltar ao menu')
+    :'Salvar e sair';
+  if(!mpActive)return;
+  $('pauseRoomCode').textContent=mpCode;
+  var names=Object.keys(mpPlayers).map(function(id){
+    var p=mpPlayers[id];
+    return '• '+p.name+(p.host?' (anfitrião)':'')+(id===mpSelfId?' (você)':'');
+  });
+  $('pausePlayers').textContent='Online ('+mpPlayerCount()+'/'+MP_MAX_PLAYERS+'): '+
+    (names.length?names.join('  '):mpSelfName+' (você)');
+}
+function mpCopyCode(){
+  if(!mpCode)return;
+  var done=function(){toast('📋 Código '+mpCode+' copiado! Mande pros amigos entrarem na sala.');};
+  var fallback=function(){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=mpCode;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();
+      var ok=document.execCommand&&document.execCommand('copy');
+      document.body.removeChild(ta);
+      if(ok)done();else toast('Código da sala: '+mpCode);
+    }catch(e){toast('Código da sala: '+mpCode);}
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(mpCode).then(done).catch(fallback);
+  else fallback();
+}
+
+/* ---------- ligações da interface multiplayer ---------- */
+function initMultiplayerUI(){
+  $('multiplayerBtn').addEventListener('click',function(){mpOpenOverlay('create');});
+  $('worldsMultiplayerBtn').addEventListener('click',function(){
+    $('worldsOverlay').classList.add('hidden');
+    mpOpenOverlay('create');
+  });
+  $('mpBackBtn').addEventListener('click',function(){
+    SFX.click();
+    if(mpConnecting&&!mpActive){mpLeave();mpSetStatus('');}
+    $('mpOverlay').classList.add('hidden');
+  });
+  $('mpTabCreate').addEventListener('click',function(){SFX.click();mpSetTab('create');});
+  $('mpTabJoin').addEventListener('click',function(){SFX.click();mpSetTab('join');});
+  $('mpWorldSelect').addEventListener('change',mpRefreshCreatePane);
+  $('mpPickSurvival').addEventListener('click',function(){
+    mpCreateMode='survival';
+    $('mpPickSurvival').classList.add('sel');$('mpPickCreative').classList.remove('sel');
+    SFX.click();
+  });
+  $('mpPickCreative').addEventListener('click',function(){
+    mpCreateMode='creative';
+    $('mpPickCreative').classList.add('sel');$('mpPickSurvival').classList.remove('sel');
+    SFX.click();
+  });
+  $('mpCreateBtn').addEventListener('click',function(){ensureAudio();SFX.click();mpCreateRoom();});
+  $('mpJoinBtn').addEventListener('click',function(){ensureAudio();SFX.click();mpJoinRoom();});
+  $('mpCodeInput').addEventListener('input',function(e){
+    e.target.value=mpNormalizeCode(e.target.value);
+  });
+  ['mpNameInput','mpWorldNameInput','mpSeedInput','mpCodeInput'].forEach(function(id){
+    $(id).addEventListener('keydown',function(e){
+      e.stopPropagation();
+      if(e.key==='Enter'){
+        e.preventDefault();
+        if(id==='mpCodeInput')mpJoinRoom();
+        else if(id==='mpNameInput')mpGetName();
+      }
+    });
+  });
+  $('roomPlate').addEventListener('click',function(){ensureAudio();mpCopyCode();});
+  $('pauseCopyCodeBtn').addEventListener('click',function(){ensureAudio();SFX.click();mpCopyCode();});
+  $('chatBtn').addEventListener('click',function(){
+    ensureAudio();SFX.click();
+    if(mpChatOpen)mpCloseChat();else mpOpenChat();
+  });
+  $('chatCloseBtn').addEventListener('click',function(){SFX.click();mpCloseChat();});
+  $('chatForm').addEventListener('submit',function(e){
+    e.preventDefault();mpSendChat();
+  });
+  $('chatInput').addEventListener('keydown',function(e){
+    e.stopPropagation();
+    if(e.key==='Escape')mpCloseChat();
+  });
+  addEventListener('online',function(){
+    if(mpDesired&&mpActive&&!mpChannel)mpScheduleReconnect();
+  });
+  mpRenderRoomUI();
+}
+
+
 /* ================= Loop principal ================= */
 var lastTime=performance.now();
 function loop(now){
@@ -3944,7 +5093,8 @@ function loop(now){
       streamChunks(centerX,centerZ,false);
     }
     processChunkQueue(7);
-    if(playing&&!paused&&!dead&&!invOpen){
+    if(playing)mpTick(dt);
+    if(playing&&!paused&&!dead&&!invOpen&&!mpChatOpen){
       updatePlayer(dt);
       updateMobs(dt);
       updateDrops(dt);
@@ -4020,6 +5170,7 @@ updateOrientation();
 refreshMenuButtons();
 refreshSettingsUI();
 initPackage();
+initMultiplayerUI();
 requestAnimationFrame(loop);
 /* acesso de diagnóstico (testes): estado do mundo infinito */
 window.__craftworld={version:GAME_VERSION,
@@ -4029,7 +5180,12 @@ window.__craftworld={version:GAME_VERSION,
     selected:selectedId(),mobs:mobs.length,drops:drops.length};},
   teleport:function(x,z){player.x=x;player.z=z;player.vx=player.vy=player.vz=0;
     streamChunks(x,z,true);player.y=surfaceY(Math.floor(x),Math.floor(z))+.01;},
-  start:function(m){startGame(m||'survival',null,{name:'Mundo de teste',seed:424242});}};
+  start:function(m){startGame(m||'survival',null,{name:'Mundo de teste',seed:424242});},
+  mp:function(){return {active:mpActive,connecting:mpConnecting,host:mpIsHost,code:mpCode,
+    players:Object.keys(mpPlayers).length,
+    names:Object.keys(mpPlayers).map(function(id){return mpPlayers[id].name;}),
+    remotes:Object.keys(mpRemotes).length,chatOpen:mpChatOpen,
+    edits:Object.keys(edits).length,clockHours:clockHours,dayCount:dayCount};}};
 })();
 </script>
 </body>
