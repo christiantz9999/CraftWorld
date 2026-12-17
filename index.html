@@ -838,6 +838,298 @@
     .slot,.invCell,#joyKnob{transition:none}
     .mcBtn:active,.tab:active,.actBtn:active,.slot:active{transform:none}
     .slot.sel{transform:none}}
+
+  /* ===== 1.5.0: botões + inventário no padrão oficial (arte própria) =====
+     Botões retangulares cinza com borda escura, relevo claro em cima/
+     esquerda, sombra embaixo/direita, brilho sutil no topo, textura pixel
+     leve, cantos levemente arredondados e sombra projetada; pressionado
+     afunda e clareia, desativado apaga, selecionado ganha destaque. */
+  .mcBtn,.tab,.modePick button,.toggleBtn{
+    background-image:
+      linear-gradient(180deg,rgba(255,255,255,.30) 0,rgba(255,255,255,.10) 46%,
+        rgba(0,0,0,.06) 52%,rgba(0,0,0,.16) 100%),
+      repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 4px,transparent 4px 8px),
+      repeating-linear-gradient(90deg,rgba(0,0,0,.055) 0 4px,transparent 4px 8px),
+      linear-gradient(180deg,#a6a6a6 0,#8a8a8a 45%,#6f6f6f 100%);
+    border:2px solid #141414;border-radius:3px;color:#fff;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.75),inset 2px 0 0 rgba(255,255,255,.42),
+      inset 0 -3px 0 rgba(0,0,0,.55),inset -2px 0 0 rgba(0,0,0,.38),
+      0 4px 0 rgba(0,0,0,.55),0 8px 16px rgba(0,0,0,.35);
+    text-shadow:2px 2px 0 rgba(0,0,0,.62)}
+  .mcBtn.green,.tab.sel,.modePick button.sel,.toggleBtn.on{
+    background-image:
+      linear-gradient(180deg,rgba(255,255,255,.30) 0,rgba(255,255,255,.10) 46%,
+        rgba(0,0,0,.06) 52%,rgba(0,0,0,.16) 100%),
+      repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 4px,transparent 4px 8px),
+      repeating-linear-gradient(90deg,rgba(0,0,0,.055) 0 4px,transparent 4px 8px),
+      linear-gradient(180deg,#63b844 0,#4c9a33 48%,#35751f 100%)}
+  .mcBtn.blue{
+    background-image:
+      linear-gradient(180deg,rgba(255,255,255,.30) 0,rgba(255,255,255,.10) 46%,
+        rgba(0,0,0,.06) 52%,rgba(0,0,0,.16) 100%),
+      repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 4px,transparent 4px 8px),
+      repeating-linear-gradient(90deg,rgba(0,0,0,.055) 0 4px,transparent 4px 8px),
+      linear-gradient(180deg,#5ea4e6 0,#4788cc 48%,#2c5f96 100%)}
+  .mcBtn.red{
+    background-image:
+      linear-gradient(180deg,rgba(255,255,255,.30) 0,rgba(255,255,255,.10) 46%,
+        rgba(0,0,0,.06) 52%,rgba(0,0,0,.16) 100%),
+      repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 4px,transparent 4px 8px),
+      repeating-linear-gradient(90deg,rgba(0,0,0,.055) 0 4px,transparent 4px 8px),
+      linear-gradient(180deg,#c94f42 0,#a83a2f 48%,#7c241c 100%)}
+  .mcBtn:not(:disabled):active,.mcBtn.pressed:not(:disabled),
+  .tab:active,.tab.pressed,.modePick button:active,.modePick button.pressed,
+  .toggleBtn:active,.toggleBtn.pressed{
+    transform:translateY(3px);filter:brightness(1.22);
+    box-shadow:inset 0 2px 0 rgba(0,0,0,.45),inset 2px 0 0 rgba(0,0,0,.32),
+      inset 0 -1px 0 rgba(255,255,255,.35),inset -2px 0 0 rgba(255,255,255,.18),
+      0 1px 0 rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.3)}
+  .mcBtn:disabled,.tab:disabled{opacity:.55;filter:grayscale(.55) brightness(.8);
+    color:#e8e8e8;cursor:not-allowed}
+  .tab.sel,.modePick button.sel,.toggleBtn.on{
+    outline:2px solid #fff;outline-offset:-2px;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.7),inset 2px 0 0 rgba(255,255,255,.35),
+      inset 0 -3px 0 rgba(0,0,0,.5),0 3px 0 rgba(0,0,0,.5),
+      0 0 14px rgba(110,220,80,.5)}
+  /* painéis de menu: moldura oficial com bevel */
+  .panel{border:3px solid #0d0f0d;border-radius:4px;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 2px 0 0 rgba(255,255,255,.16),
+      inset 0 -3px 0 rgba(0,0,0,.6),inset -2px 0 0 rgba(0,0,0,.4),
+      0 22px 55px rgba(0,0,0,.55)}
+  /* HUD mobile oficial: quadrados translúcidos com borda e relevo */
+  .hudBtn,.menuHowtoBtn{border-radius:4px;
+    background-image:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.04) 48%,
+      rgba(0,0,0,.18)),linear-gradient(180deg,rgba(58,64,58,.62),rgba(20,24,20,.62));
+    border:2px solid rgba(255,255,255,.55);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 2px 0 0 rgba(255,255,255,.2),
+      inset 0 -3px 0 rgba(0,0,0,.55),0 3px 0 rgba(0,0,0,.45),0 6px 12px rgba(0,0,0,.35)}
+  .hudBtn:active,.hudBtn.pressed,.menuHowtoBtn:active,.menuHowtoBtn.pressed{
+    background-image:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.35));
+    color:#1c2416;text-shadow:none}
+  .actBtn{border-radius:24%;
+    background-image:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.05) 48%,
+      rgba(0,0,0,.20)),linear-gradient(180deg,rgba(58,64,58,.55),rgba(18,22,18,.55));
+    border:2px solid rgba(255,255,255,.55);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 2px 0 0 rgba(255,255,255,.2),
+      inset 0 -4px 0 rgba(0,0,0,.55),inset -2px 0 0 rgba(0,0,0,.35),
+      0 4px 0 rgba(0,0,0,.45),0 8px 16px rgba(0,0,0,.38)}
+  .actBtn:active,.actBtn.held,.actBtn.on,.actBtn.pressed{
+    background-image:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.45) 55%,
+      rgba(210,225,200,.75));border-color:#fff;color:#1c2416}
+  #eatBtn{background-image:linear-gradient(180deg,rgba(255,255,255,.26),rgba(0,0,0,.18)),
+    linear-gradient(180deg,rgba(196,96,30,.72),rgba(120,52,10,.72))}
+  #useBtn{background-image:linear-gradient(180deg,rgba(255,255,255,.26),rgba(0,0,0,.18)),
+    linear-gradient(180deg,rgba(62,130,200,.72),rgba(32,82,140,.72))}
+  #eatBtn:active,#eatBtn.held,#useBtn:active,#useBtn.held{
+    background-image:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.45) 55%,
+      rgba(210,225,200,.75))}
+  #joyBase{border-radius:24%;border:2px solid rgba(255,255,255,.5);
+    background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(0,0,0,.30)),
+      conic-gradient(from 45deg,rgba(255,255,255,.20) 0 2deg,transparent 2deg 88deg,
+      rgba(255,255,255,.20) 88deg 90deg,transparent 90deg 178deg,
+      rgba(255,255,255,.20) 178deg 180deg,transparent 180deg 268deg,
+      rgba(255,255,255,.20) 268deg 270deg,transparent 270deg);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -5px 0 rgba(0,0,0,.5),
+      0 6px 16px rgba(0,0,0,.42)}
+  #joyKnob{border-radius:26%}
+  /* hotbar do HUD: moldura e seleção destacada, vitais no padrão */
+  #hotbar{gap:2px;padding:3px;border:3px solid rgba(0,0,0,.8);border-radius:3px;
+    background:rgba(24,26,24,.55);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 2px 0 0 rgba(255,255,255,.18),
+      inset 0 -3px 0 rgba(0,0,0,.6),0 6px 16px rgba(0,0,0,.45)}
+  #hotbar .slot{background-color:rgba(0,0,0,.38);border:2px solid;
+    border-color:rgba(0,0,0,.65) rgba(255,255,255,.38) rgba(255,255,255,.38) rgba(0,0,0,.65);
+    border-radius:2px;box-shadow:inset 2px 2px 0 rgba(0,0,0,.4)}
+  #hotbar .slot.sel{border-color:#fff;transform:translateY(-3px) scale(1.06);
+    box-shadow:0 0 0 2px #fff,0 0 16px rgba(255,255,255,.55),
+      inset 2px 2px 0 rgba(0,0,0,.35)}
+  #xpWrap{height:8px;border:2px solid rgba(0,0,0,.85);border-radius:2px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+  #xpFill{background:linear-gradient(180deg,#c6ff7a,#57c90e 60%,#3f9c08)}
+
+  /* ===== Inventário / estações: painel cinza claro oficial ===== */
+  #invPanel,#stationPanel,#mapPanel{
+    --isl:clamp(30px,min(calc(var(--stage-w,100vw)*.05),
+      calc(var(--stage-h,100dvh)*.118)),46px);
+    background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 4px,transparent 4px 8px),
+      linear-gradient(180deg,#d8d8d8 0,#c6c6c6 55%,#bdbdbd 100%);
+    border:3px solid #141414;border-radius:4px;color:#3f3f3f;
+    box-shadow:inset 0 2px 0 #fff,inset 2px 0 0 rgba(255,255,255,.75),
+      inset 0 -3px 0 #555,inset -2px 0 0 rgba(0,0,0,.35),
+      0 22px 55px rgba(0,0,0,.6)}
+  #invPanel{width:min(880px,calc(var(--stage-w,100vw)*.985));
+    padding:8px 12px 12px;text-align:left;overflow:visible;
+    max-height:calc(var(--stage-h,100dvh)*.985)}
+  #stationPanel,#mapPanel{padding:14px 16px 12px}
+  #invPanel .invHead h2,#stationPanel .invHead h2,#mapPanel .invHead h2{
+    color:#3f3f3f;text-shadow:1px 1px 0 rgba(255,255,255,.65);font-size:21px}
+  #invPanel .invClose,#stationPanel .invClose,#mapPanel .invClose{
+    width:40px;height:40px;min-width:40px;min-height:40px;color:#333;
+    text-shadow:1px 1px 0 rgba(255,255,255,.6);
+    background-image:linear-gradient(180deg,rgba(255,255,255,.35),rgba(0,0,0,.08)),
+      linear-gradient(180deg,#c2c2c2,#9a9a9a)}
+  #invPanel .invHint,#stationPanel .invHint,#mapPanel .invHint{color:#4a4a4a}
+  /* abas superiores estilo pasta, com ícone */
+  #invTabs{display:flex;gap:3px;margin:0 2px 7px}
+  #invTabs .tab{flex:1 1 0;max-width:190px;min-width:0;min-height:46px;padding:4px 2px 3px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    border:2px solid #141414;border-bottom-width:3px;border-radius:5px 5px 2px 2px;
+    color:#fff;font-size:11px;font-weight:900;line-height:1.1;
+    background-image:linear-gradient(180deg,rgba(255,255,255,.22),rgba(0,0,0,.14)),
+      linear-gradient(180deg,#8f8f8f,#6d6d6d);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 2px 0 0 rgba(255,255,255,.25),
+      inset 0 -3px 0 rgba(0,0,0,.45)}
+  #invTabs .tab .tabIco{font-size:19px;line-height:1;
+    filter:drop-shadow(1px 2px 1px rgba(0,0,0,.55))}
+  #invTabs .tab .tabLbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  #invTabs .tab.sel{color:#2e2e2e;text-shadow:1px 1px 0 rgba(255,255,255,.7);
+    transform:translateY(2px);outline:none;
+    background-image:linear-gradient(180deg,#e2e2e2,#c6c6c6);
+    box-shadow:inset 0 2px 0 #fff,inset 2px 0 0 rgba(255,255,255,.8),
+      inset 0 -2px 0 rgba(0,0,0,.18)}
+  #invTabs .tab.sel .tabIco{filter:none}
+  #invSearchRow{display:flex;align-items:center;gap:8px;margin:0 0 8px;
+    background:#8b8b8b;border:2px solid;border-color:#373737 #fff #fff #373737;
+    box-shadow:inset 2px 2px 0 rgba(0,0,0,.35);padding:3px 8px}
+  #invSearchRow .textInput{flex:1 1 auto;min-width:0;min-height:36px;
+    background:transparent;border:none;box-shadow:none;color:#fff;
+    text-shadow:1px 1px 0 rgba(0,0,0,.6);font-weight:800;padding:6px 2px}
+  #invSearchRow .textInput::placeholder{color:rgba(255,255,255,.75)}
+  #invSearchRow .textInput:focus{outline:none}
+  #invBody{display:flex;gap:10px;align-items:flex-start;justify-content:center}
+  #invCharPane{display:flex;gap:6px;align-items:flex-start;flex:0 0 auto}
+  #invPanel[data-view="catalog"] #invCharPane{display:none}
+  #invPanel[data-view="craft"] #armorCol,
+  #invPanel[data-view="craft"] #avatarBox,
+  #invPanel[data-view="craft"] #offhandCol{display:none}
+  #armorCol{display:flex;flex-direction:column;gap:2px}
+  #avatarBox{position:relative;width:calc(var(--isl)*2.15);
+    height:calc(var(--isl)*4 + 6px);flex:0 0 auto;
+    background:linear-gradient(180deg,#2b2f2b,#171a17);
+    border:2px solid;border-color:#373737 #fff #fff #373737;
+    box-shadow:inset 2px 2px 0 rgba(0,0,0,.6);overflow:hidden}
+  #avatarSvg{position:absolute;left:50%;bottom:16px;height:calc(100% - 34px);
+    transform:translateX(-50%)}
+  #avatarHeld,#avatarOff{position:absolute;width:calc(var(--isl)*.92);
+    height:calc(var(--isl)*.92);object-fit:contain;image-rendering:pixelated;
+    filter:drop-shadow(2px 3px 2px rgba(0,0,0,.6))}
+  #avatarHeld{right:1px;bottom:26%}
+  #avatarOff{left:1px;bottom:26%}
+  #avatarName{position:absolute;left:0;right:0;top:3px;text-align:center;
+    font-size:12px;font-weight:900;color:#fff;text-shadow:2px 2px 0 #000;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+  #armorPts{position:absolute;left:0;right:0;bottom:2px;text-align:center;
+    font-size:12px;font-weight:900;color:#dfe8ff;text-shadow:2px 2px 0 #000}
+  #offhandCol{display:flex;flex-direction:column;align-items:center;gap:3px;
+    margin-top:calc(var(--isl)*3 + 6px)}
+  .offLbl{font-size:9.5px;font-weight:900;color:#4a4a4a;text-align:center;line-height:1.15}
+  #craftBox{flex:0 0 auto}
+  #craftLbl{font-size:12.5px;font-weight:900;color:#3f3f3f;margin:0 0 4px;
+    text-shadow:1px 1px 0 rgba(255,255,255,.6)}
+  #craftRow{display:flex;align-items:center;gap:5px}
+  #craftGrid{display:grid;gap:2px}
+  #craftGrid.sz2{grid-template-columns:repeat(2,var(--isl))}
+  #craftGrid.sz3{grid-template-columns:repeat(3,var(--isl))}
+  #craftArrow{font-size:calc(var(--isl)*.45);font-weight:900;color:#5a5a5a;
+    text-shadow:1px 1px 0 rgba(255,255,255,.7)}
+  #craftOut .mcSlot{width:calc(var(--isl)*1.18);height:calc(var(--isl)*1.18)}
+  #craftChoices{display:flex;gap:3px;margin-top:5px;flex-wrap:wrap;max-width:230px}
+  #craftChoices .choiceBtn{width:34px;height:34px;padding:0;
+    background-color:#8b8b8b;background-size:82% 82%;background-position:center;
+    background-repeat:no-repeat;image-rendering:pixelated;
+    border:2px solid;border-color:#373737 #fff #fff #373737;border-radius:2px}
+  #craftChoices .choiceBtn.sel{outline:3px solid #fff;box-shadow:0 0 0 2px #3f3f3f}
+  #invMainPane{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;
+    align-items:center}
+  /* slots afundados oficiais */
+  #invPanel .mcSlot,#stationPanel .invCell{
+    position:relative;width:var(--isl);height:var(--isl);flex:0 0 auto;padding:0;
+    background-color:#8b8b8b;background-size:84% 84%;background-position:center;
+    background-repeat:no-repeat;image-rendering:pixelated;border-radius:2px;
+    border:2px solid;border-color:#373737 #ffffff #ffffff #373737;
+    box-shadow:inset 2px 2px 0 rgba(0,0,0,.38),inset -1px -1px 0 rgba(255,255,255,.35);
+    touch-action:none;color:#fff}
+  #stationPanel .invCell{width:auto;height:46px}
+  #invPanel .mcSlot:hover,#stationPanel .invCell:hover{filter:brightness(1.16);
+    outline:2px solid rgba(255,255,255,.9);outline-offset:-2px}
+  #invPanel .mcSlot:active,#invPanel .mcSlot.pressed{transform:none;filter:brightness(1.25)}
+  #invPanel .mcSlot .count,#stationPanel .invCell .count{
+    position:absolute;right:2px;bottom:0;font-size:14px;font-weight:900;color:#fff;
+    text-shadow:2px 2px 0 #000,-1px 0 0 #000,0 -1px 0 #000}
+  #invPanel .mcSlot .ghost{position:absolute;inset:0;display:flex;align-items:center;
+    justify-content:center;font-size:calc(var(--isl)*.52);opacity:.34;
+    filter:grayscale(1);pointer-events:none}
+  #invPanel .mcSlot .durBar,#stationPanel .invCell .durBar{
+    position:absolute;left:3px;right:3px;bottom:2px;height:4px;
+    background:rgba(0,0,0,.8);border:1px solid rgba(0,0,0,.9)}
+  #invPanel .mcSlot .durBar i,#stationPanel .invCell .durBar i{
+    display:block;height:100%;background:#57c90e}
+  #invPanel .mcSlot.sel{outline:3px solid #fff;outline-offset:-1px;z-index:1;
+    box-shadow:0 0 0 2px #3f3f3f,inset 2px 2px 0 rgba(0,0,0,.38)}
+  #invPanel .mcSlot.outputReady{outline:3px solid #7ee23f;outline-offset:-1px;
+    box-shadow:0 0 12px rgba(110,220,80,.75),inset 2px 2px 0 rgba(0,0,0,.38)}
+  #invGrid{display:grid;grid-template-columns:repeat(9,var(--isl));gap:2px;
+    justify-content:center;max-height:none;overflow:visible;padding:0}
+  #invPanel[data-view="catalog"] #invGrid{
+    max-height:calc(var(--stage-h,100dvh) - 238px);overflow-y:auto;
+    touch-action:pan-y;padding:2px;scrollbar-width:thin}
+  #invPanel[data-view="catalog"] .catalogCell{touch-action:pan-y}
+  #invHotbar{display:flex;gap:2px;margin-top:9px;padding:0;background:transparent;
+    border:none;justify-content:center}
+  #invHint{margin:8px 0 0;text-align:center;max-width:560px}
+  /* livro de receitas no painel claro */
+  #invPanel .recipeList,#stationPanel .stationList{
+    width:100%;max-height:calc(var(--stage-h,100dvh) - 252px);
+    overflow-y:auto;touch-action:pan-y;padding:2px;gap:5px}
+  #invPanel .recipe,#stationPanel .recipe{
+    background:#b5b5b5;border:2px solid;border-color:#fff #555 #555 #fff;
+    border-radius:2px;box-shadow:inset 1px 1px 0 rgba(255,255,255,.6);
+    padding:6px 8px;color:#333}
+  #invPanel .recipe .rIco,#stationPanel .recipe .rIco{
+    background-color:#8b8b8b;border:2px solid;
+    border-color:#373737 #fff #fff #373737;border-radius:2px}
+  #invPanel .recipe .rName,#stationPanel .recipe .rName{color:#2e2e2e}
+  #invPanel .recipe .rCost,#stationPanel .recipe .rCost{color:#4a4a4a}
+  #invPanel .recipe .rCost .lack,#stationPanel .recipe .rCost .lack{color:#a11d1d}
+  #stationPanel .stationGrid{gap:2px}
+  #stationPanel .invCell.selCell{outline:3px solid #fff;outline-offset:-1px;
+    box-shadow:0 0 0 2px #3f3f3f,inset 2px 2px 0 rgba(0,0,0,.38)}
+  #stationPanel .enchName{color:#6d28b8}
+  /* tooltip + pilha no cursor */
+  #invTooltip{position:absolute;z-index:6;pointer-events:none;max-width:250px;
+    background:rgba(18,10,28,.94);border:2px solid #5b3a8a;border-radius:3px;
+    color:#fff;padding:7px 10px;font-size:13px;font-weight:800;line-height:1.45;
+    text-shadow:1px 1px 0 #000;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+  #invTooltip .ttName{font-size:14.5px}
+  #invTooltip .ttSub{color:#cfc4e8;font-weight:700;font-size:12px}
+  #invCursor{position:absolute;z-index:7;pointer-events:none;
+    width:calc(var(--isl)*.95);height:calc(var(--isl)*.95);
+    background-size:88% 88%;background-position:center;background-repeat:no-repeat;
+    image-rendering:pixelated;filter:drop-shadow(2px 4px 3px rgba(0,0,0,.55));
+    transform:translate(-50%,-50%)}
+  #invCursor .count{position:absolute;right:0;bottom:-3px;font-size:15px;
+    font-weight:900;color:#fff;text-shadow:2px 2px 0 #000}
+  /* horizontal baixa / janela estreita: tudo cabe sem corte */
+  html.landscape-ui #invPanel{padding:6px 10px 9px}
+  html.landscape-ui #invTabs .tab{min-height:40px}
+  html.landscape-ui #invTabs .tab .tabIco{font-size:16px}
+  html.landscape-ui #invPanel .invHead h2{font-size:18px}
+  html.landscape-ui #invPanel .invClose{width:36px;height:36px;min-width:36px;min-height:36px}
+  html.landscape-ui #invHint{font-size:11px;margin-top:5px}
+  html.landscape-ui #invHotbar{margin-top:6px}
+  html.landscape-ui #stationPanel .invCell{height:38px}
+  html.landscape-ui.landscape-short #stationPanel .invCell{height:34px}
+  html.landscape-ui #invSearchRow{margin-bottom:6px}
+  html.landscape-ui #invSearchRow .textInput{min-height:32px}
+  html.landscape-ui.landscape-short #invTabs .tab{min-height:36px;font-size:10px}
+  html.landscape-ui.landscape-short #invTabs .tab .tabIco{font-size:14px}
+  html.landscape-ui.landscape-short #invPanel .invHead h2{font-size:16px}
+  html.stage-narrow #invBody{flex-wrap:wrap}
+  html.stage-narrow #invTabs .tab .tabLbl{display:none}
+  html.stage-narrow #invTabs .tab{min-height:42px}
+  @media (prefers-reduced-motion:reduce){
+    #invTabs .tab.sel{transform:none}}
+
 </style>
 </head>
 <body>
@@ -946,7 +1238,7 @@
       <button class="mcBtn hidden" id="installBtn">⬇ Instalar app</button>
     </nav>
   </div>
-  <div class="menuVersion" id="versionTag">Versão 1.4.1</div>
+  <div class="menuVersion" id="versionTag">Versão 1.5.0</div>
   <div class="menuCloudStatus" id="menuCloudStatus">☁ Nuvem ativa ✓</div>
 </div>
 
@@ -982,7 +1274,7 @@
   <div class="panel" style="width:min(580px,calc(var(--stage-w,100vw)*.98))">
     <h2 class="title">Como jogar</h2>
     <div class="howto" style="margin:0 0 12px">
-      <div>📱 <b>Celular:</b> o jogo vira sozinho para a horizontal. Joystick anda, arraste para olhar, <b>segure</b> num bloco para quebrar, <b>toque</b> para colocar. Botão ▦ abre o inventário e a criação de itens.</div>
+      <div>📱 <b>Celular:</b> o jogo vira sozinho para a horizontal. Joystick anda, arraste para olhar, <b>segure</b> num bloco para quebrar, <b>toque</b> para colocar. Botão ▦ abre o inventário estilo original: personagem com armadura, mão secundária para o escudo, criação 2×2 (3×3 na bancada) e, no criativo, abas com busca. Toque para pegar/soltar, arraste para mover, segure para ver o nome e dividir a pilha.</div>
       <div>💻 <b>Computador:</b> clique para capturar o mouse, <b>W A S D</b> anda, <b>Espaço</b> pula, segure o clique esquerdo para quebrar, direito coloca, <b>E</b> inventário, <b>1–9</b> troca o item, <b>F</b> voa (criativo).</div>
       <div>👥 <b>Multiplayer:</b> toque em <b>Multiplayer</b>, crie uma sala e mande o código para os amigos — ou entre com o código de alguém. Botão 💬 abre o chat da sala; na pausa você vê quem está online.</div>
       <div>🌍 O mundo é <b>infinito</b>: ande para qualquer direção e novos biomas, cavernas e minérios aparecem. À noite, cuidado com os monstros!</div>
@@ -1072,24 +1364,95 @@
   </div>
 </div>
 
-<!-- Inventário / criação -->
+<!-- Inventário estilo original (1.5.0): painel cinza claro, abas superiores,
+     personagem com armadura + mão secundária, criação 2x2/3x3, grade 9
+     colunas e hotbar separada embaixo. Arte própria inspirada no padrão
+     oficial, sem arquivos da Mojang. -->
 <div class="overlay dim hidden" id="invOverlay">
-  <div class="panel" id="invPanel">
+  <div class="panel" id="invPanel" data-view="bag">
+    <div id="invTabs" role="tablist" aria-label="Categorias do inventário"></div>
     <div class="invHead">
       <h2 id="invTitle">Inventário</h2>
       <button class="mcBtn small invClose" id="invCloseBtn" aria-label="Fechar inventário">✕</button>
     </div>
-    <div class="tabs">
-      <button class="tab sel" data-tab="all" aria-pressed="true">Tudo</button>
-      <button class="tab" data-tab="blocks" aria-pressed="false">Blocos</button>
-      <button class="tab" data-tab="items" aria-pressed="false">Itens</button>
-      <button class="tab" data-tab="craft" aria-pressed="false">Criar itens</button>
+    <div id="invSearchRow" class="hidden">
+      <span aria-hidden="true">🔎</span>
+      <input class="textInput" id="invSearch" placeholder="Buscar bloco ou item…" maxlength="32"
+        autocomplete="off" enterkeyhint="search" aria-label="Buscar no inventário criativo">
     </div>
-    <input class="textInput hidden" id="invSearch" placeholder="Buscar bloco ou item…" maxlength="32">
-    <div class="invGrid" id="invGrid"></div>
-    <div class="recipeList hidden" id="recipeList"></div>
-    <p class="invHint" id="invHint"></p>
-    <div id="invHotbar"></div>
+    <div id="invBody">
+      <section id="invCharPane" aria-label="Personagem e criação">
+        <div id="armorCol" aria-label="Armadura"></div>
+        <div id="avatarBox">
+          <svg id="avatarSvg" viewBox="0 0 100 150" aria-hidden="true">
+            <rect x="32" y="102" width="16" height="40" fill="#3b4a8f"/>
+            <rect x="52" y="102" width="16" height="40" fill="#33427f"/>
+            <rect x="30" y="134" width="19" height="9" fill="#5a4632"/>
+            <rect x="51" y="134" width="19" height="9" fill="#5a4632"/>
+            <rect x="15" y="58" width="14" height="46" fill="#c98d5f"/>
+            <rect x="71" y="58" width="14" height="46" fill="#bd8457"/>
+            <rect x="15" y="58" width="14" height="18" fill="#1f8a8a"/>
+            <rect x="71" y="58" width="14" height="18" fill="#1c7d7d"/>
+            <rect x="29" y="56" width="42" height="48" fill="#22a3a3"/>
+            <rect x="29" y="56" width="42" height="7" fill="#1c7d7d"/>
+            <rect x="44" y="63" width="12" height="34" fill="#1f8a8a"/>
+            <rect x="32" y="14" width="36" height="38" fill="#c98d5f"/>
+            <rect x="32" y="14" width="36" height="11" fill="#3a2a18"/>
+            <rect x="32" y="14" width="6" height="24" fill="#3a2a18"/>
+            <rect x="62" y="14" width="6" height="24" fill="#3a2a18"/>
+            <rect x="39" y="31" width="8" height="5" fill="#fff"/>
+            <rect x="53" y="31" width="8" height="5" fill="#fff"/>
+            <rect x="42" y="31" width="4" height="5" fill="#2b3a8f"/>
+            <rect x="56" y="31" width="4" height="5" fill="#2b3a8f"/>
+            <rect x="46" y="43" width="9" height="3" fill="#8a5a3a"/>
+            <g id="avLegs" fill="transparent">
+              <rect x="30" y="100" width="40" height="13"/>
+              <rect x="30" y="113" width="19" height="23"/>
+              <rect x="51" y="113" width="19" height="23"/>
+            </g>
+            <g id="avBoots" fill="transparent">
+              <rect x="29" y="128" width="21" height="15"/>
+              <rect x="50" y="128" width="21" height="15"/>
+            </g>
+            <g id="avChest" fill="transparent">
+              <rect x="27" y="54" width="46" height="50"/>
+              <rect x="13" y="54" width="18" height="16"/>
+              <rect x="69" y="54" width="18" height="16"/>
+            </g>
+            <g id="avHelm" fill="transparent">
+              <rect x="29" y="10" width="42" height="17"/>
+              <rect x="29" y="10" width="8" height="34"/>
+              <rect x="63" y="10" width="8" height="34"/>
+            </g>
+          </svg>
+          <img id="avatarHeld" alt="" aria-hidden="true">
+          <img id="avatarOff" alt="" aria-hidden="true">
+          <div id="avatarName">Jogador</div>
+          <div id="armorPts" title="Pontos de armadura">🛡 0/20</div>
+        </div>
+        <div id="offhandCol">
+          <div id="offhandSlot"></div>
+          <div class="offLbl">Mão<br>secundária</div>
+        </div>
+        <div id="craftBox">
+          <div id="craftLbl">Criação</div>
+          <div id="craftRow">
+            <div id="craftGrid"></div>
+            <div id="craftArrow" aria-hidden="true">➜</div>
+            <div id="craftOut"></div>
+          </div>
+          <div id="craftChoices"></div>
+        </div>
+      </section>
+      <section id="invMainPane">
+        <div class="invGrid" id="invGrid"></div>
+        <div class="recipeList hidden" id="recipeList"></div>
+        <p class="invHint" id="invHint"></p>
+        <div id="invHotbar" aria-label="Barra de itens"></div>
+      </section>
+    </div>
+    <div id="invTooltip" class="hidden" role="tooltip"></div>
+    <div id="invCursor" class="hidden" aria-hidden="true"><span class="count"></span></div>
   </div>
 </div>
 
@@ -1224,7 +1587,7 @@
    ⚠️ NUNCA cole aqui a chave service_role: ela ignora todas as
    proteções do banco. Só a chave publicável/anon pode ficar no jogo.
    ===================================================================== */
-var GAME_VERSION = "1.4.1";
+var GAME_VERSION = "1.5.0";
 window.CRAFTWORLD_CONFIG = {
   supabaseUrl: "https://qzpimeqhmisaopjglusq.supabase.co",
   supabasePublishableKey: "sb_publishable_9n7Ic26lavOXceackZaZbw_69daEX77"
@@ -1286,7 +1649,9 @@ var I={STICK:100,WPICK:101,SPICK:102,IPICK:103,DPICK:104,WAXE:105,SAXE:106,IAXE:
   QUARTZ:144,FLINT:145,FLINT_STEEL:146,COMPASS:147,CLOCK:148,MAP:149,PAPER:150,
   SUGAR:151,BOTTLE:152,POTION_HEAL:153,POTION_SPEED:154,POTION_NIGHT:155,
   POTION_BREATH:156,BOOK:157,GOLDEN_APPLE:158,ARROW:159,BOW:160,DSWORD:161,
-  BLAZE_ROD:162,TEAR:163,GUNPOWDER:164,THOR_AXE:165};
+  BLAZE_ROD:162,TEAR:163,GUNPOWDER:164,THOR_AXE:165,
+  HELM_I:166,CHEST_I:167,LEGS_I:168,BOOTS_I:169,
+  HELM_D:170,CHEST_D:171,LEGS_D:172,BOOTS_D:173};
 
 /* tiles do atlas 16x8 (0-45 originais, 46+ da 1.3.0) */
 var ATLAS_COLS=16,ATLAS_ROWS=8;
@@ -1332,7 +1697,7 @@ defBlock(B.IRON_ORE,'Minério de Ferro',T.IRON_ORE,T.IRON_ORE,T.IRON_ORE,{hard:3
 defBlock(B.GOLD_ORE,'Minério de Ouro',T.GOLD_ORE,T.GOLD_ORE,T.GOLD_ORE,{hard:3.4,tool:'pick',tier:3,xp:2});
 defBlock(B.DIAMOND_ORE,'Minério de Diamante',T.DIAMOND_ORE,T.DIAMOND_ORE,T.DIAMOND_ORE,{hard:3.6,tool:'pick',tier:3,drop:I.DIAMOND,xp:6});
 defBlock(B.BEDROCK,'Rocha Matriz',T.BEDROCK,T.BEDROCK,T.BEDROCK,{hard:Infinity,drop:0});
-defBlock(B.TABLE,'Bancada de Trabalho',T.TABLE_TOP,T.TABLE_SIDE,T.PLANKS,{hard:1.6,tool:'axe'});
+defBlock(B.TABLE,'Bancada de Trabalho',T.TABLE_TOP,T.TABLE_SIDE,T.PLANKS,{hard:1.6,tool:'axe',interact:'table'});
 defBlock(B.TORCH,'Tocha',T.TORCH,T.TORCH,T.TORCH,{hard:.05,transparent:true,plant:true,solid:false});
 defBlock(B.FLOWER,'Flor',T.FLOWER,T.FLOWER,T.FLOWER,{hard:.05,transparent:true,plant:true,solid:false});
 defBlock(B.TALLGRASS,'Grama Alta',T.TALLGRASS,T.TALLGRASS,T.TALLGRASS,{hard:.05,transparent:true,plant:true,solid:false,drop:0});
@@ -1344,7 +1709,7 @@ defBlock(B.CLAY,'Argila',T.CLAY,T.CLAY,T.CLAY,{hard:.55,tool:'shovel'});
 defBlock(B.ICE,'Gelo',T.ICE,T.ICE,T.ICE,{hard:.5,tool:'pick',transparent:true,drop:0});
 defBlock(B.BIRCH_LOG,'Tronco de Bétula',T.LOG_TOP,T.BIRCH_LOG,T.LOG_TOP,{hard:1.7,tool:'axe'});
 defBlock(B.BIRCH_LEAVES,'Folhas de Bétula',T.BIRCH_LEAVES,T.BIRCH_LEAVES,T.BIRCH_LEAVES,{hard:.18,drop:0});
-defBlock(B.FURNACE,'Fornalha',T.STONE,T.FURNACE,T.STONE,{hard:3,tool:'pick',tier:1});
+defBlock(B.FURNACE,'Fornalha',T.STONE,T.FURNACE,T.STONE,{hard:3,tool:'pick',tier:1,interact:'furnace'});
 defBlock(B.WOOL,'Lã',T.WOOL,T.WOOL,T.WOOL,{hard:.7});
 defBlock(B.MELON,'Melancia',T.MELON,T.MELON,T.MELON,{hard:.8,tool:'axe'});
 defBlock(B.WATER,'Água',T.WATER,T.WATER,T.WATER,{hard:Infinity,transparent:true,liquid:true,solid:false,drop:0});
@@ -1482,6 +1847,16 @@ defItem(I.TEAR,'Lágrima de Fantasma',{color:'#bfe8f5',icon:'gem'});
 defItem(I.GUNPOWDER,'Pólvora',{color:'#5a5a5e',icon:'dust'});
 /* 1.4.1: Machado do Thor — lendário, arremessável, chama raio */
 defItem(I.THOR_AXE,'Machado do Thor',{tool:'axe',tier:5,damage:11,color:'#9fd8ff',icon:'thoraxe',dur:1500});
+/* 1.5.0: armaduras (slots do inventário estilo original) armor:0 capacete,
+   1 peitoral, 2 calça, 3 botas; points = pontos de proteção (4% cada) */
+defItem(I.HELM_I,'Capacete de Ferro',{armor:0,points:2,dur:240,color:'#d7d7de',icon:'helmet'});
+defItem(I.CHEST_I,'Peitoral de Ferro',{armor:1,points:6,dur:350,color:'#d7d7de',icon:'chestplate'});
+defItem(I.LEGS_I,'Calça de Ferro',{armor:2,points:5,dur:330,color:'#c9c9d2',icon:'leggings'});
+defItem(I.BOOTS_I,'Botas de Ferro',{armor:3,points:2,dur:280,color:'#c9c9d2',icon:'boots'});
+defItem(I.HELM_D,'Capacete de Diamante',{armor:0,points:3,dur:520,color:'#5fe8dd',icon:'helmet'});
+defItem(I.CHEST_D,'Peitoral de Diamante',{armor:1,points:8,dur:760,color:'#5fe8dd',icon:'chestplate'});
+defItem(I.LEGS_D,'Calça de Diamante',{armor:2,points:6,dur:700,color:'#4fd8cc',icon:'leggings'});
+defItem(I.BOOTS_D,'Botas de Diamante',{armor:3,points:3,dur:600,color:'#4fd8cc',icon:'boots'});
 /* durabilidade das ferramentas (estilo Java): usos antes de quebrar */
 [[I.WPICK,70],[I.WAXE,70],[I.WSWORD,70],[I.WSHOVEL,70],
  [I.SPICK,150],[I.SAXE,150],[I.SSWORD,150],[I.SSHOVEL,150],
@@ -1534,6 +1909,8 @@ var player={x:.5,y:24,z:.5,vx:0,vy:0,vz:0,yaw:0,pitch:-0.2,onGround:false,flying
 var spawn={x:.5,y:24,z:.5},spawnYaw=0;
 var health=20,hunger=20,xp=0,xpLevel=0,selected=0;
 var invSlots=new Array(36).fill(null);   /* 0-8 hotbar, 9-35 mochila */
+var armorSlots=[null,null,null,null];    /* 1.5.0: capacete/peitoral/calça/botas */
+var offhand=null;                        /* 1.5.0: mão secundária (escudo) */
 var dayCount=1,clockHours=8,weather='clear',weatherTimer=240;
 var keys={},joy={x:0,y:0,active:false,sprint:false};
 var sprintToggled=false;
@@ -2183,6 +2560,32 @@ function iconURL(id){
       g.beginPath();g.moveTo(8,14);g.lineTo(13,20);g.lineTo(9,20);
       g.lineTo(14,27);g.stroke();
       g.fillStyle='#54c8ff';g.beginPath();g.arc(11,44,3.4,0,Math.PI*2);g.fill();}
+    else if(it.icon==='helmet'){
+      g.fillStyle=it.color;
+      g.beginPath();g.arc(24,27,16,Math.PI,0);g.fill();
+      g.fillRect(8,25,7,15);g.fillRect(33,25,7,15);g.fillRect(8,25,32,5);
+      g.fillStyle='rgba(255,255,255,.55)';g.fillRect(13,14,10,5);
+      g.fillStyle='rgba(0,0,0,.22)';g.fillRect(8,36,32,4);}
+    else if(it.icon==='chestplate'){
+      g.fillStyle=it.color;
+      g.beginPath();g.moveTo(15,7);g.lineTo(33,7);g.lineTo(42,15);
+      g.lineTo(37,22);g.lineTo(37,42);g.lineTo(11,42);g.lineTo(11,22);
+      g.lineTo(6,15);g.closePath();g.fill();
+      g.fillStyle='rgba(0,0,0,.25)';g.fillRect(11,36,26,5);
+      g.fillStyle='rgba(255,255,255,.5)';g.fillRect(15,11,7,24);
+      g.fillStyle='rgba(0,0,0,.3)';g.fillRect(22,7,4,8);}
+    else if(it.icon==='leggings'){
+      g.fillStyle=it.color;
+      g.fillRect(12,6,24,10);
+      g.fillRect(12,16,10,27);g.fillRect(26,16,10,27);
+      g.fillStyle='rgba(255,255,255,.45)';g.fillRect(14,8,5,32);
+      g.fillStyle='rgba(0,0,0,.25)';g.fillRect(12,38,10,5);g.fillRect(26,38,10,5);}
+    else if(it.icon==='boots'){
+      g.fillStyle=it.color;
+      g.fillRect(9,12,11,22);g.fillRect(9,30,17,9);
+      g.fillRect(29,12,11,22);g.fillRect(29,30,15,9);
+      g.fillStyle='rgba(255,255,255,.5)';g.fillRect(11,14,4,18);g.fillRect(31,14,4,18);
+      g.fillStyle='rgba(0,0,0,.3)';g.fillRect(9,36,17,3);g.fillRect(29,36,15,3);}
     else{g.fillStyle=it.color;g.fillRect(11,11,26,26);}
   }
   iconCache[id]=c.toDataURL();
@@ -4324,9 +4727,16 @@ function wearSelected(amount){
   scheduleSave();
 }
 function hasShield(){
+  if(offhand&&offhand.id===I.SHIELD)return offhand;
   for(var i=0;i<9;i++)
     if(invSlots[i]&&invSlots[i].id===I.SHIELD)return invSlots[i];
   return null;
+}
+function armorPoints(){
+  var n=0;
+  armorSlots.forEach(function(s){
+    if(s&&ITEMS[s.id]&&ITEMS[s.id].points)n+=ITEMS[s.id].points;});
+  return n;
 }
 
 /* ================= Raycast voxel (DDA) ================= */
@@ -5039,6 +5449,8 @@ function interactBlock(hit){
     toast('🧨 Acenda a TNT com isqueiro ou redstone — e corra!');
     return;
   }
+  if(kind==='table'){openInventory('craft',{station:'table'});return;}
+  if(kind==='furnace'){openInventory('craft',{station:'furnace'});return;}
   if(kind==='chest'){openChest(hit.x,hit.y,hit.z);return;}
   if(kind==='enchant'){openEnchant(hit.x,hit.y,hit.z);return;}
   if(kind==='anvil'){openAnvil(hit.x,hit.y,hit.z);return;}
@@ -5523,6 +5935,7 @@ function damage(amount,msg,src){
       if(shield){
         shield.dur-=1;
         if(shield.dur<=0){
+          if(offhand===shield)offhand=null;
           for(var i=0;i<9;i++)if(invSlots[i]===shield)invSlots[i]=null;
           toast('💥 Seu escudo quebrou!');
           updateHotbar();
@@ -5535,6 +5948,20 @@ function damage(amount,msg,src){
       }
     }
   }
+  /* 1.5.0: armadura reduz o dano de golpes (4% por ponto, máx. 80%) */
+  if(src&&amount>0){
+    var pts=armorPoints();
+    if(pts>0){
+      amount=Math.max(1,Math.round(amount*(1-Math.min(.8,pts*.04))));
+      armorSlots.forEach(function(s,i){
+        if(!s||!ITEMS[s.id]||!ITEMS[s.id].dur)return;
+        if(s.dur==null)s.dur=ITEMS[s.id].dur;
+        s.dur-=1;
+        if(s.dur<=0){armorSlots[i]=null;
+          toast('💥 Sua '+nameOf(s.id)+' quebrou!');}
+      });
+    }
+  }
   health-=amount;if(src)hurtCd=.38;
   SFX.hurt();updateVitals();
   var f=$('damageFlash');f.style.opacity=1;
@@ -5544,6 +5971,7 @@ function damage(amount,msg,src){
   scheduleSave();
 }
 function die(msg){
+  closeInventory();
   dead=true;cancelThorProj();health=0;resetInputs();updateVitals();
   $('deathInfo').textContent=(msg||'Os monstros da noite levaram a melhor desta vez.')+
     ' Você sobreviveu até o Dia '+dayCount+', nível '+xpLevel+'.';
@@ -7620,7 +8048,16 @@ var RECIPES=[
   {out:B.NETHER_BRICK,n:1,cost:[[B.NETHERRACK,1],[I.COAL,1]],furnace:true,label:'1 pedra infernal + 1 carvão (fornalha)'},
   {out:B.GLASS,n:1,cost:[[B.SAND,1],[I.COAL,1]],furnace:true,label:'1 areia + 1 carvão (fornalha)'},
   /* ----- 1.4.1: Machado do Thor (receita lendária) ----- */
-  {out:I.THOR_AXE,n:1,cost:[[I.DIAMOND,3],[I.IRON,4],[B.LOG,2]],table:true,label:'3 diamantes + 4 barras de ferro + 2 troncos ⚡'}
+  {out:I.THOR_AXE,n:1,cost:[[I.DIAMOND,3],[I.IRON,4],[B.LOG,2]],table:true,label:'3 diamantes + 4 barras de ferro + 2 troncos ⚡'},
+  /* ----- 1.5.0: armaduras ----- */
+  {out:I.HELM_I,n:1,cost:[[I.IRON,5]],table:true,label:'5 barras de ferro'},
+  {out:I.CHEST_I,n:1,cost:[[I.IRON,8]],table:true,label:'8 barras de ferro'},
+  {out:I.LEGS_I,n:1,cost:[[I.IRON,7]],table:true,label:'7 barras de ferro'},
+  {out:I.BOOTS_I,n:1,cost:[[I.IRON,4]],table:true,label:'4 barras de ferro'},
+  {out:I.HELM_D,n:1,cost:[[I.DIAMOND,5]],table:true,label:'5 diamantes'},
+  {out:I.CHEST_D,n:1,cost:[[I.DIAMOND,8]],table:true,label:'8 diamantes'},
+  {out:I.LEGS_D,n:1,cost:[[I.DIAMOND,7]],table:true,label:'7 diamantes'},
+  {out:I.BOOTS_D,n:1,cost:[[I.DIAMOND,4]],table:true,label:'4 diamantes'}
 ];
 function nearBlock(type,radius){
   var px=Math.floor(player.x),py=Math.floor(player.y),pz=Math.floor(player.z);
@@ -7677,8 +8114,37 @@ function craftRecipe(idx){
   scheduleSave();
 }
 
-/* ================= Inventário (grade + abas + busca) ================= */
-var invTab='all';
+/* ================= Inventário estilo original (1.5.0) =================
+   Painel cinza claro, abas superiores com ícones, personagem com slots de
+   armadura + mão secundária, criação 2x2 (3x3 na bancada), grade de 9
+   colunas, hotbar separada, busca no criativo, tooltip ao segurar,
+   arrastar/tocar para mover pilhas e segurar/botão direito para dividir.
+   Arte própria inspirada no padrão oficial — sem arquivos da Mojang. */
+var invTab='bag';
+var invStation=null;              /* null | 'table' | 'furnace' */
+var cursorStack=null;             /* pilha "na mão" do cursor/toque */
+var craftGrid=new Array(9).fill(null);
+var craftSize=2;
+var craftChoice=-1;               /* receita escolhida quando há empate */
+var invDrag=null,invSuppressClickUntil=0,invTooltipTimer=null;
+var ARMOR_GHOSTS=['🪖','🦺','👖','🥾'];
+var INV_TABS_CREATIVE=[
+  ['build','🧱','Construção'],['nature','🌿','Natureza'],
+  ['equip','⚔️','Equipamentos'],['items','🧺','Itens'],
+  ['all','🔎','Tudo'],['bag','🎒','Mochila'],['craft','🔨','Criar']];
+var INV_TABS_SURVIVAL=[
+  ['bag','🧍','Personagem'],['craft','🔨','Criar itens']];
+function invView(){
+  if(invTab==='craft')return 'craft';
+  if(invTab==='bag')return 'bag';
+  return 'catalog';
+}
+function normalizeInvTab(){
+  var valid=(mode==='creative'?INV_TABS_CREATIVE:INV_TABS_SURVIVAL)
+    .map(function(t){return t[0];});
+  if(valid.indexOf(invTab)===-1)
+    invTab=mode==='creative'?'build':'bag';
+}
 function allCatalogIds(){
   var ids=[];
   var hidden={};
@@ -7692,129 +8158,576 @@ function allCatalogIds(){
   Object.keys(ITEMS).forEach(function(k){ids.push(+k);});
   return ids;
 }
-function renderInvHotbar(){
-  var bar=$('invHotbar'),html='';
-  for(var i=0;i<9;i++)html+=slotHTML(invSlots[i],i);
-  bar.innerHTML=html;
-  Array.prototype.forEach.call(bar.children,function(el){
-    el.addEventListener('pointerdown',function(e){
-      e.preventDefault();selectSlot(+el.getAttribute('data-slot'));
-    });
-  });
+var NATURE_BLOCKS={};
+[B.GRASS,B.DIRT,B.LOG,B.LEAVES,B.SAND,B.SNOW,B.GRAVEL,B.COAL_ORE,B.IRON_ORE,
+ B.GOLD_ORE,B.DIAMOND_ORE,B.FLOWER,B.TALLGRASS,B.CACTUS,B.PUMPKIN,B.CLAY,
+ B.ICE,B.BIRCH_LOG,B.BIRCH_LEAVES,B.MELON,B.SEAGRASS,B.KELP,B.REDSTONE_ORE,
+ B.LAPIS_ORE,B.EMERALD_ORE,B.SUGARCANE,B.NETHERRACK,B.SOULSAND,B.QUARTZ_ORE,
+ B.BASALT,B.MAGMA,B.WHEAT,B.FARMLAND,B.COBWEB,B.MOSSY,B.OBSIDIAN,B.CRYING
+].forEach(function(id){NATURE_BLOCKS[id]=1;});
+function catalogCategory(id){
+  var it=ITEMS[id];
+  if(isBlockId(id))return NATURE_BLOCKS[id]?'nature':'build';
+  if(it&&(it.armor!=null||it.tool==='pick'||it.tool==='axe'||
+     it.tool==='sword'||it.tool==='shovel'||it.tool==='shield'||
+     it.tool==='bow'||it.tool==='rod'||it.tool==='bucket'||
+     it.tool==='boat'||it.tool==='steel'))return 'equip';
+  if(it&&it.food)return 'nature';
+  return 'items';
 }
-function renderInventory(){
-  var grid=$('invGrid'),recipes=$('recipeList'),search=$('invSearch');
-  search.classList.toggle('hidden',!(mode==='creative'&&invTab!=='craft'));
-  $('invTitle').textContent=mode==='creative'?'Inventário Criativo':'Inventário';
-  if(invTab==='craft'){
-    grid.classList.add('hidden');recipes.classList.remove('hidden');
-    var html='';
-    RECIPES.forEach(function(r,i){
-      var st=recipeState(r);
-      html+='<div class="recipe"><div class="rIco" style="background-image:url('+iconURL(r.out)+')">'+
-        (r.n>1?'<span class="count">'+r.n+'</span>':'')+'</div>'+
-        '<div class="rMeta"><div class="rName">'+nameOf(r.out)+(r.n>1?' ×'+r.n:'')+'</div>'+
-        '<div class="rCost">'+r.label+
-        (st.ok?'':'<br><span class="lack">'+st.missing+'</span>')+'</div></div>'+
-        '<button class="mcBtn green" data-recipe="'+i+'" '+(st.ok?'':'disabled title="'+
-        escapeHtml(st.missing)+'"')+'>Criar</button></div>';
-    });
-    recipes.innerHTML=html;
-    Array.prototype.forEach.call(recipes.querySelectorAll('[data-recipe]'),function(btn){
-      btn.addEventListener('click',function(){craftRecipe(+btn.getAttribute('data-recipe'));});
-    });
-    $('invHint').textContent=mode==='creative'
-      ?'No Criativo você cria qualquer item de graça. Toque num item para pôr na barra.'
-      :'Receitas com bancada/fornalha precisam dela por perto ou na mochila. O item criado vai para a mochila/barra.';
-  }else{
-    recipes.classList.add('hidden');grid.classList.remove('hidden');
-    var q=(search.value||'').trim().toLowerCase();
-    var ids;
-    if(mode==='creative'){
-      ids=allCatalogIds().filter(function(id){
-        if(invTab==='blocks'&&!isBlockId(id))return false;
-        if(invTab==='items'&&isBlockId(id))return false;
-        if(q&&nameOf(id).toLowerCase().indexOf(q)===-1)return false;
-        return true;
-      });
-    }else{
-      var seen={};ids=[];
-      invSlots.forEach(function(s){
-        if(s&&!seen[s.id]){seen[s.id]=1;ids.push(s.id);}
-      });
-      ids=ids.filter(function(id){
-        if(invTab==='blocks'&&!isBlockId(id))return false;
-        if(invTab==='items'&&isBlockId(id))return false;
-        return true;
-      });
-    }
-    if(!ids.length){
-      grid.innerHTML='<p class="invHint" style="grid-column:1/-1">'+
-        (mode==='creative'?'Nada encontrado para essa busca.':'Sua mochila está vazia. Quebre blocos e colete os itens do chão!')+'</p>';
-    }else{
-      grid.innerHTML=ids.map(function(id){
-        var count=mode==='creative'?'∞':countItem(id);
-        return '<button class="invCell" data-id="'+id+'" aria-label="'+escapeHtml(nameOf(id))+'" '+
-          'style="background-image:url('+iconURL(id)+')" title="'+escapeHtml(nameOf(id))+'">'+
-          '<span class="count">'+count+'</span></button>';
-      }).join('');
-      Array.prototype.forEach.call(grid.children,function(el){
-        if(!el.getAttribute||!el.getAttribute('data-id'))return;
-        el.addEventListener('click',function(){pickFromInventory(+el.getAttribute('data-id'));});
-      });
-    }
-    $('invHint').textContent=mode==='creative'
-      ?'Toque num bloco/item para colocar no espaço selecionado da barra (ilimitado).'
-      :'Toque num item para mover para o espaço selecionado da barra. Ferramentas certas quebram mais rápido!';
-  }
-  renderInvHotbar();
+/* ----- recipientes de slots (mochila/hotbar, armadura, mão 2ª, criação) */
+function contGet(cont,i){
+  if(cont==='inv')return invSlots[i];
+  if(cont==='armor')return armorSlots[i];
+  if(cont==='off')return offhand;
+  if(cont==='craft')return craftGrid[i];
+  return null;
 }
-function pickFromInventory(id){
-  ensureAudio();SFX.click();
-  if(mode==='creative'){
-    invSlots[selected]={id:id,count:64};
-  }else{
-    /* troca o espaço selecionado com a pilha desse item na mochila */
-    var from=-1;
-    for(var i=0;i<36;i++){
-      if(invSlots[i]&&invSlots[i].id===id&&i!==selected){from=i;break;}
+function contSet(cont,i,v){
+  if(cont==='inv')invSlots[i]=v;
+  else if(cont==='armor')armorSlots[i]=v;
+  else if(cont==='off')offhand=v;
+  else if(cont==='craft')craftGrid[i]=v;
+}
+function contValid(cont,i,slot){
+  if(!slot)return true;
+  if(cont==='armor')
+    return !!(ITEMS[slot.id]&&ITEMS[slot.id].armor===i);
+  return true;
+}
+function stackableWith(a,b){
+  return a&&b&&a.id===b.id&&!a.ench&&!b.ench&&!a.name&&!b.name&&
+    a.dur==null&&b.dur==null&&stackMaxOf(a.id)>1;
+}
+function cloneStack(s){
+  if(!s)return null;
+  var c={id:s.id,count:s.count};
+  if(s.ench)c.ench=s.ench;
+  if(s.name)c.name=s.name;
+  if(s.dur!=null)c.dur=s.dur;
+  return c;
+}
+/* toque num slot: pegar / soltar / juntar / trocar (half = dividir) */
+function tapSlot(cont,i,half){
+  var slot=contGet(cont,i);
+  ensureAudio();
+  if(!cursorStack){
+    if(!slot)return false;
+    if(half&&slot.count>1){
+      var take=Math.ceil(slot.count/2);
+      cursorStack=cloneStack(slot);cursorStack.count=take;
+      slot.count-=take;
+      if(slot.count<=0)contSet(cont,i,null);
+    }else{
+      cursorStack=slot;contSet(cont,i,null);
     }
-    if(from===-1){
-      if(invSlots[selected]&&invSlots[selected].id===id)toast(nameOf(id)+' já está na sua mão.');
-      return;
-    }
-    var tmp=invSlots[selected];
-    invSlots[selected]=invSlots[from];
-    invSlots[from]=tmp;
+    SFX.click();afterInvChange();return true;
   }
-  updateHotbar();renderInventory();
-  toast(nameOf(id)+' na mão.');
+  if(!contValid(cont,i,cursorStack)){
+    toast(cont==='armor'
+      ?'Esse espaço é só para '+
+        ['capacete','peitoral','calça','botas'][i]+'.'
+      :'Não cabe aí.');
+    return false;
+  }
+  if(!slot){
+    if(half&&cursorStack.count>1){
+      var one=cloneStack(cursorStack);one.count=1;
+      contSet(cont,i,one);cursorStack.count-=1;
+    }else{
+      contSet(cont,i,cursorStack);cursorStack=null;
+    }
+    SFX.click();afterInvChange();return true;
+  }
+  if(stackableWith(slot,cursorStack)){
+    var room=stackMaxOf(slot.id)-slot.count;
+    var move=half?Math.min(1,room):Math.min(room,cursorStack.count);
+    if(move<=0){toast('Pilha cheia (máx. '+stackMaxOf(slot.id)+').');return false;}
+    slot.count+=move;cursorStack.count-=move;
+    if(cursorStack.count<=0)cursorStack=null;
+    SFX.click();afterInvChange();return true;
+  }
+  /* itens diferentes: troca, se o que sai também couber no cursor */
+  contSet(cont,i,cursorStack);cursorStack=slot;
+  SFX.click();afterInvChange();return true;
+}
+function afterInvChange(){
+  updateHotbar();
+  renderInventory();
   scheduleSave();
 }
-function openInventory(tab){
+/* devolve pilha solta (cursor/criação) sem perder encantamento/durabilidade */
+function returnStack(slot){
+  if(!slot)return;
+  if(slot.ench||slot.name||slot.dur!=null||stackMaxOf(slot.id)===1){
+    var free=invSlots.indexOf(null);
+    if(free!==-1){invSlots[free]=slot;return;}
+    spawnDrop(player.x,player.y+.7,player.z,slot.id,slot.count);
+    return;
+  }
+  if(!addItem(slot.id,slot.count))
+    spawnDrop(player.x,player.y+.7,player.z,slot.id,slot.count);
+}
+function returnLooseItems(){
+  if(cursorStack){returnStack(cursorStack);cursorStack=null;}
+  for(var i=0;i<9;i++)
+    if(craftGrid[i]){returnStack(craftGrid[i]);craftGrid[i]=null;}
+  craftChoice=-1;
+}
+function shrinkCraftGrid(size){
+  if(size>=3)return;
+  for(var i=size*size;i<9;i++)
+    if(craftGrid[i]){returnStack(craftGrid[i]);craftGrid[i]=null;}
+}
+/* ----- criação na grade 2x2 / 3x3 (casa com as receitas por custo) ----- */
+function craftMatches(){
+  var counts={},total=0,cells=craftSize*craftSize;
+  for(var i=0;i<cells;i++){
+    var s=craftGrid[i];
+    if(s){counts[s.id]=(counts[s.id]||0)+s.count;total+=s.count;}
+  }
+  if(!total)return [];
+  var out=[];
+  RECIPES.forEach(function(r,idx){
+    if(r.furnace)return;
+    if(r.table&&craftSize<3&&mode!=='creative')return;
+    var need=0,ok=true;
+    r.cost.forEach(function(c){
+      need+=c[1];
+      if(counts[c[0]]!==c[1])ok=false;
+    });
+    if(ok&&need===total)out.push(idx);
+  });
+  return out;
+}
+function craftCurrentRecipe(){
+  var m=craftMatches();
+  if(!m.length)return -1;
+  if(m.indexOf(craftChoice)!==-1)return craftChoice;
+  return m[0];
+}
+function takeCraftOutput(){
+  var idx=craftCurrentRecipe();
+  if(idx===-1)return;
+  var r=RECIPES[idx];
+  ensureAudio();
+  if(cursorStack&&!(stackableWith(cursorStack,{id:r.out,count:r.n})&&
+     cursorStack.count+r.n<=stackMaxOf(r.out))){
+    toast('Solte o que está na mão do cursor para pegar o resultado.');
+    return;
+  }
+  /* consome exatamente o custo, de qualquer célula da grade */
+  r.cost.forEach(function(c){
+    var need=c[1];
+    for(var i=0;i<craftSize*craftSize&&need>0;i++){
+      var s=craftGrid[i];
+      if(s&&s.id===c[0]){
+        var take=Math.min(s.count,need);
+        s.count-=take;need-=take;
+        if(s.count<=0)craftGrid[i]=null;
+      }
+    }
+  });
+  if(cursorStack)cursorStack.count+=r.n;
+  else cursorStack={id:r.out,count:r.n};
+  SFX.craft();
+  if(mode==='survival')gainXp(1);
+  toast('Criado: '+r.n+'× '+nameOf(r.out));
+  afterInvChange();
+}
+/* ----- HTML dos slots ----- */
+function durBarHTML(slot){
+  if(!slot||!ITEMS[slot.id]||!ITEMS[slot.id].dur||slot.dur==null||
+     slot.dur>=ITEMS[slot.id].dur)return '';
+  var pct=clamp(slot.dur/ITEMS[slot.id].dur*100,2,100);
+  var col=pct>50?'#57c90e':(pct>22?'#f7b731':'#e23b3b');
+  return '<span class="durBar"><i style="width:'+pct+'%;background:'+col+'"></i></span>';
+}
+function mcSlotHTML(slot,cont,i,opts){
+  opts=opts||{};
+  var label=slot?slotDisplayName(slot):(opts.emptyLabel||'Espaço vazio');
+  return '<button class="mcSlot'+(opts.cls?' '+opts.cls:'')+
+    (slot?'':' empty')+'" data-cont="'+cont+'" data-idx="'+i+'" '+
+    'aria-label="'+escapeHtml(label)+'"'+
+    (slot?' style="background-image:url('+iconURL(slot.id)+')"':'')+'>'+
+    (slot&&(slot.ench||slot.id===I.THOR_AXE)?'<span class="enchGlint"></span>':'')+
+    (!slot&&opts.ghost?'<span class="ghost" aria-hidden="true">'+opts.ghost+'</span>':'')+
+    '<span class="count">'+(slot&&slot.count>1?slot.count:'')+'</span>'+
+    durBarHTML(slot)+'</button>';
+}
+function renderInvHotbar(){
+  var bar=$('invHotbar');
+  if(!bar)return;
+  var html='';
+  for(var i=0;i<9;i++)
+    html+=mcSlotHTML(invSlots[i],'inv',i,{cls:i===selected?'sel':''});
+  bar.innerHTML=html;
+  updateAvatar();
+}
+function updateAvatar(){
+  var box=$('avatarBox');
+  if(!box)return;
+  var fills=['avHelm','avChest','avLegs','avBoots'];
+  armorSlots.forEach(function(s,i){
+    var g=$(fills[i]);
+    if(g)g.setAttribute('fill',
+      s&&ITEMS[s.id]?ITEMS[s.id].color:'transparent');
+  });
+  var held=$('avatarHeld'),off=$('avatarOff');
+  var hid=selectedId();
+  held.style.display=hid?'block':'none';
+  if(hid)held.src=iconURL(hid);
+  off.style.display=offhand?'block':'none';
+  if(offhand)off.src=iconURL(offhand.id);
+  $('armorPts').textContent='🛡 '+armorPoints()+'/20';
+  var name=($('mpNameInput')&&$('mpNameInput').value.trim())||'Jogador';
+  $('avatarName').textContent=name;
+}
+function renderInventory(){
+  normalizeInvTab();
+  var view=invView();
+  var panel=$('invPanel');
+  panel.setAttribute('data-view',view);
+  /* tamanho da grade de criação: 2x2 na mochila, 3x3 na bancada/criativo */
+  var wantSize=view==='craft'&&
+    (invStation==='table'||mode==='creative'||nearBlock(B.TABLE,4))?3:2;
+  if(wantSize!==craftSize){
+    if(wantSize<craftSize)shrinkCraftGrid(wantSize);
+    craftSize=wantSize;
+  }
+  /* abas */
+  var tabs=mode==='creative'?INV_TABS_CREATIVE:INV_TABS_SURVIVAL;
+  $('invTabs').innerHTML=tabs.map(function(t){
+    var on=t[0]===invTab;
+    return '<button class="tab'+(on?' sel':'')+'" data-invtab="'+t[0]+'" '+
+      'role="tab" aria-selected="'+on+'" aria-pressed="'+on+'">'+
+      '<span class="tabIco" aria-hidden="true">'+t[1]+'</span>'+
+      '<span class="tabLbl">'+t[2]+'</span></button>';
+  }).join('');
+  $('invTitle').textContent=
+    invStation==='furnace'&&view==='craft'?'Fornalha':
+    view==='craft'?(craftSize===3?'Bancada de Trabalho':'Criar itens'):
+    mode==='creative'&&view==='catalog'?'Inventário Criativo':'Inventário';
+  $('invSearchRow').classList.toggle('hidden',view!=='catalog');
+  /* personagem: armadura + mão secundária + criação */
+  $('armorCol').innerHTML=armorSlots.map(function(s,i){
+    return mcSlotHTML(s,'armor',i,{ghost:ARMOR_GHOSTS[i],
+      emptyLabel:'Espaço de '+['capacete','peitoral','calça','botas'][i]});
+  }).join('');
+  $('offhandSlot').innerHTML=mcSlotHTML(offhand,'off',0,
+    {ghost:'🛡️',emptyLabel:'Mão secundária (escudo)'});
+  $('craftLbl').textContent=invStation==='furnace'&&view==='craft'
+    ?'Fundição pelo livro abaixo'
+    :'Criação '+(craftSize===3?'3×3':'2×2');
+  var cg=$('craftGrid');
+  cg.className='sz'+craftSize;
+  var chtml='';
+  for(var ci=0;ci<craftSize*craftSize;ci++)
+    chtml+=mcSlotHTML(craftGrid[ci],'craft',ci,{});
+  cg.innerHTML=chtml;
+  var matches=craftMatches(),cur=craftCurrentRecipe();
+  $('craftOut').innerHTML=cur===-1
+    ?'<button class="mcSlot empty" data-output="1" aria-label="Resultado da criação"></button>'
+    :'<button class="mcSlot outputReady" data-output="1" '+
+      'aria-label="Pegar '+escapeHtml(nameOf(RECIPES[cur].out))+'" '+
+      'style="background-image:url('+iconURL(RECIPES[cur].out)+')">'+
+      '<span class="count">'+(RECIPES[cur].n>1?RECIPES[cur].n:'')+'</span></button>';
+  $('craftChoices').innerHTML=matches.length>1
+    ?matches.map(function(idx){
+        return '<button class="choiceBtn'+(idx===cur?' sel':'')+'" '+
+          'data-choice="'+idx+'" aria-label="Criar '+
+          escapeHtml(nameOf(RECIPES[idx].out))+'" title="'+
+          escapeHtml(nameOf(RECIPES[idx].out))+'" '+
+          'style="background-image:url('+iconURL(RECIPES[idx].out)+')"></button>';
+      }).join('')
+    :'';
+  /* área principal */
+  var grid=$('invGrid'),recipes=$('recipeList');
+  if(view==='bag'){
+    recipes.classList.add('hidden');grid.classList.remove('hidden');
+    var html='';
+    for(var i=9;i<36;i++)html+=mcSlotHTML(invSlots[i],'inv',i,{});
+    grid.innerHTML=html;
+    $('invHint').textContent=mode==='creative'
+      ?'Sua mochila e armadura. Toque para pegar/soltar, arraste para mover, segure para ver o nome e dividir a pilha.'
+      :'Toque para pegar/soltar · arraste para mover · segure para ver o nome e dividir a pilha. Escudo na mão secundária bloqueia segurando AGACHAR.';
+  }else if(view==='catalog'){
+    recipes.classList.add('hidden');grid.classList.remove('hidden');
+    var q=($('invSearch').value||'').trim().toLowerCase();
+    var ids=allCatalogIds().filter(function(id){
+      if(invTab!=='all'&&catalogCategory(id)!==invTab)return false;
+      if(q&&nameOf(id).toLowerCase().indexOf(q)===-1)return false;
+      return true;
+    });
+    grid.innerHTML=ids.length
+      ?ids.map(function(id){
+          return '<button class="mcSlot catalogCell" data-catalog="'+id+'" '+
+            'aria-label="'+escapeHtml(nameOf(id))+'" '+
+            'style="background-image:url('+iconURL(id)+')">'+
+            '<span class="count">∞</span></button>';
+        }).join('')
+      :'<p class="invHint" style="grid-column:1/-1">Nada encontrado para essa busca.</p>';
+    $('invHint').textContent=
+      'Toque num item para pegar a pilha e toque num espaço da barra/mochila para soltar. Toque duas vezes para pôr direto na mão.';
+  }else{
+    grid.classList.add('hidden');recipes.classList.remove('hidden');
+    var list=RECIPES.map(function(r,i){return i;}).filter(function(i){
+      return invStation==='furnace'?!!RECIPES[i].furnace:true;
+    });
+    recipes.innerHTML=list.map(function(i){
+      var r=RECIPES[i],st=recipeState(r);
+      return '<div class="recipe"><div class="rIco" style="background-image:url('+
+        iconURL(r.out)+')">'+(r.n>1?'<span class="count">'+r.n+'</span>':'')+
+        '</div><div class="rMeta"><div class="rName">'+nameOf(r.out)+
+        (r.n>1?' ×'+r.n:'')+'</div><div class="rCost">'+r.label+
+        (st.ok?'':'<br><span class="lack">'+st.missing+'</span>')+
+        '</div></div><button class="mcBtn green" data-recipe="'+i+'" '+
+        (st.ok?'':'disabled title="'+escapeHtml(st.missing)+'"')+
+        '>Criar</button></div>';
+    }).join('');
+    $('invHint').textContent=invStation==='furnace'
+      ?'Escolha o que fundir: o resultado vai para a mochila/barra.'
+      :(craftSize===3
+        ?'Monte a receita na grade 3×3 e toque no resultado — ou use o livro de receitas abaixo.'
+        :'Monte a receita na grade 2×2 e toque no resultado. Receitas de bancada pedem a bancada por perto (grade 3×3) ou o livro abaixo.');
+  }
+  renderInvHotbar();
+  updateCursorGhost();
+}
+/* pegar do catálogo criativo (pilha ilimitada no cursor) */
+function pickFromInventory(id){
+  ensureAudio();SFX.click();
+  cursorStack={id:id,count:stackMaxOf(id)};
+  renderInventory();
+}
+function catalogTap(id){
+  if(cursorStack&&cursorStack.id===id&&!cursorStack.ench){
+    cursorStack=null;ensureAudio();SFX.click();renderInventory();return;
+  }
+  pickFromInventory(id);
+}
+/* ----- tooltip + pilha seguindo o dedo/mouse ----- */
+function tooltipHTML(slot){
+  if(!slot)return '';
+  var it=ITEMS[slot.id],sub=[];
+  if(enchLabel(slot))sub.push(enchLabel(slot));
+  if(it&&it.armor!=null)sub.push('🛡 +'+it.points+' de armadura');
+  if(it&&it.food)sub.push('🍖 Restaura '+it.food+' de fome');
+  if(it&&it.potion)sub.push('🧪 Poção — use o botão BEBER');
+  if(it&&it.damage&&it.tool)sub.push('⚔ Dano '+it.damage);
+  if(it&&it.dur)sub.push('Durabilidade '+
+    (slot.dur==null?it.dur:slot.dur)+'/'+it.dur);
+  if(slot.count>1)sub.push('Quantidade: '+slot.count);
+  if(slot.id===I.THOR_AXE)sub.push('⚡ Arremessa e chama raio');
+  if(slot.id===I.SHIELD)sub.push('🛡 Na mão secundária, bloqueia com AGACHAR');
+  return '<div class="ttName">'+escapeHtml(slotDisplayName(slot))+'</div>'+
+    (sub.length?'<div class="ttSub">'+sub.join('<br>')+'</div>':'');
+}
+function panelLocalPos(e){
+  var panel=$('invPanel'),r=panel.getBoundingClientRect();
+  if(document.documentElement.classList.contains('force-landscape'))
+    return {x:e.clientY-r.top,y:r.right-e.clientX};
+  return {x:e.clientX-r.left,y:e.clientY-r.top};
+}
+function showTooltip(slot,e){
+  var tt=$('invTooltip');
+  if(!slot){tt.classList.add('hidden');return;}
+  tt.innerHTML=tooltipHTML(slot);
+  tt.classList.remove('hidden');
+  if(e){
+    var p=panelLocalPos(e),panel=$('invPanel');
+    tt.style.left=clamp(p.x+14,4,Math.max(4,panel.clientWidth-258))+'px';
+    tt.style.top=clamp(p.y-10,4,Math.max(4,panel.clientHeight-90))+'px';
+  }
+}
+function hideTooltip(){$('invTooltip').classList.add('hidden');}
+function updateCursorGhost(e){
+  var g=$('invCursor');
+  if(!cursorStack||!invOpen){g.classList.add('hidden');return;}
+  g.classList.remove('hidden');
+  g.style.backgroundImage='url('+iconURL(cursorStack.id)+')';
+  g.querySelector('.count').textContent=
+    cursorStack.count>1?cursorStack.count:'';
+  if(e){
+    var p=panelLocalPos(e);
+    g.style.left=p.x+'px';g.style.top=p.y+'px';
+  }else if(!g.style.left){
+    g.style.left='50%';g.style.top='42%';
+  }
+}
+function slotFromEvent(e){
+  var el=e.target&&e.target.closest?e.target.closest('[data-cont]'):null;
+  if(!el)return null;
+  return {cont:el.getAttribute('data-cont'),
+    idx:+el.getAttribute('data-idx'),el:el};
+}
+function slotUnderPoint(e){
+  var el=document.elementFromPoint(e.clientX,e.clientY);
+  if(!el||!el.closest)return null;
+  var s=el.closest('[data-cont]');
+  if(!s)return null;
+  return {cont:s.getAttribute('data-cont'),idx:+s.getAttribute('data-idx')};
+}
+function initInventoryUI(){
+  var panel=$('invPanel');
+  $('invSearch').addEventListener('input',renderInventory);
+  $('invCloseBtn').addEventListener('click',function(){
+    SFX.click();closeInventory();});
+  panel.addEventListener('contextmenu',function(e){e.preventDefault();});
+  panel.addEventListener('click',function(e){
+    var tab=e.target.closest?e.target.closest('[data-invtab]'):null;
+    if(tab){
+      invTab=tab.getAttribute('data-invtab');
+      if(invTab!=='craft')invStation=null;
+      ensureAudio();SFX.click();hideTooltip();renderInventory();
+      return;
+    }
+    var choice=e.target.closest?e.target.closest('[data-choice]'):null;
+    if(choice){
+      craftChoice=+choice.getAttribute('data-choice');
+      ensureAudio();SFX.click();renderInventory();return;
+    }
+    var recipe=e.target.closest?e.target.closest('[data-recipe]'):null;
+    if(recipe&&!recipe.disabled){
+      craftRecipe(+recipe.getAttribute('data-recipe'));return;
+    }
+    /* teclado (Enter/Espaço): clique sem ponteiro */
+    if(e.detail===0){
+      var out=e.target.closest?e.target.closest('[data-output]'):null;
+      if(out){takeCraftOutput();return;}
+      var cat=e.target.closest?e.target.closest('[data-catalog]'):null;
+      if(cat){catalogTap(+cat.getAttribute('data-catalog'));return;}
+      var s=slotFromEvent(e);
+      if(s)tapSlot(s.cont,s.idx,false);
+    }
+  });
+  panel.addEventListener('dblclick',function(e){
+    var cat=e.target.closest?e.target.closest('[data-catalog]'):null;
+    if(!cat)return;
+    var id=+cat.getAttribute('data-catalog');
+    ensureAudio();SFX.click();
+    invSlots[selected]={id:id,count:stackMaxOf(id)};
+    cursorStack=null;
+    toast(nameOf(id)+' na mão.');
+    afterInvChange();
+  });
+  panel.addEventListener('pointerdown',function(e){
+    if(!invOpen)return;
+    updateCursorGhost(e);
+    var out=e.target.closest?e.target.closest('[data-output]'):null;
+    var cat=e.target.closest?e.target.closest('[data-catalog]'):null;
+    var s=slotFromEvent(e);
+    if(!out&&!cat&&!s){hideTooltip();return;}
+    invDrag={x:e.clientX,y:e.clientY,t:Date.now(),dragging:false,
+      longFired:false,button:e.button,
+      out:!!out,catalog:cat?+cat.getAttribute('data-catalog'):null,
+      cont:s?s.cont:null,idx:s?s.idx:null};
+    var slot=cat?{id:invDrag.catalog,count:64}
+      :(s?contGet(s.cont,s.idx):null);
+    clearTimeout(invTooltipTimer);
+    if(slot){
+      invTooltipTimer=setTimeout(function(){
+        if(!invDrag||invDrag.dragging)return;
+        invDrag.longFired=true;
+        showTooltip(slot,e);
+        /* segurar também divide a pilha (pega metade) */
+        if(s&&!cursorStack&&slot.count>1){
+          tapSlot(s.cont,s.idx,true);
+          showTooltip(slot,e);
+        }
+        if(navigator.vibrate)try{navigator.vibrate(8);}catch(err){}
+      },480);
+    }
+  });
+  panel.addEventListener('pointermove',function(e){
+    if(!invOpen)return;
+    updateCursorGhost(e);
+    if(invDrag&&Math.hypot(e.clientX-invDrag.x,e.clientY-invDrag.y)>14){
+      invDrag.dragging=true;
+      clearTimeout(invTooltipTimer);hideTooltip();
+    }
+    if(e.pointerType==='mouse'&&!invDrag){
+      var cat=e.target.closest?e.target.closest('[data-catalog]'):null;
+      var s=slotFromEvent(e);
+      var slot=cat?{id:+cat.getAttribute('data-catalog'),count:64}
+        :(s?contGet(s.cont,s.idx):null);
+      if(slot)showTooltip(slot,e);else hideTooltip();
+    }
+  });
+  panel.addEventListener('pointerup',function(e){
+    if(!invOpen||!invDrag)return;
+    var d=invDrag;invDrag=null;
+    clearTimeout(invTooltipTimer);
+    invSuppressClickUntil=Date.now()+350;
+    var half=d.button===2;
+    if(d.out){if(!d.dragging)takeCraftOutput();return;}
+    if(d.catalog!=null){
+      if(d.dragging){
+        var target=slotUnderPoint(e);
+        if(target){
+          cursorStack={id:d.catalog,count:stackMaxOf(d.catalog)};
+          tapSlot(target.cont,target.idx,false);
+        }
+      }else if(!d.longFired)catalogTap(d.catalog);
+      return;
+    }
+    if(d.cont==null)return;
+    if(d.dragging){
+      var t2=slotUnderPoint(e);
+      if(t2&&!(t2.cont===d.cont&&t2.idx===d.idx)){
+        if(cursorStack){
+          tapSlot(t2.cont,t2.idx,half);
+        }else if(contGet(d.cont,d.idx)){
+          cursorStack=contGet(d.cont,d.idx);
+          contSet(d.cont,d.idx,null);
+          tapSlot(t2.cont,t2.idx,half);
+          /* sobrou (troca/inválido): devolve à origem se estiver livre */
+          if(cursorStack&&!contGet(d.cont,d.idx)&&
+             contValid(d.cont,d.idx,cursorStack)){
+            contSet(d.cont,d.idx,cursorStack);cursorStack=null;
+            afterInvChange();
+          }
+        }
+      }
+      return;
+    }
+    if(d.longFired)return;   /* segurar já dividiu/mostrou o nome */
+    tapSlot(d.cont,d.idx,half);
+  });
+  panel.addEventListener('pointercancel',function(){
+    invDrag=null;clearTimeout(invTooltipTimer);hideTooltip();
+  });
+  panel.addEventListener('pointerleave',function(){hideTooltip();});
+}
+function openInventory(tab,opts){
   if(!playing||dead)return;
+  opts=opts||{};
   resetInputs();
   invOpen=true;
   stationKind=null;
+  invStation=opts.station||null;
+  if(tab)invTab=tab;
+  else if(invTab==='craft'&&!invStation)invTab='bag';
+  normalizeInvTab();
   $('stationOverlay').classList.add('hidden');
   $('mapOverlay').classList.add('hidden');
-  if(tab)invTab=tab;
-  Array.prototype.forEach.call(document.querySelectorAll('#invOverlay .tab'),function(t){
-    var on=t.getAttribute('data-tab')===invTab;
-    t.classList.toggle('sel',on);
-    t.setAttribute('aria-pressed',on?'true':'false');
-  });
   $('invOverlay').classList.remove('hidden');
   if(document.exitPointerLock)document.exitPointerLock();
+  hideTooltip();
   renderInventory();
 }
 function closeInventory(){
+  var wasOpen=invOpen;
   invOpen=false;
   stationKind=null;stationPos=null;tradeVillager=null;
+  invStation=null;
+  if(wasOpen||cursorStack)hideTooltip();
+  returnLooseItems();
   $('invOverlay').classList.add('hidden');
   $('stationOverlay').classList.add('hidden');
   $('mapOverlay').classList.add('hidden');
   resetInputs();
+  updateHotbar();
 }
 
 /* ================= Estações: baú, encantar, bigorna, poções, trocas ================= */
@@ -8351,6 +9264,8 @@ function buildSaveData(){
     player:{x:player.x,y:player.y,z:player.z,yaw:player.yaw,pitch:player.pitch,flying:player.flying},
     spawn:spawn,spawnYaw:spawnYaw,health:health,hunger:hunger,
     xp:xp,xpLevel:xpLevel,invSlots:invSlots,selected:selected,
+    armorSlots:armorSlots,offhand:offhand,
+    looseItems:[cursorStack].concat(craftGrid).filter(Boolean),
     dayCount:dayCount,clockHours:clockHours};
 }
 function loadWorlds(){
@@ -8571,6 +9486,35 @@ function startGame(newMode,save,opts){
         if(s.dur!=null&&isFinite(+s.dur))invSlots[i].dur=Math.max(1,+s.dur);
       }
     });
+    armorSlots=[null,null,null,null];offhand=null;
+    (save.armorSlots||[]).forEach(function(s,i){
+      if(s&&i<4&&ITEMS[s.id]&&ITEMS[s.id].armor===i&&s.count>0){
+        armorSlots[i]={id:s.id,count:1};
+        if(s.ench&&typeof s.ench==='object')armorSlots[i].ench=s.ench;
+        if(s.name)armorSlots[i].name=String(s.name).slice(0,24);
+        if(s.dur!=null&&isFinite(+s.dur))armorSlots[i].dur=Math.max(1,+s.dur);
+      }
+    });
+    if(save.offhand&&save.offhand.count>0&&
+       (BLOCKS[save.offhand.id]||ITEMS[save.offhand.id])){
+      offhand={id:save.offhand.id,
+        count:clamp(Math.floor(save.offhand.count)||1,1,64)};
+      if(save.offhand.ench&&typeof save.offhand.ench==='object')
+        offhand.ench=save.offhand.ench;
+      if(save.offhand.name)offhand.name=String(save.offhand.name).slice(0,24);
+      if(save.offhand.dur!=null&&isFinite(+save.offhand.dur))
+        offhand.dur=Math.max(1,+save.offhand.dur);
+    }
+    cursorStack=null;craftGrid=new Array(9).fill(null);
+    (save.looseItems||[]).forEach(function(s){
+      if(s&&s.count>0&&(BLOCKS[s.id]||ITEMS[s.id])){
+        var st={id:s.id,count:clamp(Math.floor(s.count)||1,1,64)};
+        if(s.ench&&typeof s.ench==='object')st.ench=s.ench;
+        if(s.name)st.name=String(s.name).slice(0,24);
+        if(s.dur!=null&&isFinite(+s.dur))st.dur=Math.max(1,+s.dur);
+        returnStack(st);
+      }
+    });
     selected=clamp(Math.floor(+save.selected)||0,0,8);
     dayCount=Math.max(1,Math.floor(+save.dayCount)||1);
     clockHours=isFinite(+save.clockHours)?((+save.clockHours%24)+24)%24:8;
@@ -8579,6 +9523,7 @@ function startGame(newMode,save,opts){
     player.x=spawn.x;player.y=spawn.y;player.z=spawn.z;
     player.yaw=spawnYaw;player.pitch=-0.25;player.flying=false;
     health=20;hunger=20;xp=0;xpLevel=0;
+    armorSlots=[null,null,null,null];offhand=null;
     invSlots=new Array(36).fill(null);
     if(mode==='creative'){
       [B.GRASS,B.DIRT,B.STONE,B.PLANKS,B.LOG,B.GLASS,B.TORCH,B.TABLE,I.THOR_AXE]
@@ -8619,6 +9564,7 @@ function startGame(newMode,save,opts){
     :'Modo Sobrevivência em "'+worldName+'": colete madeira, crie ferramentas e prepare-se para a noite!');
 }
 function toMenu(){
+  closeInventory();
   if(playing)saveGame(true);
   mpLeave();
   playing=false;paused=false;dead=false;closeInventory();resetInputs();
@@ -9684,18 +10630,7 @@ function initControls(){
   ['worldNameInput','seedInput','invSearch'].forEach(function(id){
     $(id).addEventListener('keydown',function(e){e.stopPropagation();});
   });
-  $('invSearch').addEventListener('input',renderInventory);
-  Array.prototype.forEach.call(document.querySelectorAll('#invOverlay .tab'),function(tab){
-    tab.addEventListener('click',function(){
-      invTab=tab.getAttribute('data-tab');
-      Array.prototype.forEach.call(document.querySelectorAll('#invOverlay .tab'),function(t){
-        t.classList.toggle('sel',t===tab);
-        t.setAttribute('aria-pressed',t===tab?'true':'false');
-      });
-      SFX.click();renderInventory();
-    });
-  });
-  $('invCloseBtn').addEventListener('click',function(){SFX.click();closeInventory();});
+  initInventoryUI();
   $('resumeBtn').addEventListener('click',function(){
     ensureAudio();SFX.click();resetInputs();
     requestLandscapeMode();paused=false;$('pauseOverlay').classList.add('hidden');
@@ -10916,7 +11851,13 @@ window.__craftworld={version:GAME_VERSION,
     shadows:gfx.shadows,
     drawCalls:renderer?renderer.info.render.calls:0,
     triangles:renderer?renderer.info.render.triangles:0,
-    clockHours:clockHours,weather:weather,hand:{item:handItemId,visible:handVisibleNow},thor:{flying:!!thorProj,charge:thorCharge,cd:thorCd}};},
+    clockHours:clockHours,weather:weather,hand:{item:handItemId,visible:handVisibleNow},thor:{flying:!!thorProj,charge:thorCharge,cd:thorCd},
+    armor:armorSlots.map(function(s){return s?s.id:null;}),
+    armorPoints:armorPoints(),offhand:offhand?offhand.id:null,
+    invOpen:invOpen,invTab:invTab,
+    cursor:cursorStack?{id:cursorStack.id,count:cursorStack.count}:null};},
+  openInv:function(t){openInventory(t);},
+  closeInv:function(){closeInventory();},
   teleport:function(x,z){player.x=x;player.z=z;player.vx=player.vy=player.vz=0;
     streamChunks(x,z,true);player.y=surfaceY(Math.floor(x),Math.floor(z))+.01;},
   teleport3:function(x,y,z){player.x=x;player.y=y;player.z=z;
