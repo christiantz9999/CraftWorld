@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "br.com.cmaxdigital.craftworld",
+        "sha256_cert_fingerprints": ["62:20:9A:D5:17:7E:F6:A9:17:A6:98:6B:72:5A:80:D6:A9:40:75:46:3B:1A:2E:56:85:72:08:CE:BD:03:62:63"]
+      }
+    }]
