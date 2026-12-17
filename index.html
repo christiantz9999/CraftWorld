@@ -30,6 +30,10 @@
 </script>
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#79b5e0">
+<!-- tipografia profissional do jogo (títulos pixelados + UI arredondada) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@500;700;800;900&display=swap" rel="stylesheet">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1218,6 +1222,141 @@
   @media (prefers-reduced-motion:reduce){
     .actBtn:active,.hudBtn:active{transform:none}}
 
+
+  /* ===== 1.6.1: HUD idêntico à referência + menus profissionais =====
+     Jogo: joystick circular translúcido grande à esquerda; coluna de
+     botões circulares escuros translúcidos à direita com ícones
+     brancos e SEM texto (pular, espada, colocar, grade, menu);
+     corações/fome/XP acima da hotbar; sem placas de texto na tela.
+     Menus: fonte pixelada nos títulos, UI arredondada nos botões,
+     gradientes vivos, brilho e sombra premium em todas as telas. */
+  .btnLbl{display:none!important}
+  .btnIco{width:27px;height:27px;fill:#fff;pointer-events:none;
+    filter:drop-shadow(1px 2px 2px rgba(0,0,0,.8))}
+  .actBtn.small .btnIco{width:22px;height:22px}
+  .actBtn:active .btnIco,.actBtn.held .btnIco,.actBtn.on .btnIco,
+  .actBtn.pressed .btnIco{fill:#231a00;filter:none}
+  #actions{flex-direction:row;align-items:flex-end;gap:10px;
+    right:calc(var(--sa-right) + 12px);
+    bottom:calc(max(var(--sa-bottom),var(--bottom-padding,0px)) + 14px)}
+  .actColMain{display:flex;flex-direction:column;gap:9px;align-items:center}
+  .actColSide{display:flex;flex-direction:column;gap:8px;align-items:center;
+    padding-bottom:2px}
+  .actBtn{width:56px;height:56px;border-radius:50%;
+    border:2px solid rgba(255,255,255,.55);
+    background-image:radial-gradient(circle at 50% 28%,
+      rgba(255,255,255,.26),rgba(255,255,255,.05) 46%,
+      rgba(6,10,8,.46) 100%),
+      linear-gradient(180deg,rgba(24,32,26,.46),rgba(8,13,10,.46));
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.45),
+      inset 0 -5px 10px rgba(0,0,0,.42),0 5px 14px rgba(0,0,0,.38)}
+  .actBtn.small{width:46px;height:46px}
+  .actBtn .ico{font-size:21px}
+  #eatBtn,#useBtn{background-image:radial-gradient(circle at 50% 28%,
+      rgba(255,255,255,.26),rgba(255,255,255,.05) 46%,
+      rgba(6,10,8,.46) 100%),
+      linear-gradient(180deg,rgba(24,32,26,.46),rgba(8,13,10,.46))}
+  html.landscape-ui #actions{right:calc(var(--sa-right) + 10px);gap:8px;
+    bottom:calc(max(var(--sa-bottom),var(--bottom-padding,0px)) + 10px)}
+  html.landscape-ui .actColMain{gap:7px}
+  html.landscape-ui .actBtn{width:52px;height:52px}
+  html.landscape-ui .actBtn.small{width:43px;height:43px}
+  html.landscape-ui .btnIco{width:25px;height:25px}
+  html.landscape-ui.landscape-short .actBtn{width:47px;height:47px}
+  html.landscape-ui.landscape-short .actBtn.small{width:39px;height:39px}
+  html.landscape-ui.landscape-short .actColMain{gap:6px}
+  html.landscape-ui.landscape-short .btnIco{width:22px;height:22px}
+  html.landscape-ui.landscape-narrow #actions{
+    bottom:calc(max(var(--sa-bottom),var(--bottom-padding,0px)) + 10px)}
+  html.stage-narrow #actions{
+    bottom:calc(max(var(--sa-bottom),var(--bottom-padding,0px)) + 12px)}
+  /* joystick grande translúcido com miolo claro, canto inferior esquerdo */
+  #joyBase{width:136px;height:136px;left:calc(var(--sa-left) + 20px);
+    bottom:calc(max(var(--sa-bottom),var(--bottom-padding,0px)) + 20px);
+    border:2px solid rgba(255,255,255,.6);
+    background-image:radial-gradient(circle,rgba(255,255,255,.14) 0 34%,
+      rgba(8,14,10,.26) 66%,rgba(8,14,10,.42) 100%);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.4),
+      inset 0 -6px 14px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.35)}
+  #joyKnob{width:60px;height:60px;
+    background-image:radial-gradient(circle at 36% 28%,#ffffff,
+      #f2f5ee 45%,#bcc9b6 80%,#96a894)}
+  html.landscape-ui #joyBase{width:124px;height:124px;
+    left:calc(var(--sa-left) + 17px);
+    bottom:calc(max(var(--sa-bottom),var(--bottom-padding,0px)) + 16px)}
+  html.landscape-ui #joyKnob{width:55px;height:55px}
+  html.landscape-ui.landscape-short #joyBase{width:112px;height:112px;
+    bottom:calc(max(var(--sa-bottom),var(--bottom-padding,0px)) + 13px)}
+  html.landscape-ui.landscape-short #joyKnob{width:50px;height:50px}
+  html.landscape-ui.landscape-narrow #joyBase{
+    bottom:calc(max(var(--sa-bottom),var(--bottom-padding,0px)) + 14px)}
+  /* sem placas de texto durante o jogo (info fica na pausa) */
+  #clockPlate{display:none!important}
+  #coordPlate,#roomPlate{font-size:11px;padding:3px 8px;opacity:.82}
+  /* hotbar igual à referência: escura, sem números, seleção clara */
+  #hotbar .slot .key{display:none}
+  #hotbar{background:rgba(10,14,10,.55);border:3px solid rgba(0,0,0,.82);
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.2),0 6px 16px rgba(0,0,0,.4)}
+  #hotbar .slot{background-color:rgba(16,22,16,.45)}
+  #hotbar .slot.sel{border-color:#fff;transform:none;
+    box-shadow:0 0 0 2px #fff,0 0 16px rgba(255,255,255,.8),
+      inset 0 0 0 2px rgba(0,0,0,.35)}
+  .heartIco,.foodIco{width:20px;height:20px}
+  html.landscape-ui .heartIco,html.landscape-ui .foodIco{
+    width:18px;height:18px}
+  #xpWrap{height:6px}
+  #xpLevel{font-size:11px;top:-14px}
+  #crosshair{width:18px;height:18px;opacity:.95}
+  /* ----- menus profissionais: tipografia, cores e acabamento ----- */
+  body{font-family:'Rubik',system-ui,-apple-system,'Segoe UI',sans-serif}
+  .panel h2.title,.menuVersion,.splash{
+    font-family:'Press Start 2P','Rubik',monospace}
+  .panel h2.title{font-size:21px;line-height:1.45;letter-spacing:.01em;
+    color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.65),
+      0 0 22px rgba(110,220,120,.35)}
+  html.landscape-ui .panel h2.title{font-size:18px}
+  html.landscape-ui.landscape-short .panel h2.title{font-size:16px}
+  .splash{font-size:clamp(11px,calc(var(--stage-h,100dvh)*.034),16px)}
+  .menuVersion{font-size:10px;letter-spacing:.04em}
+  .panel{border-radius:12px;border:2px solid rgba(255,255,255,.16);
+    background-image:linear-gradient(180deg,rgba(38,48,40,.94),
+      rgba(16,22,18,.96));
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.18),
+      inset 0 -3px 0 rgba(0,0,0,.5),0 24px 60px rgba(0,0,0,.6)}
+  .mcBtn,.tab,.modePick button,.toggleBtn{
+    font-family:'Rubik',system-ui,sans-serif;font-weight:800;
+    letter-spacing:.02em;border-radius:8px;
+    border:2px solid rgba(0,0,0,.72);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.55),
+      inset 0 -4px 0 rgba(0,0,0,.42),0 5px 0 rgba(0,0,0,.45),
+      0 10px 20px rgba(0,0,0,.35)}
+  .mcBtn{background-image:linear-gradient(180deg,#b8bec4 0,#8d949c 45%,
+    #6b727a 100%);color:#fff;
+    text-shadow:0 2px 0 rgba(0,0,0,.55)}
+  .mcBtn.green{background-image:linear-gradient(180deg,#8fe05a 0,
+    #57b52e 48%,#37931c 100%);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.65),
+      inset 0 -4px 0 rgba(0,0,0,.4),0 5px 0 rgba(20,60,8,.65),
+      0 10px 22px rgba(60,180,40,.35)}
+  .mcBtn.blue{background-image:linear-gradient(180deg,#6fc3ff 0,
+    #3d8fe0 48%,#2568b8 100%);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.65),
+    inset 0 -4px 0 rgba(0,0,0,.4),0 5px 0 rgba(8,40,80,.65),
+    0 10px 22px rgba(50,140,230,.35)}
+  .mcBtn.red{background-image:linear-gradient(180deg,#ff8a6a 0,
+    #e04a34 48%,#b02a1c 100%)}
+  #playBtn{font-size:21px;letter-spacing:.03em}
+  .tab,.modePick button,.toggleBtn{
+    background-image:linear-gradient(180deg,#9aa2aa 0,#767e86 48%,
+      #565e66 100%);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.55)}
+  .tab.sel,.modePick button.sel,.toggleBtn.on{
+    background-image:linear-gradient(180deg,#8fe05a 0,#57b52e 48%,
+      #37931c 100%)}
+  .textInput,.cloudForm input,select{border-radius:8px;
+    font-family:'Rubik',system-ui,sans-serif;font-weight:700}
+  .worldCard{border-radius:10px}
+  .menuHowtoBtn{border-radius:50%}
+
 </style>
 </head>
 <body>
@@ -1249,8 +1388,6 @@
   </svg>
   <div id="topRight">
     <button class="hudBtn hidden" id="chatBtn" aria-label="Abrir chat da sala">💬<span id="chatBadge" class="hidden">0</span></button>
-    <button class="hudBtn" id="invBtn" aria-label="Abrir inventário">▦</button>
-    <button class="hudBtn" id="pauseBtn" aria-label="Pausar e abrir menu">☰</button>
   </div>
   <div id="toast"></div>
   <div id="chatFeed" aria-live="polite"></div>
@@ -1265,21 +1402,22 @@
     </form>
   </div>
   <div id="joyBase" aria-label="Joystick para andar"><div id="joyKnob"></div></div>
+  <!-- 1.6.1: botões circulares translúcidos sem texto, empilhados à
+       direita como na referência (pular, atacar, colocar, inventário,
+       pausa); ações secundárias em coluna menor ao lado -->
   <div id="actions">
-    <div class="actRow">
-      <button class="actBtn small hidden" id="eatBtn"><span class="ico">🍎</span><span id="eatLbl">COMER</span></button>
-      <button class="actBtn small hidden" id="useBtn"><span class="ico" id="useIco">🛏</span><span id="useLbl">DORMIR</span></button>
-      <button class="actBtn small hidden" id="flyBtn"><span class="ico">🪽</span><span id="flyLbl">VOAR</span></button>
-      <button class="actBtn small hidden" id="downBtn"><span class="ico">⬇</span>DESCER</button>
+    <div class="actColSide">
+      <button class="actBtn small hidden" id="eatBtn" aria-label="Comer"><span class="ico">🍎</span><span class="btnLbl" id="eatLbl">COMER</span></button>
+      <button class="actBtn small hidden" id="useBtn" aria-label="Usar item"><span class="ico" id="useIco">🛏</span><span class="btnLbl" id="useLbl">DORMIR</span></button>
+      <button class="actBtn small hidden" id="flyBtn" aria-label="Voar ou pousar"><svg class="btnIco" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 4.5C15 5.2 9.8 8.6 6.6 13.4L3.5 20.5l7.1-3.1c4.8-3.2 8.2-8.4 8.9-13.9zM8 15.2c2-4.3 5.4-7.4 9.6-9-1.6 4.2-4.7 7.6-9 9.6z"/></svg><span class="btnLbl" id="flyLbl">VOAR</span></button>
+      <button class="actBtn small hidden" id="downBtn" aria-label="Descer"><svg class="btnIco" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 4 12h4.6V3.5h6.8V12H20z"/></svg></button>
     </div>
-    <div class="actRow">
-      <button class="actBtn small" id="sprintBtn"><span class="ico">»</span>CORRER</button>
-      <button class="actBtn small" id="sneakBtn"><span class="ico">▼</span>AGACHAR</button>
-    </div>
-    <div class="actRow">
-      <button class="actBtn" id="breakBtn"><span class="ico">⛏</span>QUEBRAR</button>
-      <button class="actBtn" id="placeBtn"><span class="ico">▦</span><span id="placeLbl">COLOCAR</span></button>
-      <button class="actBtn" id="jumpBtn"><span class="ico">⬆</span><span id="jumpLbl">PULAR</span></button>
+    <div class="actColMain">
+      <button class="actBtn" id="jumpBtn" aria-label="Pular"><svg class="btnIco" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 20 12h-4.6v8.5H8.6V12H4z"/></svg><span class="btnLbl" id="jumpLbl">PULAR</span></button>
+      <button class="actBtn" id="breakBtn" aria-label="Quebrar ou atacar"><svg class="btnIco" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5c.6 3.9-.7 8-3.6 10.9l-6.1 6.1-2.9-2.9 6.1-6.1c2.9-2.9 7-4.2 6.5-8zM6.8 14.3l2.9 2.9-1.6 1.6-2.9-2.9zM4.6 16.5l2.9 2.9-2.2 2.2a1.9 1.9 0 0 1-2.7-2.7z"/></svg></button>
+      <span class="btnLbl" id="placeLbl">COLOCAR</span>
+      <button class="actBtn" id="invBtn" aria-label="Abrir inventário"><svg class="btnIco" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z"/></svg></button>
+      <button class="actBtn" id="pauseBtn" aria-label="Pausar e abrir menu"><svg class="btnIco" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2.6H4zm0 5h16v2.6H4zm0 5h16V19H4z"/></svg></button>
     </div>
   </div>
   <div id="hotbarWrap">
@@ -1326,7 +1464,7 @@
       <button class="mcBtn hidden" id="installBtn">⬇ Instalar app</button>
     </nav>
   </div>
-  <div class="menuVersion" id="versionTag">Versão 1.6.0</div>
+  <div class="menuVersion" id="versionTag">Versão 1.6.1</div>
   <div class="menuCloudStatus" id="menuCloudStatus">☁ Nuvem ativa ✓</div>
 </div>
 
@@ -1366,9 +1504,9 @@
       <div>💻 <b>Computador:</b> clique para capturar o mouse, <b>W A S D</b> anda, <b>Espaço</b> pula, segure o clique esquerdo para quebrar, direito coloca, <b>E</b> inventário, <b>1–9</b> troca o item, <b>F</b> voa (criativo).</div>
       <div>👥 <b>Multiplayer:</b> toque em <b>Multiplayer</b>, crie uma sala e mande o código para os amigos — ou entre com o código de alguém. Botão 💬 abre o chat da sala; na pausa você vê quem está online.</div>
       <div>🌍 O mundo é <b>infinito</b>: ande para qualquer direção e novos biomas, cavernas e minérios aparecem. À noite, cuidado com os monstros!</div>
-      <div>💧 <b>Água de verdade:</b> ela flui, vira cachoeira e a correnteza te empurra. Nade com <b>PULAR</b> (subir) e <b>AGACHAR</b> (descer), corra na água para nadar rápido. Use <b>balde</b> para pegar/colocar água e lava, <b>barco</b> para navegar e <b>vara</b> para pescar peixes e tesouros.</div>
-      <div>⚔️ <b>Recursos estilo Java:</b> escudo (segure <b>AGACHAR</b> com ele na barra), mesa de encantamento, bigorna, aldeões com trocas em aldeias, templos e torres para explorar, <b>redstone</b> (poeira, alavanca, botão, placa de pressão, porta, lâmpada, pistão e TNT), bússola, relógio, mapa, poções e um <b>portal de obsidiana</b> para a dimensão de lava!</div>
-      <div>🪓 <b>Mão + Machado do Thor:</b> sua mão aparece segurando o item da barra, igual no Minecraft. O <b>Machado do Thor</b> está no inventário criativo e dá para criar no sobrevivência (3 diamantes + 4 ferros + 2 troncos na bancada) ou achar em baú raro. <b>QUEBRAR</b> bate com raio; <b>segure ARREMESSAR</b> (ou clique direito / tecla <b>G</b>) para carregar o raio e solte para arremessar — ele voa girando, acerta e volta para a mão!</div>
+      <div>💧 <b>Água de verdade:</b> ela flui, vira cachoeira e a correnteza te empurra. Nade com o botão de <b>pular</b> (subir) e <b>agachado</b> (descer; toque duplo no pular), corra na água para nadar rápido. Use <b>balde</b> para pegar/colocar água e lava, <b>barco</b> para navegar e <b>vara</b> para pescar peixes e tesouros.</div>
+      <div>⚔️ <b>Recursos estilo Java:</b> escudo (agache com toque duplo no pular, com ele na barra), mesa de encantamento, bigorna, aldeões com trocas em aldeias, templos e torres para explorar, <b>redstone</b> (poeira, alavanca, botão, placa de pressão, porta, lâmpada, pistão e TNT), bússola, relógio, mapa, poções e um <b>portal de obsidiana</b> para a dimensão de lava!</div>
+      <div>🪓 <b>Mão + Machado do Thor:</b> sua mão aparece segurando o item da barra, igual no Minecraft. O <b>Machado do Thor</b> está no inventário criativo e dá para criar no sobrevivência (3 diamantes + 4 ferros + 2 troncos na bancada) ou achar em baú raro. o botão da <b>espada</b> bate com raio; <b>segure o botão de arremessar</b> (ou clique direito / tecla <b>G</b>) para carregar o raio e solte para arremessar — ele voa girando, acerta e volta para a mão!</div>
     </div>
     <button class="mcBtn green" id="howtoBackBtn">Voltar</button>
   </div>
@@ -1675,7 +1813,7 @@
    ⚠️ NUNCA cole aqui a chave service_role: ela ignora todas as
    proteções do banco. Só a chave publicável/anon pode ficar no jogo.
    ===================================================================== */
-var GAME_VERSION = "1.6.0";
+var GAME_VERSION = "1.6.1";
 window.CRAFTWORLD_CONFIG = {
   supabaseUrl: "https://qzpimeqhmisaopjglusq.supabase.co",
   supabasePublishableKey: "sb_publishable_9n7Ic26lavOXceackZaZbw_69daEX77"
@@ -2158,8 +2296,8 @@ function makeAtlas(){
   function oreTile(spot,hi){stoneBase();
     for(var i=0;i<5;i++){var ox=1+Math.floor(rnd()*13),oy=1+Math.floor(rnd()*13);
       px(ox,oy,spot);px(ox+1,oy,spot);px(ox,oy+1,hi);px(ox+1,oy+1,spot);}}
-  tile(T.GRASS_TOP,function(){base('#5cb544');
-    noise(['#4da338','#6cc750','#41912e','#7ad45c','#57b03e'],.95);
+  tile(T.GRASS_TOP,function(){base('#63c74a');
+    noise(['#52b23c','#74d656','#47a232','#86e264','#5fbc44'],.95);
     for(var i=0;i<46;i++){var x=Math.floor(rnd()*32),y=Math.floor(rnd()*28);
       g.fillStyle=['#8ae06a','#3f8a2c','#a4ec7e'][i%3];
       g.fillRect(x,y,2,4);}});
@@ -2180,11 +2318,11 @@ function makeAtlas(){
     for(var r=13;r>1;r-=3){g.strokeStyle=r%6?'#8a683a':'#c49c5e';g.lineWidth=2;
       g.beginPath();g.arc(16,16,r,0,Math.PI*2);g.stroke();}
     g.fillStyle='#6b4a26';g.fillRect(14,14,4,4);});
-  tile(T.LEAVES,function(){base('#35852c');
-    noise(['#2a7022','#439c36','#1f5c1a','#52b244','#2f7a26'],.97);
+  tile(T.LEAVES,function(){base('#3c9432');
+    noise(['#2f7d26','#4ca83e','#256b1e','#5cbc4a','#35852c'],.97);
     for(var i=0;i<18;i++){var x=Math.floor(rnd()*30),y=Math.floor(rnd()*30);
       g.fillStyle=i%3?'#57b244':'#1f5c1a';g.fillRect(x,y,3,3);}});
-  tile(T.SAND,function(){base('#efdfae');noise(['#e6d29b','#f7ecc2','#dbc488'],.72);
+  tile(T.SAND,function(){base('#f4e7bc');noise(['#ecd9a6','#fbf2cc','#e2cd94'],.72);
     for(var i=0;i<8;i++)px(Math.floor(rnd()*15),Math.floor(rnd()*15),'#fff6d8');});
   tile(T.PLANKS,function(){base('#b58a4e');
     for(var y=0;y<16;y+=4){g.fillStyle='#8a683a';g.fillRect(0,y*2,TS,2);}
@@ -2279,7 +2417,7 @@ function makeAtlas(){
   tile(T.BIRCH_LOG,function(){base('#e6e2d4');
     noise(['#d8d2c0','#f2eee2'],.5);g.fillStyle='#3a3a36';
     for(var i=0;i<8;i++)g.fillRect(Math.floor(rnd()*24),Math.floor(rnd()*28),4+Math.floor(rnd()*6),2);});
-  tile(T.BIRCH_LEAVES,function(){base('#66b044');
+  tile(T.BIRCH_LEAVES,function(){base('#72bc4c');
     noise(['#57a038','#78c254','#4a8c30','#8ad468'],.97);
     for(var i=0;i<14;i++){var x=Math.floor(rnd()*30),y=Math.floor(rnd()*30);
       g.fillStyle=i%3?'#8ad468':'#3a7026';g.fillRect(x,y,3,3);}});
@@ -2294,8 +2432,8 @@ function makeAtlas(){
   tile(T.MELON,function(){base('#4c9a34');
     for(var x=1;x<16;x+=4){g.fillStyle='#2f7023';g.fillRect(x*2,0,3,TS);}
     noise(['#5cb544','#3c8a2a'],.35);});
-  tile(T.WATER,function(){base('#1ca8c8');
-    noise(['#1798bc','#28bcdc','#1288ae','#3ccbe8'],.7);
+  tile(T.WATER,function(){base('#12b5cc');
+    noise(['#0ea6c0','#22c6dc','#0b96b4','#42d8ec'],.7);
     g.fillStyle='rgba(255,255,255,.55)';
     for(var i=0;i<7;i++)g.fillRect(Math.floor(rnd()*22),Math.floor(rnd()*30),9,2);
     g.fillStyle='rgba(190,250,255,.5)';
@@ -2724,22 +2862,33 @@ function iconURL(id){
       g.strokeStyle='#e8e8e8';g.lineWidth=2;
       g.beginPath();g.moveTo(24,7);g.lineTo(24,41);g.stroke();}
     else if(it.icon==='thoraxe'){
+      /* cabo de madeira com anéis */
       g.strokeStyle='#7a5230';g.lineWidth=7;
-      g.beginPath();g.moveTo(12,43);g.lineTo(27,18);g.stroke();
-      g.strokeStyle='#4e3419';g.lineWidth=8;
-      g.beginPath();g.moveTo(14,39);g.lineTo(19,31);g.stroke();
+      g.beginPath();g.moveTo(13,44);g.lineTo(26,16);g.stroke();
+      g.strokeStyle='#4e3419';g.lineWidth=3;
+      [[15,39],[17.5,33],[20,27]].forEach(function(q){
+        g.beginPath();g.moveTo(q[0]-3,q[1]+2);g.lineTo(q[0]+3,q[1]-2);g.stroke();});
+      /* lâmina dupla prateada larga */
       g.fillStyle='#c9d6e2';
-      g.beginPath();g.moveTo(24,4);g.lineTo(42,8);g.lineTo(44,24);
+      g.beginPath();g.moveTo(25,3);g.lineTo(43,7);g.lineTo(45,23);
       g.lineTo(34,34);g.lineTo(25,27);g.closePath();g.fill();
+      g.beginPath();g.moveTo(23,5);g.lineTo(8,9);g.lineTo(6,22);
+      g.lineTo(15,31);g.lineTo(23,26);g.closePath();g.fill();
       g.fillStyle='#eef6ff';
-      g.beginPath();g.moveTo(38,9);g.lineTo(44,24);g.lineTo(34,34);
-      g.lineTo(35,20);g.closePath();g.fill();
+      g.beginPath();g.moveTo(39,8);g.lineTo(45,23);g.lineTo(34,34);
+      g.lineTo(36,19);g.closePath();g.fill();
+      g.beginPath();g.moveTo(11,10);g.lineTo(6,22);g.lineTo(15,31);
+      g.lineTo(15,18);g.closePath();g.fill();
+      /* faixa dourada no centro */
+      g.fillStyle='#d9a62e';g.fillRect(21,12,7,15);
+      g.fillStyle='#f7d038';g.fillRect(22.5,12,2.4,15);
+      /* raios azuis vivos */
       g.strokeStyle='#54c8ff';g.lineWidth=2.6;
-      g.beginPath();g.moveTo(30,10);g.lineTo(26,18);g.lineTo(31,18);
-      g.lineTo(27,27);g.stroke();
-      g.beginPath();g.moveTo(8,14);g.lineTo(13,20);g.lineTo(9,20);
-      g.lineTo(14,27);g.stroke();
-      g.fillStyle='#54c8ff';g.beginPath();g.arc(11,44,3.4,0,Math.PI*2);g.fill();}
+      g.beginPath();g.moveTo(33,8);g.lineTo(29,16);g.lineTo(34,16);
+      g.lineTo(30,25);g.stroke();
+      g.beginPath();g.moveTo(14,10);g.lineTo(18,17);g.lineTo(13,17);
+      g.lineTo(17,25);g.stroke();
+      g.fillStyle='#54c8ff';g.beginPath();g.arc(12,45,3.4,0,Math.PI*2);g.fill();}
     else if(it.icon==='helmet'){
       g.fillStyle=it.color;
       g.beginPath();g.arc(24,27,16,Math.PI,0);g.fill();
@@ -2823,7 +2972,7 @@ function heightAt(x,z){
   var continent=fbm(x,z,1/110,2,11);            /* oceanos e continentes */
   var hills=fbm(x,z,1/30,2,23);
   var mMask=vnoise(x,z,1/230,37);
-  var mountain=Math.pow(clamp((mMask-.60)/.28,0,1),1.6)*(9+fbm(x,z,1/46,2,41)*15);
+  var mountain=Math.pow(clamp((mMask-.57)/.30,0,1),1.55)*(11+fbm(x,z,1/46,2,41)*20);
   var h=9.5+continent*16+(hills-.5)*5.5+mountain;
   return clamp(Math.round(h),3,WH-10);
 }
@@ -2840,7 +2989,7 @@ function biomeAt(x,z,h){
 function surfaceBlock(biome,h){
   if(biome==='praia'||biome==='deserto'||h<=SEA+1)return B.SAND;
   if(biome==='neve'||biome==='montanha nevada')return B.SNOW;
-  if(biome==='montanha')return h>=31?B.SNOW:B.STONE;
+  if(biome==='montanha')return h>=33?B.SNOW:B.STONE;
   if(biome==='oceano')return h<SEA-5?B.GRAVEL:B.SAND;
   return B.GRASS;
 }
@@ -2888,6 +3037,10 @@ function generateChunkData(cx,cz){
     var biome=biomeAt(x,z,h);
     heights[lz*CH+lx]=h;biomes[lz*CH+lx]=biome;
     var surf=surfaceBlock(biome,h);
+    if(biome==='montanha'&&h<33){
+      var mr=ihash(x,z,149);
+      if(mr<.3)surf=B.DIRT;else if(mr<.42)surf=B.GRAVEL;
+    }
     for(var y=0;y<=h;y++){
       var t;
       if(y===0||(y===1&&rng()<.5))t=B.BEDROCK;
@@ -2920,16 +3073,16 @@ function generateChunkData(cx,cz){
   }
   /* vegetação e estruturas naturais (determinístico por chunk) */
   var centerBiome=biomes[8*CH+8];
-  var treeTries=centerBiome==='floresta'?10:(centerBiome==='planície'?4:(centerBiome==='neve'?3:0));
+  var treeTries=centerBiome==='floresta'?15:(centerBiome==='planície'?7:(centerBiome==='neve'?4:0));
   for(var ti=0;ti<treeTries;ti++){
     var tx=2+Math.floor(rng()*(CH-4)),tz=2+Math.floor(rng()*(CH-4));
     var th=heights[tz*CH+tx];
     if(get(tx,th,tz)!==B.GRASS&&get(tx,th,tz)!==B.SNOW)continue;
     if(th<=SEA+1)continue;
     var pine=centerBiome==='neve'||rng()<.16;
-    var birch=!pine&&rng()<.28;
-    var big=!pine&&rng()<.22;
-    var trunk=pine?6+Math.floor(rng()*3):(big?5+Math.floor(rng()*2):4+Math.floor(rng()*2));
+    var birch=!pine&&rng()<.34;
+    var big=!pine&&rng()<.32;
+    var trunk=pine?7+Math.floor(rng()*3):(big?6+Math.floor(rng()*2):5+Math.floor(rng()*2));
     var leafId=birch?B.BIRCH_LEAVES:B.LEAVES;
     if(pine){
       /* pinheiro: copa em cone, camadas estreitando até a ponta */
@@ -2943,8 +3096,8 @@ function generateChunkData(cx,cz){
       }
     }else{
       /* copa frondosa: duas camadas largas + topo arredondado */
-      for(var ly=th+trunk-2;ly<=th+trunk+1;ly++){
-        var rr=ly===th+trunk+1?1:2;
+      for(var ly=th+trunk-2;ly<=th+trunk+(big?2:1);ly++){
+        var rr=ly>=th+trunk+1?1:2;
         for(var dx=-rr;dx<=rr;dx++)for(var dz=-rr;dz<=rr;dz++){
           if(dx===0&&dz===0&&ly<=th+trunk)continue;
           if(Math.abs(dx)===rr&&Math.abs(dz)===rr&&rng()<.55)continue;
@@ -2984,8 +3137,8 @@ function generateChunkData(cx,cz){
     }
     if(above)continue;
     if(top===B.GRASS&&ph>SEA){
-      if(pr<.07)set(px2,ph+1,pz,B.FLOWER);
-      else if(pr<.30)set(px2,ph+1,pz,B.TALLGRASS);
+      if(pr<.11)set(px2,ph+1,pz,B.FLOWER);
+      else if(pr<.44)set(px2,ph+1,pz,B.TALLGRASS);
       else if(pr>.9985)set(px2,ph+1,pz,B.PUMPKIN);
       else if(pr>.997&&pb==='planície')set(px2,ph+1,pz,B.MELON);
     }else if(top===B.SAND&&pb==='deserto'&&ph>SEA+1&&pr<.012){
@@ -3005,6 +3158,17 @@ function generateChunkData(cx,cz){
         if(ph+caneH>topY[pz*CH+px2])topY[pz*CH+px2]=ph+caneH;
       }
     }
+  }
+  /* cachoeiras: fonte rara em encosta alta com queda ao lado */
+  for(var wz3=2;wz3<CH-2;wz3++)for(var wx3=2;wx3<CH-2;wx3++){
+    var wh3=heights[wz3*CH+wx3];
+    if(wh3<24||wh3>34)continue;
+    if(ihash(cx*CH+wx3,cz*CH+wz3,271)<.996)continue;
+    var drop=false;
+    [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){
+      if(heights[(wz3+d[1])*CH+(wx3+d[0])]<=wh3-5)drop=true;
+    });
+    if(drop&&!get(wx3,wh3+1,wz3))set(wx3,wh3+1,wz3,B.WATER);
   }
   /* lagos de lava no fundo das cavernas, com borda de magma */
   for(var lz2=0;lz2<CH;lz2++)for(var lx2=0;lx2<CH;lx2++){
@@ -4557,8 +4721,8 @@ function makeGlowTexture(){
 }
 function initThree(){
   scene=new THREE.Scene();
-  scene.background=new THREE.Color(0x87c5eb);
-  scene.fog=new THREE.Fog(0x87c5eb,40,110);
+  scene.background=new THREE.Color(0x5db9f2);
+  scene.fog=new THREE.Fog(0xa8dcf7,40,110);
   var stage0=stageSize();
   camera=new THREE.PerspectiveCamera(74,stage0.w/stage0.h,0.1,460);
   renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
@@ -4566,7 +4730,7 @@ function initThree(){
   renderer.setSize(stage0.w,stage0.h);
   renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure=1.26;
+  renderer.toneMappingExposure=1.32;
   renderer.shadowMap.enabled=true;
   renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   $('game').appendChild(renderer.domElement);
@@ -4598,7 +4762,8 @@ function initThree(){
     {map:atlasTex,vertexColors:true,transparent:true,opacity:.85,
      depthWrite:false,side:THREE.DoubleSide}),'trans');
   matWater=patchBlockShader(new THREE.MeshLambertMaterial(
-    {map:atlasTex,vertexColors:true,transparent:true,opacity:.70,
+    {map:atlasTex,vertexColors:true,transparent:true,opacity:.64,
+     color:0xd8fbff,
      depthWrite:false,side:THREE.DoubleSide}),'water');
   matLava=patchBlockShader(new THREE.MeshLambertMaterial(
     {map:atlasTex,vertexColors:true,transparent:true,opacity:.94,
@@ -4620,8 +4785,8 @@ function initThree(){
     new THREE.ShaderMaterial({
       side:THREE.BackSide,depthWrite:false,fog:false,
       uniforms:{
-        uZenith:{value:new THREE.Color(0x3d8fd1)},
-        uHorizon:{value:new THREE.Color(0xbfd9ea)},
+        uZenith:{value:new THREE.Color(0x2f9be8)},
+        uHorizon:{value:new THREE.Color(0xcfeeff)},
         uSunDir:shaderUniforms.uSunDir,
         uSunColor:shaderUniforms.uSunColor,
         uSunset:{value:0},
@@ -4656,17 +4821,17 @@ function initThree(){
   skyDome.frustumCulled=false;
   skyDome.renderOrder=-10;
   scene.add(skyDome);
-  sunMesh=new THREE.Mesh(new THREE.BoxGeometry(16,16,1),
-    new THREE.MeshBasicMaterial({color:0xfff3b0,fog:false}));
+  sunMesh=new THREE.Mesh(new THREE.BoxGeometry(21,21,1),
+    new THREE.MeshBasicMaterial({color:0xfff8c8,fog:false}));
   scene.add(sunMesh);
   moonMesh=new THREE.Mesh(new THREE.BoxGeometry(8,8,1),
     new THREE.MeshBasicMaterial({color:0xe8eef7,fog:false}));
   scene.add(moonMesh);
   var glowTex=makeGlowTexture();
   sunGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,
-    color:0xffe9a8,transparent:true,opacity:.85,fog:false,
+    color:0xfff0b0,transparent:true,opacity:.95,fog:false,
     blending:THREE.AdditiveBlending,depthWrite:false}));
-  sunGlow.scale.set(150,150,1);
+  sunGlow.scale.set(185,185,1);
   scene.add(sunGlow);
   moonGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,
     color:0xaFC4e8,transparent:true,opacity:.5,fog:false,
@@ -4686,14 +4851,14 @@ function initThree(){
   /* nuvens quadradas em duas camadas que acompanham o jogador */
   cloudGroup=new THREE.Group();
   cloudMat=new THREE.MeshLambertMaterial({color:0xffffff,transparent:true,
-    opacity:.92,emissive:0x999999,fog:false});
+    opacity:.96,emissive:0xbbbbbb,fog:false});
   var cr=mulberry(777);
   for(var ci=0;ci<30;ci++){
     var cloud=new THREE.Group();
-    var parts=3+Math.floor(cr()*3);
+    var parts=4+Math.floor(cr()*3);
     for(var pi=0;pi<parts;pi++){
       var m=new THREE.Mesh(
-        new THREE.BoxGeometry(7+cr()*11,0.55,5+cr()*6),cloudMat);
+        new THREE.BoxGeometry(9+cr()*14,0.5,6+cr()*7),cloudMat);
       m.position.set(pi*5.2-cr()*3,cr()*.35,cr()*3-1.5);
       cloud.add(m);
     }
@@ -5642,7 +5807,7 @@ function doPlace(){
       SFX.click();return;
     }
     if(it.tool==='shield'){
-      toast('🛡 Segure AGACHAR com o escudo na barra para bloquear ataques.');
+      toast('🛡 Agache (toque duplo no pular) com o escudo na barra para bloquear ataques.');
       return;
     }
     if(it.tool==='steel'){
@@ -6232,7 +6397,6 @@ function respawn(){
   player.yaw=spawnYaw;player.pitch=-0.25;
   player.vx=player.vy=player.vz=0;player.flying=false;
   resetInputs();sprintToggled=false;player.sprinting=false;
-  $('sprintBtn').classList.remove('on');
   $('flyLbl').textContent='VOAR';$('jumpLbl').textContent='PULAR';
   $('downBtn').classList.add('hidden');
   streamChunks(player.x,player.z,true);
@@ -7091,15 +7255,19 @@ function blockHandModel(id){
 function buildThorAxeModel(){
   var g=new THREE.Group();
   var wood=hMat(0x7a5230,.22),woodDark=hMat(0x5d3d20,.2),
-      leather=hMat(0x4e3419,.18),silver=hMat(0x9db1c4,.2),
-      silverEdge=hMat(0xd7e6f2,.45),darkMetal=hMat(0x4c5866,.28),
-      rune=hMat(0x54c8ff,1.25);
+      leather=hMat(0x4e3419,.18),silver=hMat(0x7e93a8,.08),
+      silverEdge=hMat(0xb9cddd,.22),darkMetal=hMat(0x4c5866,.28),
+      gold=hMat(0xb98424,.32),goldHi=hMat(0xe0aa2e,.42),
+      rune=hMat(0x54c8ff,1.45);
+  silver.side=THREE.DoubleSide;
   /* cabo longo de madeira rústica */
   hBox(g,.075,1.02,.075,wood,0,.10,0);
   hBox(g,.058,.9,.058,woodDark,.014,.08,.014);
-  /* enrolado de couro na empunhadura */
-  [-.30,-.17,-.04,.09,.22].forEach(function(y,i){
-    hCyl(g,.062,.062,.075,i%2?leather:woodDark,0,y,0,0,0,0,10);
+  /* anéis enrolados na empunhadura (como na referência) */
+  [-.34,-.24,-.14,-.04,.06,.16,.26].forEach(function(y,i){
+    var ring=new THREE.Mesh(new THREE.TorusGeometry(.058,.021,8,14),
+      i%2?leather:woodDark);
+    ring.position.y=y;ring.rotation.x=Math.PI/2;g.add(ring);
   });
   /* pomo metálico + gema azul */
   hCyl(g,.07,.055,.1,darkMetal,0,-.45,0,0,0,0,10);
@@ -7118,22 +7286,32 @@ function buildThorAxeModel(){
     s.quadraticCurveTo(.17*scale,0,.02*scale,.36*scale);
     return s;
   }
-  var blade=new THREE.Mesh(new THREE.ExtrudeGeometry(bladeShape(1),
-    {depth:.085,bevelEnabled:true,bevelThickness:.012,bevelSize:.012,
-     bevelSegments:1}),silver);
-  blade.position.z=-.055;head.add(blade);
-  var inner=new THREE.Mesh(new THREE.ExtrudeGeometry(bladeShape(.62),
-    {depth:.1,bevelEnabled:false}),hMat(0x7e93a8,.26));
-  inner.position.set(.03,0,-.05);head.add(inner);
-  /* runas elétricas na lâmina */
-  [[.16,.14,.5],[.26,0,-.4],[.17,-.15,.45]].forEach(function(p){
-    hBox(head,.16,.035,.02,rune,p[0],p[1],.062,0,0,p[2]);
-    hBox(head,.16,.035,.02,rune,p[0],p[1],-.062,0,0,p[2]);
+  /* lâmina dupla larga prateada (dois lados, como na referência) */
+  [1,-1].forEach(function(side){
+    var sc=side>0?1.28:1.02;
+    var blade=new THREE.Mesh(new THREE.ExtrudeGeometry(bladeShape(sc),
+      {depth:.085,bevelEnabled:true,bevelThickness:.012,bevelSize:.012,
+       bevelSegments:1}),silver);
+    blade.position.z=-.055;blade.scale.x=side;head.add(blade);
+    var inner=new THREE.Mesh(new THREE.ExtrudeGeometry(bladeShape(sc*.64),
+      {depth:.1,bevelEnabled:false}),hMat(0x8499ae,.3));
+    inner.position.set(.03*side,0,-.05);inner.scale.x=side;head.add(inner);
+    var edge=new THREE.Mesh(new THREE.ExtrudeGeometry(bladeShape(sc*.9),
+      {depth:.02,bevelEnabled:false}),silverEdge);
+    edge.position.set(.09*side,0,.045);edge.scale.x=side;head.add(edge);
+    /* runas elétricas gravadas */
+    [[.2,.17,.5],[.34,0,-.4],[.21,-.19,.45],[.42,.1,.9]].forEach(function(q){
+      hBox(head,.12,.025,.015,rune,q[0]*side*sc*.92,q[1]*sc,.068,0,0,q[2]*side);
+      hBox(head,.12,.025,.015,rune,q[0]*side*sc*.92,q[1]*sc,-.068,0,0,q[2]*side);
+    });
   });
-  /* espinho traseiro + ponta superior */
-  var spike=new THREE.Mesh(new THREE.ConeGeometry(.09,.32,6),silver);
-  spike.rotation.z=Math.PI/2;spike.position.set(-.24,.02,0);head.add(spike);
-  hBox(head,.14,.18,.14,darkMetal,-.12,.02,0);
+  /* faixa dourada central com tiras cruzadas */
+  hBox(head,.16,.27,.16,gold,0,0,0);
+  hBox(head,.18,.07,.18,goldHi,0,.11,0);
+  hBox(head,.18,.07,.18,goldHi,0,-.11,0);
+  hBox(head,.05,.05,.2,goldHi,0,.02,0);
+  var gemC=new THREE.Mesh(new THREE.OctahedronGeometry(.07),rune);
+  gemC.position.set(0,0,.13);head.add(gemC);
   var top=new THREE.Mesh(new THREE.ConeGeometry(.06,.2,6),silverEdge);
   top.position.set(0,.35,0);head.add(top);
   /* brilho elétrico */
@@ -7141,16 +7319,16 @@ function buildThorAxeModel(){
   var glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTexHand,
     color:0x66ccff,transparent:true,opacity:.5,
     blending:THREE.AdditiveBlending,depthWrite:false}));
-  glow.scale.set(.3,.3,1);glow.position.set(.24,.52,0);g.add(glow);
+  glow.scale.set(.85,.85,1);glow.position.set(.1,.55,0);g.add(glow);
   g.userData.glow=glow;
   /* arcos elétricos ao redor da lâmina */
   g.userData.arcs=[];
-  for(var i=0;i<3;i++){
+  for(var i=0;i<6;i++){
     var geo=new THREE.BufferGeometry();
     geo.setAttribute('position',
       new THREE.Float32BufferAttribute(new Float32Array(7*3),3));
     var line=new THREE.Line(geo,new THREE.LineBasicMaterial({
-      color:0x9fe0ff,transparent:true,opacity:.9,
+      color:0x54c8ff,transparent:true,opacity:.85,
       blending:THREE.AdditiveBlending,depthWrite:false}));
     line.frustumCulled=false;g.add(line);g.userData.arcs.push(line);
   }
@@ -7168,16 +7346,16 @@ function animateThorArcs(model,intensity,force){
     var a0=Math.random()*Math.PI*2;
     for(var i=0;i<7;i++){
       var a=a0+i/6*Math.PI*(1.1+Math.random()*.5);
-      var r=.34+Math.random()*.16*intensity;
-      pos.setXYZ(i,.24+Math.cos(a)*r,.52+Math.sin(a)*r*1.18,
-        (Math.random()-.5)*.16);
+      var r=.38+Math.random()*.16*intensity;
+      pos.setXYZ(i,.08+Math.cos(a)*r,.54+Math.sin(a)*r*1.05,
+        (Math.random()-.5)*.2);
     }
     pos.needsUpdate=true;
     line.material.opacity=.65+Math.random()*.35;
   });
   if(model.userData.glow)
     model.userData.glow.material.opacity=
-      .03+.08*intensity+Math.random()*.04;
+      .08+.14*intensity+Math.random()*.06;
 }
 
 /* ----- modelo 3D de qualquer item segurado ----- */
@@ -7362,7 +7540,7 @@ function setHandItem(id){
       hBox(model,.34,.34,.34,hMat(hex,.45),0,.16,0,0,.5,0);
       hBox(model,.06,.5,.06,hMat(0x8a683a,.3),-.08,-.12,0,0,0,.45);
     }
-    if(id===I.THOR_AXE)model.scale.setScalar(.8);
+    if(id===I.THOR_AXE)model.scale.setScalar(.64);
     model.traverse(function(o){o.frustumCulled=false;});
     handItemGroup.add(model);
   }
@@ -7380,8 +7558,20 @@ function initHand(){
   fill.position.set(-2,.6,1.5);handScene.add(fill);
   handRoot=new THREE.Group();handScene.add(handRoot);
   /* braço blocky: manga, antebraço e punho segurando o item */
-  var sleeve=hMat(0x1f7a72,.3),cuff=hMat(0x17635c,.3),
-      skin=hMat(0xe0ac7e,.34);
+  /* manga azul-turquesa quadriculada, como na referência */
+  var sc2=document.createElement('canvas');sc2.width=sc2.height=64;
+  var sg2=sc2.getContext('2d');
+  for(var sy2=0;sy2<4;sy2++)for(var sx2=0;sx2<4;sx2++){
+    sg2.fillStyle=(sx2+sy2)%2?'#1b8a94':'#27b3b8';
+    sg2.fillRect(sx2*16,sy2*16,16,16);
+  }
+  sg2.fillStyle='rgba(10,70,84,.55)';sg2.fillRect(0,48,64,16);
+  var sleeveTex=new THREE.CanvasTexture(sc2);
+  sleeveTex.colorSpace=THREE.SRGBColorSpace;
+  sleeveTex.magFilter=THREE.NearestFilter;
+  var sleeve=new THREE.MeshLambertMaterial({map:sleeveTex,
+    emissive:0x0d3a40});
+  var cuff=hMat(0x14606e,.3),skin=hMat(0xe8b88a,.36);
   var armPivot=new THREE.Group();
   armPivot.rotation.set(-.18,0,.62);handRoot.add(armPivot);
   hBox(armPivot,.28,.52,.28,sleeve,0,-.68,0);
@@ -7420,8 +7610,8 @@ function updateHand(dt){
     handAnim.equip=Math.min(1,handAnim.equip+dt/.28);
   if(!handVisibleNow)return;
   var aspect=handCamera.aspect||1.7;
-  var rx=clamp(.30*aspect,.34,.56),ry=-.46;
-  handRoot.scale.setScalar(clamp(aspect/2.35,.52,.74));
+  var rx=clamp(.31*aspect,.36,.57),ry=-.52;
+  handRoot.scale.setScalar(clamp(aspect/2.3,.54,.76));
   var speed=Math.hypot(player.vx,player.vz);
   var moving=clamp(speed/5,0,1.4);
   if(player.onGround&&speed>.4)handAnim.bob+=dt*(5+speed*1.15);
@@ -7431,7 +7621,7 @@ function updateHand(dt){
   var equipY=-.62*Math.pow(1-handAnim.equip,2);
   var x=rx+Math.cos(handAnim.bob*.5)*.02*bobAmp;
   var y=ry+Math.sin(handAnim.bob)*.032*bobAmp+equipY+player.pitch*.05;
-  var z=-1.12;
+  var z=id===I.THOR_AXE?-1.22:-1.12;
   var rotX=handBaseRot.x,rotY=handBaseRot.y,rotZ=handBaseRot.z;
   var t=handAnim.t,s=Math.sin(Math.min(1,t)*Math.PI);
   if(handAnim.kind==='swing'||handAnim.kind==='cast'||
@@ -8189,7 +8379,7 @@ function selectSlot(i){
   updateHotbar();ensureAudio();SFX.click();
   if(selectedId()===I.THOR_AXE&&playing&&Date.now()-thorToastAt>25000){
     thorToastAt=Date.now();
-    toast('🪓 Machado do Thor: QUEBRAR bate com raio; segure ARREMESSAR (ou clique direito/G) para carregar o raio e solte para arremessar!');
+    toast('🪓 Machado do Thor: botão da espada bate com raio; segure o botão de arremessar (ou clique direito/G) para carregar o raio e solte para arremessar!');
   }
   var bn=$('blockName');
   bn.style.opacity=1;
@@ -8698,7 +8888,7 @@ function renderInventory(){
     grid.innerHTML=html;
     $('invHint').textContent=mode==='creative'
       ?'Sua mochila e armadura. Toque para pegar/soltar, arraste para mover, segure para ver o nome e dividir a pilha.'
-      :'Toque para pegar/soltar · arraste para mover · segure para ver o nome e dividir a pilha. Escudo na mão secundária bloqueia segurando AGACHAR.';
+      :'Toque para pegar/soltar · arraste para mover · segure para ver o nome e dividir a pilha. Escudo na mão secundária bloqueia agachado (toque duplo no pular).';
   }else if(view==='catalog'){
     recipes.classList.add('hidden');grid.classList.remove('hidden');
     var q=($('invSearch').value||'').trim().toLowerCase();
@@ -8769,7 +8959,7 @@ function tooltipHTML(slot){
     (slot.dur==null?it.dur:slot.dur)+'/'+it.dur);
   if(slot.count>1)sub.push('Quantidade: '+slot.count);
   if(slot.id===I.THOR_AXE)sub.push('⚡ Arremessa e chama raio');
-  if(slot.id===I.SHIELD)sub.push('🛡 Na mão secundária, bloqueia com AGACHAR');
+  if(slot.id===I.SHIELD)sub.push('🛡 Na mão secundária, bloqueia agachado (toque duplo no pular)');
   return '<div class="ttName">'+escapeHtml(slotDisplayName(slot))+'</div>'+
     (sub.length?'<div class="ttSub">'+sub.join('<br>')+'</div>':'');
 }
@@ -9700,6 +9890,7 @@ function giveStarterKit(){
   starterKitIds().forEach(function(id,i){
     invSlots[i]={id:id,count:stackMaxOf(id)};
   });
+  selected=3; /* Machado do Thor já na mão, como na referência */
 }
 function ensureCreativeKit(){
   if(mode!=='creative')return '';
@@ -9829,7 +10020,6 @@ function startGame(newMode,save,opts){
   var gy=surfaceY(Math.floor(player.x),Math.floor(player.z));
   if(collides(player.x,player.y,player.z)||player.y<gy-6)player.y=gy+.01;
   resetInputs();sprintToggled=false;player.sprinting=false;
-  $('sprintBtn').classList.remove('on');
   ['menuOverlay','worldsOverlay','mpOverlay','cloudOverlay','howtoOverlay',
    'settingsOverlay','confirmOverlay','pauseOverlay','deathOverlay']
     .forEach(function(id){$(id).classList.add('hidden');});
@@ -9839,7 +10029,6 @@ function startGame(newMode,save,opts){
   $('vitals').style.visibility='visible';
   $('flyBtn').classList.toggle('hidden',mode!=='creative');
   $('downBtn').classList.toggle('hidden',!(mode==='creative'&&player.flying));
-  $('sneakBtn').classList.remove('hidden'); /* agachar/descer/escudo nos 2 modos */
   $('modeText').textContent=' · '+(mode==='creative'?'Criativo':'Sobrevivência');
   $('flyLbl').textContent=player.flying?'POUSAR':'VOAR';
   $('jumpLbl').textContent=player.flying?'SUBIR':'PULAR';
@@ -9861,7 +10050,6 @@ function toMenu(){
   mpLeave();
   playing=false;paused=false;dead=false;closeInventory();resetInputs();
   sprintToggled=false;player.sprinting=false;
-  $('sprintBtn').classList.remove('on');
   $('hud').classList.add('hidden');
   ['pauseOverlay','deathOverlay','worldsOverlay','mpOverlay','cloudOverlay',
    'howtoOverlay','settingsOverlay','confirmOverlay']
@@ -10651,10 +10839,9 @@ function initControls(){
     knob.style.transform='translate(calc(-50% + '+dx+'px),calc(-50% + '+dy+'px))';
     joy.x=dx/max;joy.y=dy/max;
     if(Math.hypot(joy.x,joy.y)<0.14){joy.x=0;joy.y=0;}
-    /* empurrar o joystick até o fim = correr (sem apagar o botão CORRER) */
+    /* empurrar o joystick até o fim = correr, como na referência */
     joy.sprint=Math.hypot(joy.x,joy.y)>0.92&&joy.y<-0.55;
     player.sprinting=!!(joy.sprint||sprintToggled);
-    $('sprintBtn').classList.toggle('on',player.sprinting);
   }
   base.addEventListener('pointerdown',function(e){
     if(joyId!==null)return;
@@ -10669,29 +10856,27 @@ function initControls(){
     joyId=null;joy.active=false;joy.x=0;joy.y=0;joy.sprint=false;
     base.classList.remove('active');
     player.sprinting=!!sprintToggled;
-    $('sprintBtn').classList.toggle('on',player.sprinting);
     knob.style.transform='translate(-50%,-50%)';
   }
   base.addEventListener('pointerup',joyEnd);
   base.addEventListener('pointercancel',joyEnd);
 
-  bindHold($('jumpBtn'),function(v){btnHeld.jump=v;});
+  var lastJumpTap=0;
+  bindHold($('jumpBtn'),function(v){
+    btnHeld.jump=v;
+    if(v&&playing&&!player.flying){
+      var nowJ=performance.now();
+      if(nowJ-lastJumpTap<330){
+        btnHeld.sneak=!btnHeld.sneak;
+        toast(btnHeld.sneak?'Agachado (toque duplo no pular para levantar)':'Levantou.');
+        lastJumpTap=0;
+      }else lastJumpTap=nowJ;
+    }
+  });
   bindHold($('downBtn'),function(v){btnHeld.down=v;});
-  bindHold($('sneakBtn'),function(v){btnHeld.sneak=v;});
   bindHold($('breakBtn'),function(v){
     btnHeld.break=v;
     if(v&&!attackMobInFront()){/* quebrar é contínuo no loop */}
-  });
-  bindHold($('placeBtn'),function(v){
-    btnHeld.place=v;
-    if(v){doPlace();actionTimer=0.3;}
-  });
-  bindTap($('sprintBtn'),function(){
-    sprintToggled=!sprintToggled;
-    player.sprinting=!!(sprintToggled||joy.sprint);
-    $('sprintBtn').classList.toggle('on',player.sprinting);
-    SFX.click();
-    toast(player.sprinting?'Correndo!':'Andando normalmente.');
   });
   bindTap($('eatBtn'),function(){
     var it=ITEMS[selectedId()];
