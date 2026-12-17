@@ -1356,6 +1356,15 @@
     font-family:'Rubik',system-ui,sans-serif;font-weight:700}
   .worldCard{border-radius:10px}
   .menuHowtoBtn{border-radius:50%}
+  /* ===== 1.6.2: botão de voar sempre visível no Criativo =====
+     Mesmo círculo escuro translúcido da coluna da direita, ícone
+     branco de asas, sem texto; aceso (dourado + anel) quando voando. */
+  #flyBtn .btnIco{width:30px;height:30px}
+  html.landscape-ui #flyBtn .btnIco{width:28px;height:28px}
+  html.landscape-ui.landscape-short #flyBtn .btnIco{width:25px;height:25px}
+  #flyBtn.on{border-color:#fff3c4;
+    box-shadow:0 0 0 2px rgba(255,210,63,.85),0 0 18px rgba(255,210,63,.75),
+      inset 0 2px 0 rgba(255,255,255,.65),inset 0 -5px 10px rgba(0,0,0,.35)}
 
 </style>
 </head>
@@ -1402,17 +1411,17 @@
     </form>
   </div>
   <div id="joyBase" aria-label="Joystick para andar"><div id="joyKnob"></div></div>
-  <!-- 1.6.1: botões circulares translúcidos sem texto, empilhados à
-       direita como na referência (pular, atacar, colocar, inventário,
-       pausa); ações secundárias em coluna menor ao lado -->
+  <!-- 1.6.1/1.6.2: botões circulares translúcidos sem texto, empilhados
+       à direita como na referência (voar no Criativo, pular, atacar,
+       inventário, pausa); ações secundárias em coluna menor ao lado -->
   <div id="actions">
     <div class="actColSide">
       <button class="actBtn small hidden" id="eatBtn" aria-label="Comer"><span class="ico">🍎</span><span class="btnLbl" id="eatLbl">COMER</span></button>
       <button class="actBtn small hidden" id="useBtn" aria-label="Usar item"><span class="ico" id="useIco">🛏</span><span class="btnLbl" id="useLbl">DORMIR</span></button>
-      <button class="actBtn small hidden" id="flyBtn" aria-label="Voar ou pousar"><svg class="btnIco" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 4.5C15 5.2 9.8 8.6 6.6 13.4L3.5 20.5l7.1-3.1c4.8-3.2 8.2-8.4 8.9-13.9zM8 15.2c2-4.3 5.4-7.4 9.6-9-1.6 4.2-4.7 7.6-9 9.6z"/></svg><span class="btnLbl" id="flyLbl">VOAR</span></button>
       <button class="actBtn small hidden" id="downBtn" aria-label="Descer"><svg class="btnIco" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 4 12h4.6V3.5h6.8V12H20z"/></svg></button>
     </div>
     <div class="actColMain">
+      <button class="actBtn hidden" id="flyBtn" aria-label="Voar" aria-pressed="false" title="Voar"><svg class="btnIco" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11.5C10.6 7.4 7.4 4.8 2.6 4c.6 3.8 2.4 6.6 5.4 8.2L6.4 12.4C8 14.2 10 15.2 12 15.4c2-.2 4-1.2 5.6-3L16 12.2c3-1.6 4.8-4.4 5.4-8.2-4.8.8-8 3.4-9.4 7.5zM12 16.6 8.8 20.2h2.7L12 19.2l.5 1h2.7z"/></svg><span class="btnLbl" id="flyLbl">VOAR</span></button>
       <button class="actBtn" id="jumpBtn" aria-label="Pular"><svg class="btnIco" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 20 12h-4.6v8.5H8.6V12H4z"/></svg><span class="btnLbl" id="jumpLbl">PULAR</span></button>
       <button class="actBtn" id="breakBtn" aria-label="Quebrar ou atacar"><svg class="btnIco" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5c.6 3.9-.7 8-3.6 10.9l-6.1 6.1-2.9-2.9 6.1-6.1c2.9-2.9 7-4.2 6.5-8zM6.8 14.3l2.9 2.9-1.6 1.6-2.9-2.9zM4.6 16.5l2.9 2.9-2.2 2.2a1.9 1.9 0 0 1-2.7-2.7z"/></svg></button>
       <span class="btnLbl" id="placeLbl">COLOCAR</span>
@@ -1464,7 +1473,7 @@
       <button class="mcBtn hidden" id="installBtn">⬇ Instalar app</button>
     </nav>
   </div>
-  <div class="menuVersion" id="versionTag">Versão 1.6.1</div>
+  <div class="menuVersion" id="versionTag">Versão 1.6.2</div>
   <div class="menuCloudStatus" id="menuCloudStatus">☁ Nuvem ativa ✓</div>
 </div>
 
@@ -1813,7 +1822,7 @@
    ⚠️ NUNCA cole aqui a chave service_role: ela ignora todas as
    proteções do banco. Só a chave publicável/anon pode ficar no jogo.
    ===================================================================== */
-var GAME_VERSION = "1.6.1";
+var GAME_VERSION = "1.6.2";
 window.CRAFTWORLD_CONFIG = {
   supabaseUrl: "https://qzpimeqhmisaopjglusq.supabase.co",
   supabasePublishableKey: "sb_publishable_9n7Ic26lavOXceackZaZbw_69daEX77"
@@ -6397,8 +6406,7 @@ function respawn(){
   player.yaw=spawnYaw;player.pitch=-0.25;
   player.vx=player.vy=player.vz=0;player.flying=false;
   resetInputs();sprintToggled=false;player.sprinting=false;
-  $('flyLbl').textContent='VOAR';$('jumpLbl').textContent='PULAR';
-  $('downBtn').classList.add('hidden');
+  syncFlyBtn();
   streamChunks(player.x,player.z,true);
   var gy=surfaceY(Math.floor(player.x),Math.floor(player.z));
   if(player.y<gy)player.y=gy+.01;
@@ -10027,21 +10035,18 @@ function startGame(newMode,save,opts){
   mpCloseChat();
   $('hud').classList.remove('hidden');
   $('vitals').style.visibility='visible';
-  $('flyBtn').classList.toggle('hidden',mode!=='creative');
-  $('downBtn').classList.toggle('hidden',!(mode==='creative'&&player.flying));
+  syncFlyBtn();
   $('modeText').textContent=' · '+(mode==='creative'?'Criativo':'Sobrevivência');
-  $('flyLbl').textContent=player.flying?'POUSAR':'VOAR';
-  $('jumpLbl').textContent=player.flying?'SUBIR':'PULAR';
   $('coordPlate').classList.toggle('hidden',!settings.coords);
   updateHotbar();updateVitals();updateXpBar();
   saveGame(true);
   if(opts.mpToast){toast(opts.mpToast);return;}
   toast(mode==='creative'
     ?(kitRestored==='kit'
-      ?'Modo Criativo em "'+worldName+'": sua barra de itens foi restaurada com o kit inicial e o Machado do Thor ⚡ Toque em VOAR para voar!'
+      ?'Modo Criativo em "'+worldName+'": sua barra de itens foi restaurada com o kit inicial e o Machado do Thor ⚡ Toque no botão de asas para voar!'
       :kitRestored==='thor'
         ?'Modo Criativo em "'+worldName+'": o Machado do Thor voltou para a sua barra ⚡'
-        :'Modo Criativo em "'+worldName+'": mundo infinito, blocos ilimitados. Toque em VOAR para voar!')
+        :'Modo Criativo em "'+worldName+'": mundo infinito, blocos ilimitados. Toque no botão de asas para voar!')
     :'Modo Sobrevivência em "'+worldName+'": colete madeira, crie ferramentas e prepare-se para a noite!');
 }
 function toMenu(){
@@ -10768,13 +10773,25 @@ function resetInputs(){
   if(crackMesh)crackMesh.visible=false;
   thorCharging=false;thorCharge=0;setChargeUI(0);
 }
+/* 1.6.2: botão de voar sempre visível onde voar é permitido
+   (modo Criativo), aceso enquanto estiver voando */
+function syncFlyBtn(){
+  var canFly=mode==='creative';
+  var b=$('flyBtn');
+  b.classList.toggle('hidden',!canFly);
+  b.classList.toggle('on',!!(canFly&&player.flying));
+  b.setAttribute('aria-pressed',canFly&&player.flying?'true':'false');
+  b.setAttribute('aria-label',player.flying?'Pousar':'Voar');
+  b.title=player.flying?'Pousar':'Voar';
+  $('flyLbl').textContent=player.flying?'POUSAR':'VOAR';
+  $('jumpLbl').textContent=player.flying?'SUBIR':'PULAR';
+  $('downBtn').classList.toggle('hidden',!(canFly&&player.flying));
+}
 function toggleFly(){
   if(mode!=='creative'||!playing)return;
   player.flying=!player.flying;player.vy=0;
-  $('flyLbl').textContent=player.flying?'POUSAR':'VOAR';
-  $('jumpLbl').textContent=player.flying?'SUBIR':'PULAR';
-  $('downBtn').classList.toggle('hidden',!player.flying);
-  toast(player.flying?'Voando! Use SUBIR e DESCER.':'Você pousou.');
+  syncFlyBtn();
+  toast(player.flying?'Voando! Seta para cima sobe, seta para baixo desce. Toque nas asas para pousar.':'Você pousou.');
   scheduleSave();
 }
 function openPause(){
