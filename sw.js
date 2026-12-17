@@ -1,4 +1,4 @@
-const CACHE = 'craftworld-v1.3.0';
+const CACHE = 'craftworld-v1.3.1';
 const CORE = ['./', './index.html', './manifest.webmanifest', './version.json', './icons/icon.svg'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)));

@@ -617,6 +617,220 @@
   html.landscape-ui .stationList{max-height:calc(var(--stage-h,100dvh)*.52)}
   @media (prefers-reduced-motion:reduce){
     #portalOverlay,.slot .enchGlint{animation:none}}
+
+  /* ===== 1.3.1: botões premium estilo Bedrock (arte própria) =====
+     Bevel 3D com luz em cima/esquerda e sombra embaixo/direita, textura
+     pixel sutil, sombra projetada que some ao pressionar (o botão
+     "afunda"), estados normal/pressionado/desativado/selecionado bem
+     distintos e área de toque generosa em todas as telas. */
+  :root{--btn-edge:#0d0f0d;--btn-focus:#ffd23f;--btn-amber:#ffd23f}
+  button,a.mcBtn{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;
+    touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  button:focus-visible,a.mcBtn:focus-visible,input:focus-visible,select:focus-visible{
+    outline:3px solid var(--btn-focus);outline-offset:2px}
+  .mcBtn{position:relative;border:2px solid var(--btn-edge);border-radius:3px;
+    min-height:48px;line-height:1.15;letter-spacing:.01em;text-decoration:none;
+    background-image:
+      repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 4px,transparent 4px 8px),
+      repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 4px,transparent 4px 8px),
+      linear-gradient(180deg,#9a9a9a 0,#7d7d7d 12%,#686868 52%,#565656 88%,#4c4c4c 100%);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 2px 0 0 rgba(255,255,255,.28),
+      inset 0 -3px 0 rgba(0,0,0,.5),inset -2px 0 0 rgba(0,0,0,.32),
+      0 4px 0 rgba(0,0,0,.5),0 7px 14px rgba(0,0,0,.35);
+    text-shadow:2px 2px 0 rgba(0,0,0,.6);
+    transition:transform .06s ease,box-shadow .06s ease,filter .08s ease}
+  .mcBtn.green{background-image:
+      repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 4px,transparent 4px 8px),
+      repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 4px,transparent 4px 8px),
+      linear-gradient(180deg,#71c24c 0,#55a838 14%,#418c2b 54%,#32701f 88%,#2a5f1a 100%)}
+  .mcBtn.blue{background-image:
+      repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 4px,transparent 4px 8px),
+      repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 4px,transparent 4px 8px),
+      linear-gradient(180deg,#5ea4e6 0,#4788cc 14%,#356fae 54%,#285a92 88%,#214c7c 100%)}
+  .mcBtn.red{background-image:
+      repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 4px,transparent 4px 8px),
+      repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 4px,transparent 4px 8px),
+      linear-gradient(180deg,#d4584a 0,#b83e31 14%,#9c2f26 54%,#7c241c 88%,#671c15 100%)}
+  @media (hover:hover) and (pointer:fine){
+    .mcBtn:not(:disabled):hover,.tab:not(:disabled):hover,
+    .modePick button:hover,.toggleBtn:hover{filter:brightness(1.14)}
+    .hudBtn:hover,.menuHowtoBtn:hover,.worldDel:hover{filter:brightness(1.25)}
+    .slot:hover,.invCell:hover{outline:2px solid rgba(255,255,255,.85);outline-offset:-2px}
+    .worldCard:hover{border-color:rgba(255,210,63,.75)}
+  }
+  .mcBtn:not(:disabled):active,.mcBtn.pressed:not(:disabled),
+  .tab:active,.tab.pressed,.modePick button:active,.modePick button.pressed,
+  .toggleBtn:active,.toggleBtn.pressed{
+    transform:translateY(3px);filter:brightness(1.1);
+    box-shadow:inset 0 2px 0 rgba(0,0,0,.42),inset 2px 0 0 rgba(0,0,0,.3),
+      inset 0 -1px 0 rgba(255,255,255,.22),inset -2px 0 0 rgba(255,255,255,.14),
+      0 1px 0 rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.3)}
+  .mcBtn:disabled,.tab:disabled{opacity:.52;filter:grayscale(.45) brightness(.82);
+    cursor:not-allowed;transform:none;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.3),inset 0 -3px 0 rgba(0,0,0,.45)}
+  .mcBtn.small{min-height:42px}
+  #playBtn{box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 2px 0 0 rgba(255,255,255,.3),
+      inset 0 -4px 0 rgba(0,0,0,.5),inset -2px 0 0 rgba(0,0,0,.3),
+      0 5px 0 rgba(0,0,0,.55),0 10px 20px rgba(0,0,0,.42)}
+  #playBtn:active,#playBtn.pressed{transform:translateY(4px);
+    box-shadow:inset 0 2px 0 rgba(0,0,0,.42),inset 0 -1px 0 rgba(255,255,255,.22),
+      0 1px 0 rgba(0,0,0,.55),0 3px 8px rgba(0,0,0,.35)}
+  a.mcBtn{display:flex;align-items:center;justify-content:center}
+  a.mcBtn.disabled{opacity:.55;filter:grayscale(.4)}
+  /* abas / modo / interruptores: selecionado = verde vivo + anel claro */
+  .tab,.modePick button,.toggleBtn{position:relative;border:2px solid var(--btn-edge);
+    border-radius:3px;min-height:46px;
+    background-image:
+      repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 4px,transparent 4px 8px),
+      linear-gradient(180deg,#8b8b8b 0,#6f6f6f 45%,#555 100%);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 2px 0 0 rgba(255,255,255,.22),
+      inset 0 -3px 0 rgba(0,0,0,.48),inset -2px 0 0 rgba(0,0,0,.3),
+      0 3px 0 rgba(0,0,0,.45);
+    transition:transform .06s ease,box-shadow .06s ease,filter .08s ease}
+  .tab.sel,.modePick button.sel,.toggleBtn.on{
+    background-image:
+      repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 4px,transparent 4px 8px),
+      linear-gradient(180deg,#71c24c 0,#4c9a33 48%,#2f7023 100%);
+    outline:2px solid #eaffea;outline-offset:-2px;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(0,0,0,.45),
+      0 3px 0 rgba(0,0,0,.45),0 0 12px rgba(110,220,80,.45)}
+  .modePick button.sel::after{content:"✓";position:absolute;top:4px;right:8px;
+    font-size:15px;font-weight:900;color:#eaffea;text-shadow:1px 1px 0 rgba(0,0,0,.6)}
+  /* botões quadrados do HUD / fechar / ajuda / apagar */
+  .hudBtn,.menuHowtoBtn,.invClose,.worldDel{border:2px solid rgba(0,0,0,.72);
+    border-radius:4px;min-width:44px;min-height:44px;
+    background-image:linear-gradient(180deg,rgba(70,76,70,.88),rgba(28,32,28,.88));
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.38),inset 2px 0 0 rgba(255,255,255,.18),
+      inset 0 -3px 0 rgba(0,0,0,.55),inset -2px 0 0 rgba(0,0,0,.35),
+      0 3px 0 rgba(0,0,0,.45),0 5px 10px rgba(0,0,0,.35);
+    transition:transform .06s ease,box-shadow .06s ease,filter .08s ease,background .08s ease}
+  .hudBtn:active,.hudBtn.pressed,.menuHowtoBtn:active,.menuHowtoBtn.pressed,
+  .invClose:active,.invClose.pressed,.worldDel:active,.worldDel.pressed{
+    transform:translateY(2px);background-image:linear-gradient(180deg,#ffe066,#f5b921);
+    color:#231a00;text-shadow:none;
+    box-shadow:inset 0 2px 0 rgba(0,0,0,.3),inset 0 -1px 0 rgba(255,255,255,.4),
+      0 1px 0 rgba(0,0,0,.45)}
+  .worldDel{background-image:linear-gradient(180deg,rgba(196,69,58,.92),rgba(124,36,28,.92))}
+  .invClose{width:44px;height:44px}
+  #roomPlate{border-radius:4px;min-height:36px;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.3),inset 0 -3px 0 rgba(0,0,0,.5),
+      0 3px 0 rgba(0,0,0,.4);transition:transform .06s ease,background .08s ease}
+  #roomPlate:active,#roomPlate.pressed{transform:translateY(2px)}
+  /* controles de toque: círculos de vidro com anel e relevo */
+  .actBtn{touch-action:none;border:2px solid rgba(255,255,255,.62);
+    background-image:radial-gradient(circle at 50% 32%,rgba(255,255,255,.34),
+      rgba(255,255,255,.08) 46%,rgba(0,0,0,.34) 100%),
+      linear-gradient(180deg,rgba(52,60,52,.72),rgba(16,20,16,.72));
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -4px 0 rgba(0,0,0,.5),
+      inset 0 0 0 3px rgba(0,0,0,.22),0 4px 0 rgba(0,0,0,.42),0 8px 16px rgba(0,0,0,.4);
+    text-shadow:1px 2px 2px rgba(0,0,0,.75);
+    transition:transform .06s ease,box-shadow .06s ease,background .08s ease,color .08s ease}
+  .actBtn .ico{filter:drop-shadow(1px 2px 1px rgba(0,0,0,.7))}
+  .actBtn:active,.actBtn.held,.actBtn.on,.actBtn.pressed{
+    transform:translateY(3px) scale(.96);color:#231a00;text-shadow:none;
+    background-image:radial-gradient(circle at 50% 30%,#fff3b0,#ffd23f 55%,#e8a812 100%);
+    border-color:#fff7d6;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.75),inset 0 -3px 0 rgba(120,72,0,.55),
+      inset 0 0 0 3px rgba(120,72,0,.22),0 1px 0 rgba(0,0,0,.42),0 3px 8px rgba(0,0,0,.35)}
+  .actBtn:active .ico,.actBtn.held .ico,.actBtn.on .ico,.actBtn.pressed .ico{filter:none}
+  #eatBtn{background-image:radial-gradient(circle at 50% 32%,rgba(255,255,255,.3),
+      rgba(255,255,255,.06) 46%,rgba(0,0,0,.3) 100%),
+      linear-gradient(180deg,rgba(196,96,30,.85),rgba(120,52,10,.85))}
+  #useBtn{background-image:radial-gradient(circle at 50% 32%,rgba(255,255,255,.3),
+      rgba(255,255,255,.06) 46%,rgba(0,0,0,.3) 100%),
+      linear-gradient(180deg,rgba(62,130,200,.85),rgba(32,82,140,.85))}
+  #eatBtn:active,#eatBtn.held,#useBtn:active,#useBtn.held{
+    background-image:radial-gradient(circle at 50% 30%,#fff3b0,#ffd23f 55%,#e8a812 100%)}
+  /* joystick com anel marcado e manopla com relevo */
+  #joyBase{touch-action:none;border:2px solid rgba(255,255,255,.55);
+    background-image:radial-gradient(circle,rgba(255,255,255,.13) 0 34%,
+      rgba(0,0,0,.3) 62%,rgba(0,0,0,.48) 100%),
+      conic-gradient(from 45deg,rgba(255,255,255,.16) 0 2deg,transparent 2deg 88deg,
+      rgba(255,255,255,.16) 88deg 90deg,transparent 90deg 178deg,
+      rgba(255,255,255,.16) 178deg 180deg,transparent 180deg 268deg,
+      rgba(255,255,255,.16) 268deg 270deg,transparent 270deg);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -5px 0 rgba(0,0,0,.5),
+      0 6px 16px rgba(0,0,0,.42)}
+  #joyBase.active{border-color:rgba(255,210,63,.9)}
+  #joyKnob{background-image:radial-gradient(circle at 36% 28%,#ffffff,#dfe8dc 42%,#93a894 78%,#6e826f);
+    border:2px solid rgba(255,255,255,.9);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.9),inset 0 -4px 0 rgba(0,0,0,.32),
+      0 5px 12px rgba(0,0,0,.5);
+    transition:transform .16s ease}
+  #joyBase.active #joyKnob{transition:none;
+    background-image:radial-gradient(circle at 36% 28%,#fff7d6,#ffd23f 55%,#d99a10)}
+  /* barra de itens e células do inventário/baú */
+  #hotbar{border-radius:4px;background:rgba(14,16,14,.66);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.28),inset 0 -3px 0 rgba(0,0,0,.6),
+      0 5px 14px rgba(0,0,0,.45)}
+  .slot,.invCell{touch-action:none;border-radius:3px;
+    border:2px solid rgba(255,255,255,.34);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.32),inset 2px 0 0 rgba(255,255,255,.14),
+      inset 0 -3px 0 rgba(0,0,0,.55),inset -2px 0 0 rgba(0,0,0,.35);
+    transition:transform .06s ease,box-shadow .06s ease,outline-color .06s ease}
+  .slot:active,.slot.pressed,.invCell:active,.invCell.pressed{transform:translateY(2px) scale(.97)}
+  .slot.sel{border-color:#fff;transform:translateY(-3px);
+    box-shadow:0 0 0 2px #fff,0 0 14px rgba(255,210,63,.65),
+      inset 0 2px 0 rgba(255,255,255,.5),inset 0 -3px 0 rgba(0,0,0,.5)}
+  .slot.sel:active,.slot.sel.pressed{transform:translateY(-1px) scale(.97)}
+  .slot .count,.invCell .count{font-size:14px;text-shadow:2px 2px 0 #000,-1px 0 0 #000,0 -1px 0 #000}
+  .slot .key{background:rgba(0,0,0,.55);padding:1px 4px;border-radius:2px}
+  .invCell.selCell{outline:3px solid var(--btn-amber);outline-offset:-1px;
+    box-shadow:0 0 12px rgba(255,210,63,.6),inset 0 2px 0 rgba(255,255,255,.4),
+      inset 0 -3px 0 rgba(0,0,0,.55)}
+  /* cartões e linhas com botão: alvo grande e leitura clara */
+  .worldCard{border-radius:4px;min-height:64px;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.2),inset 0 -3px 0 rgba(0,0,0,.45),
+      0 3px 0 rgba(0,0,0,.35);transition:border-color .08s ease}
+  .worldCard .mcBtn{min-height:46px;min-width:84px}
+  .recipe{border-radius:4px;box-shadow:inset 0 2px 0 rgba(255,255,255,.16),
+    inset 0 -3px 0 rgba(0,0,0,.42)}
+  .recipe .mcBtn{min-height:46px;min-width:82px}
+  .chatHead .mcBtn{width:42px;height:40px;min-height:40px}
+  .pauseMp .mcBtn{min-height:40px}
+  .cloudBtns .mcBtn{min-height:46px}
+  /* campos e seletores no mesmo padrão */
+  .textInput,.cloudForm input{border-radius:3px;min-height:46px;
+    box-shadow:inset 0 2px 0 rgba(0,0,0,.18),inset 0 -2px 0 rgba(255,255,255,.65)}
+  .setRow select{border-radius:3px;min-height:46px}
+  .setRow input[type=range]{min-height:44px}
+  /* horizontal baixa: mantém alvo de toque sem estourar a tela */
+  html.landscape-ui .mcBtn{min-height:44px}
+  html.landscape-ui .tab,html.landscape-ui .modePick button,
+  html.landscape-ui .toggleBtn{min-height:42px}
+  html.landscape-ui .hudBtn,html.landscape-ui .menuHowtoBtn{min-width:42px;min-height:42px}
+  html.landscape-ui.landscape-short .mcBtn{min-height:40px}
+  html.landscape-ui.landscape-short .menuBtns .mcBtn{min-height:38px}
+  html.landscape-ui.landscape-short #playBtn{min-height:42px}
+  html.landscape-ui.landscape-short .actBtn.small{width:44px;height:44px}
+  html.landscape-ui.landscape-short .tab{min-height:38px}
+  html.stage-narrow .menuRow .mcBtn{font-size:13px;padding-left:4px;padding-right:4px}
+  /* inventário/estações cabendo na horizontal baixa sem esconder a barra */
+  html.landscape-ui #invSearch{min-height:40px;margin-bottom:7px}
+  html.landscape-ui .tabs{margin:9px 0 7px}
+  html.landscape-ui.landscape-short #invPanel,
+  html.landscape-ui.landscape-short #stationPanel{padding:10px 14px}
+  html.landscape-ui.landscape-short .invHead h2{font-size:20px}
+  html.landscape-ui.landscape-short #invSearch{min-height:36px;padding:6px 10px}
+  html.landscape-ui.landscape-short .invHint{margin-top:6px;font-size:11.5px}
+  html.landscape-ui.landscape-short #invHotbar{margin-top:7px}
+  html.landscape-ui.landscape-short #invHotbar .slot{height:40px}
+  html.landscape-ui.landscape-short .stationGrid .invCell{height:38px}
+  /* multiplayer cabendo inteiro na horizontal baixa, sem cortar o Voltar */
+  html.landscape-ui.landscape-short #mpOverlay .textInput,
+  html.landscape-ui.landscape-short #mpOverlay select.textInput{
+    min-height:36px;padding:6px 9px}
+  html.landscape-ui.landscape-short #mpOverlay .mpTabs .tab{min-height:34px}
+  html.landscape-ui.landscape-short #mpOverlay .modePick button{min-height:34px}
+  html.landscape-ui.landscape-short #mpOverlay .mcBtn{min-height:36px}
+  html.landscape-ui.landscape-short .mpStatus{min-height:14px;margin:4px 0 3px}
+  html.landscape-ui.landscape-short .mpNameRow{margin-bottom:5px}
+  html.landscape-ui.landscape-short .mpTabs{margin-bottom:6px}
+  @media (prefers-reduced-motion:reduce){
+    .mcBtn,.tab,.modePick button,.toggleBtn,.hudBtn,.menuHowtoBtn,.actBtn,
+    .slot,.invCell,#joyKnob{transition:none}
+    .mcBtn:active,.tab:active,.actBtn:active,.slot:active{transform:none}
+    .slot.sel{transform:none}}
 </style>
 </head>
 <body>
@@ -718,12 +932,12 @@
       </div>
       <div class="menuRow">
         <button class="mcBtn" id="accountBtn">☁ Conta / Nuvem</button>
-        <a class="mcBtn blue apkBtn disabled" id="apkBtn" href="/downloads/craftworld.apk" download aria-disabled="true">📱 Baixar APK Android</a>
+        <a class="mcBtn blue apkBtn disabled" id="apkBtn" href="downloads/craftworld.apk" download aria-disabled="true">📱 Baixar APK Android</a>
       </div>
       <button class="mcBtn hidden" id="installBtn">⬇ Instalar app</button>
     </nav>
   </div>
-  <div class="menuVersion" id="versionTag">Versão 1.3.0</div>
+  <div class="menuVersion" id="versionTag">Versão 1.3.1</div>
   <div class="menuCloudStatus" id="menuCloudStatus">☁ Nuvem ativa ✓</div>
 </div>
 
@@ -783,8 +997,8 @@
       <input class="textInput" id="worldNameInput" maxlength="32" placeholder="Meu mundo">
       <label class="fieldLbl">MODO DE JOGO</label>
       <div class="modePick">
-        <button id="pickSurvival" class="sel">Sobrevivência<small>Vida, fome, coleta, monstros à noite</small></button>
-        <button id="pickCreative">Criativo<small>Blocos ilimitados e voo livre</small></button>
+        <button id="pickSurvival" class="sel" aria-pressed="true">Sobrevivência<small>Vida, fome, coleta, monstros à noite</small></button>
+        <button id="pickCreative" aria-pressed="false">Criativo<small>Blocos ilimitados e voo livre</small></button>
       </div>
       <label class="fieldLbl" for="seedInput">SEMENTE (OPCIONAL)</label>
       <input class="textInput" id="seedInput" maxlength="32" placeholder="Deixe vazio para uma semente aleatória">
@@ -805,8 +1019,8 @@
       <input class="textInput" id="mpNameInput" maxlength="16" placeholder="Ex.: Christian" autocomplete="nickname">
     </div>
     <div class="mpTabs" role="tablist">
-      <button class="tab sel" id="mpTabCreate" role="tab">＋ Criar sala</button>
-      <button class="tab" id="mpTabJoin" role="tab">➜ Entrar com código</button>
+      <button class="tab sel" id="mpTabCreate" role="tab" aria-selected="true">＋ Criar sala</button>
+      <button class="tab" id="mpTabJoin" role="tab" aria-selected="false">➜ Entrar com código</button>
     </div>
     <div id="mpCreatePane">
       <div class="mpGrid">
@@ -822,8 +1036,8 @@
         <div id="mpNewOptsBox">
           <label class="fieldLbl">MODO DE JOGO</label>
           <div class="modePick">
-            <button id="mpPickSurvival" class="sel">Sobrevivência<small>Vida, fome e monstros</small></button>
-            <button id="mpPickCreative">Criativo<small>Blocos ilimitados e voo</small></button>
+            <button id="mpPickSurvival" class="sel" aria-pressed="true">Sobrevivência<small>Vida, fome e monstros</small></button>
+            <button id="mpPickCreative" aria-pressed="false">Criativo<small>Blocos ilimitados e voo</small></button>
           </div>
           <label class="fieldLbl" for="mpSeedInput">SEMENTE (OPCIONAL)</label>
           <input class="textInput" id="mpSeedInput" maxlength="32" placeholder="Vazio = aleatória">
@@ -856,10 +1070,10 @@
       <button class="mcBtn small invClose" id="invCloseBtn" aria-label="Fechar inventário">✕</button>
     </div>
     <div class="tabs">
-      <button class="tab sel" data-tab="all">Tudo</button>
-      <button class="tab" data-tab="blocks">Blocos</button>
-      <button class="tab" data-tab="items">Itens</button>
-      <button class="tab" data-tab="craft">Criar itens</button>
+      <button class="tab sel" data-tab="all" aria-pressed="true">Tudo</button>
+      <button class="tab" data-tab="blocks" aria-pressed="false">Blocos</button>
+      <button class="tab" data-tab="items" aria-pressed="false">Itens</button>
+      <button class="tab" data-tab="craft" aria-pressed="false">Criar itens</button>
     </div>
     <input class="textInput hidden" id="invSearch" placeholder="Buscar bloco ou item…" maxlength="32">
     <div class="invGrid" id="invGrid"></div>
@@ -916,15 +1130,15 @@
     </div>
     <div class="setRow">
       <div><div class="sLbl">Pulo automático</div><div class="sDesc">Sobe blocos de 1 de altura andando</div></div>
-      <button class="toggleBtn on" id="setAutoJump">Ligado</button>
+      <button class="toggleBtn on" id="setAutoJump" aria-pressed="true">Ligado</button>
     </div>
     <div class="setRow">
       <div><div class="sLbl">Mostrar coordenadas</div><div class="sDesc">Posição e bioma no canto da tela</div></div>
-      <button class="toggleBtn" id="setCoords">Desligado</button>
+      <button class="toggleBtn" id="setCoords" aria-pressed="false">Desligado</button>
     </div>
     <div class="setRow">
       <div><div class="sLbl">Inverter eixo vertical</div><div class="sDesc">Arrastar para cima olha para baixo</div></div>
-      <button class="toggleBtn" id="setInvertY">Desligado</button>
+      <button class="toggleBtn" id="setInvertY" aria-pressed="false">Desligado</button>
     </div>
     <div class="spacerSm" style="height:14px"></div>
     <button class="mcBtn green" id="settingsBackBtn">Voltar</button>
@@ -987,7 +1201,7 @@
    ⚠️ NUNCA cole aqui a chave service_role: ela ignora todas as
    proteções do banco. Só a chave publicável/anon pode ficar no jogo.
    ===================================================================== */
-var GAME_VERSION = "1.3.0";
+var GAME_VERSION = "1.3.1";
 window.CRAFTWORLD_CONFIG = {
   supabaseUrl: "https://qzpimeqhmisaopjglusq.supabase.co",
   supabasePublishableKey: "sb_publishable_9n7Ic26lavOXceackZaZbw_69daEX77"
@@ -1282,7 +1496,7 @@ function colorOf(id){
 /* ================= Estado global ================= */
 var scene,camera,renderer,sunLight,ambLight,sunMesh,moonMesh,stars,cloudGroup,highlight,crackMesh,rainPoints;
 var atlasTex=null,atlasCanvas=null,iconCache={};
-var matOpaque,matCutout,matTrans;
+var matOpaque,matCutout,matTrans,cloudMat;
 var seed=20261216,worldId=null,worldName='Meu mundo';
 var chunks=new Map();        /* "cx,cz" -> {data,topY,meshes,dirty} */
 var chunkQueue=[],streamTimer=0,lastChunkKey='';
@@ -1295,7 +1509,8 @@ var spawn={x:.5,y:24,z:.5},spawnYaw=0;
 var health=20,hunger=20,xp=0,xpLevel=0,selected=0;
 var invSlots=new Array(36).fill(null);   /* 0-8 hotbar, 9-35 mochila */
 var dayCount=1,clockHours=8,weather='clear',weatherTimer=240;
-var keys={},joy={x:0,y:0,active:false};
+var keys={},joy={x:0,y:0,active:false,sprint:false};
+var sprintToggled=false;
 var btnHeld={jump:false,down:false,break:false,place:false,sneak:false};
 var mobs=[],drops=[],projectiles=[],particleData=[],particles=null;
 var saveTimer=0,hungerTimer=0,regenTimer=0,spawnTimer=0,actionTimer=0,menuAngle=0,toastTimer=null;
@@ -1306,6 +1521,11 @@ var settings={sensitivity:1,renderDist:4,volume:.8,autoJump:true,coords:false,in
 try{
   var savedSettings=JSON.parse(localStorage.getItem(SETTINGS_KEY)||'null');
   if(savedSettings)for(var sk in settings)if(savedSettings[sk]!=null)settings[sk]=savedSettings[sk];
+  settings.sensitivity=clamp(+settings.sensitivity||1,.4,2.2);
+  settings.renderDist=clamp(Math.round(+settings.renderDist)||4,3,6);
+  settings.volume=clamp(isFinite(+settings.volume)?+settings.volume:.8,0,1);
+  settings.autoJump=!!settings.autoJump;settings.coords=!!settings.coords;
+  settings.invertY=!!settings.invertY;
 }catch(e){}
 function saveSettings(){try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));}catch(e){}}
 /* pacote hospedado: nuvem, atualização, APK e PWA */
@@ -1333,8 +1553,8 @@ var effects={speed:0,night:0,breath:0};
 var boat=null,fishState=null;         /* barco e pesca (runtime) */
 var stationKind=null,stationPos=null,stationSel=-1,tradeVillager=null;
 var portalTimer=0,portalCooldown=0,burnTimer=0,shieldBlocking=false;
-var wasInWater=false,splashCd=0,swimSoundCd=0,underwaterNow=false;
-var villagerTimer=0,fishTimer=0,structureGuard={};
+var wasInWater=false,splashCd=0,swimSoundCd=0,underwaterNow=false,hurtCd=0;
+var villagerTimer=0,fishTimer=0,structureGuard={},lastClockStr='',lastCoordStr='';
 
 /* ================= Texturas procedurais próprias (atlas 16x8) ================= */
 function makeAtlas(){
@@ -2579,7 +2799,7 @@ function updateFluids(dt){
     fluidTimer=.22;
     fluidBatch(fluidQueueWater,2000).forEach(function(k){
       var p=k.split(','),x=+p[0],y=+p[1],z=+p[2];
-      if(Math.hypot(player.x-x,player.z-z)>95)return;
+      if(Math.hypot(player.x-x,player.z-z)>95){fluidQueueWater.add(k);return;}
       fluidTickCell(x,y,z);
     });
   }
@@ -2587,7 +2807,7 @@ function updateFluids(dt){
     lavaTimer=.85; /* lava é lenta e pesada, como no Java */
     fluidBatch(fluidQueueLava,320).forEach(function(k){
       var p=k.split(','),x=+p[0],y=+p[1],z=+p[2];
-      if(Math.hypot(player.x-x,player.z-z)>95)return;
+      if(Math.hypot(player.x-x,player.z-z)>95){fluidQueueLava.add(k);return;}
       fluidTickCell(x,y,z);
     });
   }
@@ -2764,6 +2984,8 @@ function recomputeRedstone(cx,cy,cz){
     var devices={};
     function tryDevice(x,y,z){
       var t=getBlock(x,y,z);
+      if(t===B.DOOR_TOP||t===B.DOOR_OPEN_TOP)y=y-1;
+      t=getBlock(x,y,z);
       if(t===B.LAMP_OFF||t===B.LAMP_ON||t===B.DOOR||t===B.DOOR_OPEN||
          t===B.TNT||t===B.PISTON_N||t===B.PISTON_S||t===B.PISTON_E||t===B.PISTON_W)
         devices[x+','+y+','+z]=[x,y,z,t];
@@ -2785,8 +3007,9 @@ function updateRedstoneDevice(x,y,z){
   var powered=devicePowered(x,y,z);
   if(t===B.LAMP_OFF&&powered){editBlock(x,y,z,B.LAMP_ON);SFX.click();}
   else if(t===B.LAMP_ON&&!powered)editBlock(x,y,z,B.LAMP_OFF);
-  else if(t===B.DOOR&&powered)setDoor(x,y,z,true);
-  else if(t===B.DOOR_OPEN&&!powered&&!doorManualHold(x,y,z))setDoor(x,y,z,false);
+  else if(t===B.DOOR&&(powered||devicePowered(x,y+1,z)))setDoor(x,y,z,true);
+  else if(t===B.DOOR_OPEN&&!powered&&!devicePowered(x,y+1,z)&&
+    !doorManualHold(x,y,z))setDoor(x,y,z,false);
   else if(t===B.TNT&&powered)igniteTnt(x,y,z,1.6);
   else if(t>=B.PISTON_N&&t<=B.PISTON_W){
     if(powered)extendPiston(x,y,z,t);
@@ -2995,11 +3218,15 @@ function ensureChunk(cx,cz){
   markChunkDirty(cx,cz-1);markChunkDirty(cx,cz+1);
   /* acorda fontes colocadas pelo jogador e circuitos de redstone salvos */
   var ce=editsByChunk[key];
-  if(ce)Object.keys(ce).forEach(function(k){
-    var p=k.split(','),wx=cx*CH+(+p[0]),wy=+p[1],wz=cz*CH+(+p[2]);
-    if(isFluidType(ce[k]))scheduleFluidAround(wx,wy,wz);
-    else if(isRedstoneRelevant(ce[k]))recomputeRedstone(wx,wy,wz);
-  });
+  if(ce){
+    var rsPoint=null;
+    Object.keys(ce).forEach(function(k){
+      var p=k.split(','),wx=cx*CH+(+p[0]),wy=+p[1],wz=cz*CH+(+p[2]);
+      if(isFluidType(ce[k]))scheduleFluidAround(wx,wy,wz);
+      else if(isRedstoneRelevant(ce[k])&&!rsPoint)rsPoint=[wx,wy,wz];
+    });
+    if(rsPoint)recomputeRedstone(rsPoint[0],rsPoint[1],rsPoint[2]);
+  }
   return ch;
 }
 function processChunkQueue(budgetMs){
@@ -3421,10 +3648,24 @@ function initThree(){
   var stage0=stageSize();
   camera=new THREE.PerspectiveCamera(74,stage0.w/stage0.h,0.1,420);
   renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,
+    isTouchDevice()?1.75:2));
   renderer.setSize(stage0.w,stage0.h);
   renderer.outputColorSpace=THREE.SRGBColorSpace;
   $('game').appendChild(renderer.domElement);
+  renderer.domElement.addEventListener('webglcontextlost',function(e){
+    e.preventDefault();
+    errBox.style.display='block';
+    errBox.textContent='O gráfico 3D pausou (memória do aparelho). '+
+      'Aguarde um instante — se não voltar, recarregue a página. Seu mundo está salvo.';
+    if(playing)saveGame();
+  });
+  renderer.domElement.addEventListener('webglcontextrestored',function(){
+    errBox.style.display='none';
+    lastChunkKey='';
+    chunks.forEach(function(ch){ch.dirty=true;});
+    applyStageSize();
+  });
   atlasTex=makeAtlas();
   matOpaque=new THREE.MeshLambertMaterial({map:atlasTex,vertexColors:true});
   matCutout=new THREE.MeshLambertMaterial({map:atlasTex,vertexColors:true,alphaTest:.45,side:THREE.DoubleSide});
@@ -3449,7 +3690,7 @@ function initThree(){
   scene.add(stars);
   /* nuvens quadradas que acompanham o jogador */
   cloudGroup=new THREE.Group();
-  var cloudMat=new THREE.MeshLambertMaterial({color:0xffffff,transparent:true,opacity:.8});
+  cloudMat=new THREE.MeshLambertMaterial({color:0xffffff,transparent:true,opacity:.8});
   var cr=mulberry(777);
   for(var ci=0;ci<22;ci++){
     var cloud=new THREE.Group();
@@ -3603,8 +3844,20 @@ function stackMaxOf(id){
   if(it.tool==='pick'||it.tool==='axe'||it.tool==='sword'||it.tool==='shovel')return 1;
   return 64;
 }
+function canAddItem(id,count){
+  count=count||1;
+  var stackMax=stackMaxOf(id),room=0;
+  for(var i=0;i<36;i++){
+    var s=invSlots[i];
+    if(!s)room+=stackMax;
+    else if(s.id===id&&!s.ench&&!s.name)room+=Math.max(0,stackMax-s.count);
+    if(room>=count)return true;
+  }
+  return room>=count;
+}
 function addItem(id,count){
   count=count||1;
+  if(!canAddItem(id,count))return false;
   var stackMax=stackMaxOf(id);
   for(var i=0;i<36&&count>0;i++){
     var s=invSlots[i];
@@ -3639,6 +3892,12 @@ function putIntoSlots(slots,id,count){
     }
   }
   return count;
+}
+function giveOrDrop(id,count){
+  if(addItem(id,count))return true;
+  spawnDrop(player.x,player.y+.7,player.z,id,count||1);
+  toast('Mochila cheia! O item caiu no chão perto de você.');
+  return false;
 }
 function removeItem(id,count){
   if(countItem(id)<count)return false;
@@ -3791,6 +4050,7 @@ function inLava(){
 }
 function headInLava(){return blockAtPlayer(1.62)===B.LAVA;}
 function updatePlayer(dt){
+  if(hurtCd>0)hurtCd-=dt;
   var fwd=(keys['KeyW']||keys['ArrowUp']?1:0)-(keys['KeyS']||keys['ArrowDown']?1:0)-joy.y;
   var strafe=(keys['KeyD']||keys['ArrowRight']?1:0)-(keys['KeyA']||keys['ArrowLeft']?1:0)+joy.x;
   var len=Math.hypot(fwd,strafe);
@@ -4119,12 +4379,21 @@ function updateDrops(dt){
     d.mesh.position.set(d.x,d.y+Math.sin(d.phase)*.06,d.z);
     d.mesh.rotation.y+=dt*2.2;
     if(playing&&!dead&&d.age>.45&&dist<1.05){
-      if(mode==='creative'||addItem(d.id,d.count)){
+      var got=d.count;
+      if(mode!=='creative'){
+        var left=putIntoSlots(invSlots,d.id,d.count);
+        got=d.count-left;
+        if(got>0)updateHotbar();
+        d.count=left;
+      }
+      if(got>0){
         SFX.pickup();
-        toast('+'+d.count+' '+nameOf(d.id));
+        toast('+'+got+' '+nameOf(d.id));
+        scheduleSave();
+      }
+      if(d.count<=0){
         scene.remove(d.mesh);d.mesh.material.dispose();
         drops.splice(i,1);
-        scheduleSave();
         continue;
       }
     }
@@ -4157,8 +4426,10 @@ function canHarvest(type){
 function attackMobInFront(){
   /* barco na frente: quebra e devolve o item */
   if(boat&&!boat.riding){
-    var bd=Math.hypot(boat.x-player.x,boat.z-player.z);
-    if(bd<3.6){
+    var bdx=boat.x-player.x,bdz=boat.z-player.z;
+    var bd=Math.hypot(bdx,bdz);
+    var ld=lookDir();
+    if(bd<3.6&&(bd<1.2||(bdx*ld.x+bdz*ld.z)/(bd||1)>0.25)){
       breakBoat();
       return true;
     }
@@ -4277,7 +4548,11 @@ function doPlace(){
   var it=ITEMS[id];
   /* aldeão por perto: conversa (troca) */
   var villager=nearestVillager(3.8);
-  if(villager&&!player.sneaking){openTrade(villager);return;}
+  if(villager&&!player.sneaking){
+    var vdx=villager.x-player.x,vdz=villager.z-player.z;
+    var vd=Math.hypot(vdx,vdz),vld=lookDir();
+    if(vd<1.7||(vdx*vld.x+vdz*vld.z)/(vd||1)>0.2){openTrade(villager);return;}
+  }
   /* barco: entrar/sair */
   if(boat&&boat.riding){dismountBoat();return;}
   if(boat&&!boat.riding&&Math.hypot(boat.x-player.x,boat.z-player.z)<3.4&&
@@ -4446,7 +4721,9 @@ function useBucket(){
       editBlock(hit.x,hit.y,hit.z,0);
       scheduleFluidAround(hit.x,hit.y,hit.z);
       if(mode==='survival'){
-        invSlots[selected]={id:filled,count:1};
+        var bs=selectedSlot();
+        if(bs&&bs.count>1){bs.count--;giveOrDrop(filled,1);}
+        else invSlots[selected]={id:filled,count:1};
         updateHotbar();
       }
       SFX.splash();
@@ -4613,7 +4890,7 @@ function updateBoat(dt,fwd,strafe,sprint){
   if(Math.hypot(boat.x-player.x,boat.z-player.z)>70&&!boat.riding){
     /* barco longe demais volta como item perto do jogador */
     scene.remove(boat.mesh);boat=null;
-    if(mode==='survival')addItem(I.BOAT,1);
+    if(mode==='survival')giveOrDrop(I.BOAT,1);
   }
 }
 /* ----- pesca ----- */
@@ -4666,17 +4943,17 @@ function reelFish(){
   if(roll<treasureChance){
     var treasures=[I.GOLDEN_APPLE,I.EMERALD,I.BOOK,I.BONE,I.DIAMOND];
     var prize=treasures[Math.floor(Math.random()*treasures.length)];
-    addItem(prize,1);
+    giveOrDrop(prize,1);
     gainXp(4);
     toast('✨ Tesouro fisgado: '+nameOf(prize)+'!');
   }else if(roll<.82){
-    addItem(I.FISH_RAW,1);
+    giveOrDrop(I.FISH_RAW,1);
     gainXp(2);
     toast('🐟 Você pescou um peixe! Asse na fornalha.');
   }else{
     var junk=[I.BONE,I.STRING,I.STICK,I.BOTTLE,I.INK];
     var j=junk[Math.floor(Math.random()*junk.length)];
-    addItem(j,1);
+    giveOrDrop(j,1);
     gainXp(1);
     toast('Você pescou: '+nameOf(j)+'.');
   }
@@ -4759,7 +5036,7 @@ function eatSelected(){
   if(mode!=='survival'||dead)return;
   var id=selectedId(),it=ITEMS[id];
   if(!it||!it.food){toast('Selecione uma comida na barra para comer.');return;}
-  if(hunger>=20){toast('Você já está de barriga cheia!');return;}
+  if(hunger>=20&&!(it.heal>1&&health<20)){toast('Você já está de barriga cheia!');return;}
   var s=selectedSlot();
   s.count--;if(s.count<=0)invSlots[selected]=null;
   hunger=Math.min(20,hunger+it.food);
@@ -4774,7 +5051,7 @@ function drinkPotion(){
   if(mode==='survival'){
     var s=selectedSlot();
     s.count--;if(s.count<=0)invSlots[selected]=null;
-    addItem(I.BOTTLE,1);
+    giveOrDrop(I.BOTTLE,1);
   }
   SFX.drink();
   if(it.potion==='heal'){
@@ -4796,12 +5073,12 @@ function drinkPotion(){
   scheduleSave();
 }
 function sleepInBed(){
+  if(mode!=='survival'){toast('No Criativo você não precisa dormir.');return;}
   if(dimension==='nether'){
     toast('💥 A cama explodiu! Não dá para dormir nesta dimensão.');
     explode(player.x,player.y+1,player.z,3.2,.8);
     return;
   }
-  if(mode!=='survival'){toast('No Criativo você não precisa dormir.');return;}
   if(!isNight()){
     toast('Você só pode dormir à noite. A cama também marca seu ponto de renascimento.');
     spawn={x:player.x,y:player.y,z:player.z};
@@ -4821,7 +5098,7 @@ function sleepInBed(){
   clockHours=6.4;dayCount++;
   if(mpActive)mpBroadcastTime();
   health=Math.min(20,health+4);
-  mobs.forEach(function(m){scene.remove(m.group);});
+  mobs.forEach(disposeMob);
   mobs=[];
   updateVitals();
   toast('☀ Você dormiu e acordou no Dia '+dayCount+'. Ponto de renascimento marcado aqui.');
@@ -4829,6 +5106,7 @@ function sleepInBed(){
 }
 function damage(amount,msg,src){
   if(mode!=='survival'||dead||amount<=0)return;
+  if(src&&hurtCd>0)return; /* respiro entre um golpe e outro */
   /* escudo bloqueia o que vem de frente (estilo Java) */
   if(shieldBlocking&&src){
     var dx=src.x-player.x,dz=src.z-player.z;
@@ -4858,7 +5136,8 @@ function damage(amount,msg,src){
       }
     }
   }
-  health-=amount;SFX.hurt();updateVitals();
+  health-=amount;if(src)hurtCd=.38;
+  SFX.hurt();updateVitals();
   var f=$('damageFlash');f.style.opacity=1;
   setTimeout(function(){f.style.opacity=0;},170);
   if(msg)toast(msg);
@@ -4866,7 +5145,7 @@ function damage(amount,msg,src){
   scheduleSave();
 }
 function die(msg){
-  dead=true;health=0;updateVitals();
+  dead=true;health=0;resetInputs();updateVitals();
   $('deathInfo').textContent=(msg||'Os monstros da noite levaram a melhor desta vez.')+
     ' Você sobreviveu até o Dia '+dayCount+', nível '+xpLevel+'.';
   $('deathOverlay').classList.remove('hidden');
@@ -4887,10 +5166,14 @@ function respawn(){
   player.x=spawn.x;player.y=spawn.y;player.z=spawn.z;
   player.yaw=spawnYaw;player.pitch=-0.25;
   player.vx=player.vy=player.vz=0;player.flying=false;
+  resetInputs();sprintToggled=false;player.sprinting=false;
+  $('sprintBtn').classList.remove('on');
+  $('flyLbl').textContent='VOAR';$('jumpLbl').textContent='PULAR';
+  $('downBtn').classList.add('hidden');
   streamChunks(player.x,player.z,true);
   var gy=surfaceY(Math.floor(player.x),Math.floor(player.z));
   if(player.y<gy)player.y=gy+.01;
-  mobs.forEach(function(m){scene.remove(m.group);});mobs=[];
+  mobs.forEach(disposeMob);mobs=[];
   $('deathOverlay').classList.add('hidden');
   updateVitals();toast('Você renasceu! ☀');saveGame(true);
 }
@@ -5133,8 +5416,15 @@ function spawnMob(kind,at){
       return createMob(kind,x,floorY+.6+Math.random()*(surf-floorY-1.4),z);
     }
     if(def.flying){
+      if(dimension==='nether')
+        return createMob(kind,x,clamp(player.y+3+Math.random()*4,10,32),z);
       var gy=surfaceY(Math.floor(x),Math.floor(z));
       return createMob(kind,x,Math.max(gy+4,player.y+3)+Math.random()*4,z);
+    }
+    if(kind==='drowned'){
+      var dsurf=fluidSurfaceY(Math.floor(x),Math.floor(z));
+      if(dsurf===null)continue;
+      return createMob(kind,x,Math.max(2,dsurf-1.6),z);
     }
     var y=surfaceY(Math.floor(x),Math.floor(z));
     var below=getBlock(Math.floor(x),y-1,Math.floor(z));
@@ -5173,8 +5463,15 @@ function hurtMob(mob,dmg,dir){
   }else if(!mob.hostile)mob.fleeT=2.6;
   if(mob.hp<=0)killMob(mob);
 }
-function killMob(mob){
+function disposeMob(mob){
   scene.remove(mob.group);
+  mob.group.traverse(function(o){
+    if(o.geometry)o.geometry.dispose();
+    if(o.material)o.material.dispose();
+  });
+}
+function killMob(mob){
+  disposeMob(mob);
   mobs=mobs.filter(function(m){return m!==mob;});
   burst(Math.floor(mob.x),Math.floor(mob.y+.6),Math.floor(mob.z),B.WOOL,22);
   if(mob.hostile)SFX.monsterDie();else SFX.animal();
@@ -5190,7 +5487,7 @@ function killMob(mob){
 function isNight(){return clockHours>=19.2||clockHours<5.4;}
 function updateMobs(dt){
   if(mode!=='survival'){
-    if(mobs.length){mobs.forEach(function(m){scene.remove(m.group);});mobs=[];}
+    if(mobs.length){mobs.forEach(disposeMob);mobs=[];}
     return;
   }
   spawnTimer-=dt;fishTimer-=dt;villagerTimer-=dt;
@@ -5218,7 +5515,7 @@ function updateMobs(dt){
       if(hostiles>0){
         mobs.filter(function(m){return m.hostile;}).forEach(function(m){
           burst(Math.floor(m.x),Math.floor(m.y+1),Math.floor(m.z),B.GLOW,18);
-          scene.remove(m.group);
+          disposeMob(m);
         });
         mobs=mobs.filter(function(m){return !m.hostile;});
         toast('☀ O sol nasceu e os monstros fugiram!');
@@ -5250,7 +5547,6 @@ function updateMobs(dt){
           if(here<Math.min(6,v.houses.length)){
             var house=v.houses[here%v.houses.length];
             var vx=house.x+.5,vz=house.z+3.5;
-            streamChunks(vx,vz,false);
             if(chunks.has(chunkKey(Math.floor(vx/CH),Math.floor(vz/CH)))){
               var vy=surfaceY(Math.floor(vx),Math.floor(vz));
               createMob('villager',vx,vy,vz,{
@@ -5286,7 +5582,7 @@ function updateMobs(dt){
     var m=mobs[mi];
     var dx=player.x-m.x,dz=player.z-m.z;
     var dist=Math.hypot(dx,dz);
-    if(dist>62){scene.remove(m.group);mobs.splice(mi,1);continue;}
+    if(dist>62){disposeMob(m);mobs.splice(mi,1);continue;}
     var moving=false;
     /* ---------- aquáticos: nadam em 3D dentro d'água ---------- */
     if(m.def.aquatic){
@@ -5335,8 +5631,9 @@ function updateMobs(dt){
     }
     /* ---------- voadores da dimensão de lava ---------- */
     if(m.def.flying){
-      var hoverY=Math.max(surfaceY(Math.floor(m.x),Math.floor(m.z))+3.2,
-        player.y+2.6);
+      var hoverY=dimension==='nether'
+        ?clamp(player.y+3.4,10,32)
+        :Math.max(surfaceY(Math.floor(m.x),Math.floor(m.z))+3.2,player.y+2.6);
       if(m.kind==='ghast')hoverY+=3;
       var wantX=m.x,wantZ=m.z;
       if(!dead&&dist<(m.kind==='ghast'?34:24)){
@@ -5486,7 +5783,7 @@ function updateMobs(dt){
         m.mats.forEach(function(mt){if(mt.emissive)mt.emissive.setHex(0x226622);});
         if(m.fuse>1.25){
           var cx2=m.x,cy2=m.y+.8,cz2=m.z;
-          scene.remove(m.group);mobs.splice(mi,1);
+          disposeMob(m);mobs.splice(mi,1);
           explode(cx2,cy2,cz2,3.1,.95);
           continue;
         }
@@ -5569,6 +5866,12 @@ function updateProjectiles(dt){
       burst(Math.floor(p.x),Math.floor(p.y),Math.floor(p.z),B.LAVA,2);
     var hitSolid=isSolid(Math.floor(p.x),Math.floor(p.y),Math.floor(p.z));
     if(p.friendly){
+      if(hitSolid&&p.age>.05){
+        if(mode==='survival'&&Math.random()<.5)
+          spawnDrop(p.x,p.y,p.z,I.ARROW,1);
+        scene.remove(p.mesh);p.mesh.geometry.dispose();p.mesh.material.dispose();
+        projectiles.splice(i,1);continue;
+      }
       var hitMob=null;
       mobs.forEach(function(m){
         if(hitMob)return;
@@ -5578,12 +5881,12 @@ function updateProjectiles(dt){
       if(hitMob){
         hurtMob(hitMob,Math.round(p.damage||6),
           {x:p.vx/(Math.hypot(p.vx,p.vz)||1),z:p.vz/(Math.hypot(p.vx,p.vz)||1)});
-        scene.remove(p.mesh);projectiles.splice(i,1);continue;
+        scene.remove(p.mesh);p.mesh.geometry.dispose();p.mesh.material.dispose();
+        projectiles.splice(i,1);continue;
       }
-      if(p.age>4||hitSolid){
-        if(hitSolid&&mode==='survival'&&Math.random()<.5)
-          spawnDrop(p.x,p.y,p.z,I.ARROW,1);
-        scene.remove(p.mesh);projectiles.splice(i,1);
+      if(p.age>4){
+        scene.remove(p.mesh);p.mesh.geometry.dispose();p.mesh.material.dispose();
+        projectiles.splice(i,1);
       }
       continue;
     }
@@ -5597,7 +5900,7 @@ function updateProjectiles(dt){
     if(hitPlayer){
       if(p.potion){
         damage(2,'🧪 A poção da bruxa te acertou!',{x:p.x,y:p.y,z:p.z});
-        effects.speed=0;
+        effects.speed=0;updateEffectsBar();
         hunger=Math.max(0,hunger-2);updateVitals();
         toast('Você ficou lento e com fome!');
       }else{
@@ -5693,9 +5996,8 @@ function updateSky(dt){
   cloudGroup.children.forEach(function(c){
     c.position.x+=dt*(weather==='rain'?2.2:.8);
     if(c.position.x>118)c.position.x=-118;
-    c.children.forEach(function(part){
-      part.material.opacity=weather==='rain'?.92:.8;
-    });
+    if(cloudMat.opacity!==(weather==='rain'?.92:.8))
+      cloudMat.opacity=weather==='rain'?.92:.8;
   });
   rainPoints.visible=weather==='rain'&&playing&&dimension==='over';
   if(rainPoints.visible){
@@ -5709,23 +6011,32 @@ function updateSky(dt){
     rp.needsUpdate=true;
   }
   var hh=Math.floor(clockHours),mm=Math.floor((clockHours-hh)*60);
-  $('clockText').textContent=dimension==='nether'
+  var clockStr=dimension==='nether'
     ?'🔥 Dimensão de Lava'
     :'Dia '+dayCount+' · '+
       String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')+
       (weather==='rain'?' · chuva':'');
-  $('sunIcon').textContent=dimension==='nether'?'🔥':(isNight()?'☾':'☀');
+  if(clockStr!==lastClockStr){
+    lastClockStr=clockStr;
+    $('clockText').textContent=clockStr;
+    $('sunIcon').textContent=dimension==='nether'?'🔥':(isNight()?'☾':'☀');
+  }
   $('waterOverlay').style.opacity=headInWater()&&playing?1:0;
   $('lavaOverlay').style.opacity=headInLava()&&playing?1:0;
   if(settings.coords&&playing){
     var bx=Math.floor(player.x),bz=Math.floor(player.z);
+    var coordStr;
     if(dimension==='nether'){
-      $('coordPlate').textContent='XYZ: '+bx+' / '+Math.floor(player.y)+' / '+bz+
+      coordStr='XYZ: '+bx+' / '+Math.floor(player.y)+' / '+bz+
         ' · dimensão de lava';
     }else{
       var h=heightAt(bx,bz);
-      $('coordPlate').textContent='XYZ: '+bx+' / '+Math.floor(player.y)+' / '+bz+
+      coordStr='XYZ: '+bx+' / '+Math.floor(player.y)+' / '+bz+
         ' · '+biomeAt(bx,bz,h);
+    }
+    if(coordStr!==lastCoordStr){
+      lastCoordStr=coordStr;
+      $('coordPlate').textContent=coordStr;
     }
   }
   /* bússola na mão: agulha aponta o renascimento (gira no inferno) */
@@ -5784,7 +6095,7 @@ function updateXpBar(){
   $('xpWrap').style.visibility=mode==='survival'?'visible':'hidden';
 }
 function slotHTML(slot,i){
-  var label=slot?slotDisplayName(slot):'Espaço vazio';
+  var label=slot?escapeHtml(slotDisplayName(slot)):'Espaço vazio';
   var durHtml='';
   if(slot&&ITEMS[slot.id]&&ITEMS[slot.id].dur&&slot.dur!=null&&
      slot.dur<ITEMS[slot.id].dur){
@@ -5807,6 +6118,9 @@ function buildHotbar(){
       e.preventDefault();e.stopPropagation();
       selectSlot(+el.getAttribute('data-slot'));
     });
+    el.addEventListener('click',function(e){
+      if(e.detail===0)selectSlot(+el.getAttribute('data-slot'));
+    });
   });
 }
 function updateHotbar(){
@@ -5818,7 +6132,14 @@ function updateHotbar(){
   if(invOpen)renderInvHotbar();
 }
 function selectSlot(i){
-  selected=clamp(i,0,8);
+  i=clamp(Math.round(i)||0,0,8);
+  if(i===selected&&playing){
+    var bn0=$('blockName');bn0.style.opacity=1;
+    clearTimeout(nameTimer);
+    nameTimer=setTimeout(function(){bn0.style.opacity=.0;},2200);
+    return;
+  }
+  selected=i;
   updateHotbar();ensureAudio();SFX.click();
   var bn=$('blockName');
   bn.style.opacity=1;
@@ -5948,9 +6269,31 @@ function craftRecipe(idx){
   if(mode!=='creative'){
     var st=recipeState(r);
     if(!st.ok){toast('Falta: '+st.missing);return;}
+    /* simula numa cópia: resultado precisa caber depois de pagar o custo */
+    var sim=invSlots.map(function(sl){
+      return sl?{id:sl.id,count:sl.count,ench:sl.ench,name:sl.name}:null;});
+    r.cost.forEach(function(c){
+      var need=c[1];
+      for(var i=35;i>=0&&need>0;i--){
+        if(sim[i]&&sim[i].id===c[0]){
+          var take=Math.min(sim[i].count,need);
+          sim[i].count-=take;need-=take;
+          if(sim[i].count<=0)sim[i]=null;
+        }
+      }
+    });
+    if(putIntoSlots(sim,r.out,r.n)>0){
+      toast('Mochila cheia! Libere espaço para criar '+nameOf(r.out)+'.');
+      return;
+    }
     r.cost.forEach(function(c){removeItem(c[0],c[1]);});
   }
-  addItem(r.out,r.n);
+  if(!addItem(r.out,r.n)){
+    if(mode!=='creative')r.cost.forEach(function(c){giveOrDrop(c[0],c[1]);});
+    toast('Mochila cheia! Libere espaço para criar '+nameOf(r.out)+'.');
+    renderInventory();
+    return;
+  }
   SFX.craft();
   toast('Criado: '+r.n+'× '+nameOf(r.out));
   gainXp(1);
@@ -5997,7 +6340,8 @@ function renderInventory(){
         '<div class="rMeta"><div class="rName">'+nameOf(r.out)+(r.n>1?' ×'+r.n:'')+'</div>'+
         '<div class="rCost">'+r.label+
         (st.ok?'':'<br><span class="lack">'+st.missing+'</span>')+'</div></div>'+
-        '<button class="mcBtn green" data-recipe="'+i+'" '+(st.ok?'':'disabled')+'>Criar</button></div>';
+        '<button class="mcBtn green" data-recipe="'+i+'" '+(st.ok?'':'disabled title="'+
+        escapeHtml(st.missing)+'"')+'>Criar</button></div>';
     });
     recipes.innerHTML=html;
     Array.prototype.forEach.call(recipes.querySelectorAll('[data-recipe]'),function(btn){
@@ -6034,8 +6378,8 @@ function renderInventory(){
     }else{
       grid.innerHTML=ids.map(function(id){
         var count=mode==='creative'?'∞':countItem(id);
-        return '<button class="invCell" data-id="'+id+'" aria-label="'+nameOf(id)+'" '+
-          'style="background-image:url('+iconURL(id)+')" title="'+nameOf(id)+'">'+
+        return '<button class="invCell" data-id="'+id+'" aria-label="'+escapeHtml(nameOf(id))+'" '+
+          'style="background-image:url('+iconURL(id)+')" title="'+escapeHtml(nameOf(id))+'">'+
           '<span class="count">'+count+'</span></button>';
       }).join('');
       Array.prototype.forEach.call(grid.children,function(el){
@@ -6073,13 +6417,16 @@ function pickFromInventory(id){
 }
 function openInventory(tab){
   if(!playing||dead)return;
+  resetInputs();
   invOpen=true;
   stationKind=null;
   $('stationOverlay').classList.add('hidden');
   $('mapOverlay').classList.add('hidden');
   if(tab)invTab=tab;
-  Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(t){
-    t.classList.toggle('sel',t.getAttribute('data-tab')===invTab);
+  Array.prototype.forEach.call(document.querySelectorAll('#invOverlay .tab'),function(t){
+    var on=t.getAttribute('data-tab')===invTab;
+    t.classList.toggle('sel',on);
+    t.setAttribute('aria-pressed',on?'true':'false');
   });
   $('invOverlay').classList.remove('hidden');
   if(document.exitPointerLock)document.exitPointerLock();
@@ -6091,12 +6438,13 @@ function closeInventory(){
   $('invOverlay').classList.add('hidden');
   $('stationOverlay').classList.add('hidden');
   $('mapOverlay').classList.add('hidden');
-  keys={};btnHeld.break=false;btnHeld.place=false;
+  resetInputs();
 }
 
 /* ================= Estações: baú, encantar, bigorna, poções, trocas ================= */
 function openStation(kind,title,hint){
   if(!playing||dead)return;
+  resetInputs();
   invOpen=true;
   stationKind=kind;
   $('stationTitle').textContent=title;
@@ -6112,7 +6460,7 @@ function closeStation(){
   $('stationOverlay').classList.add('hidden');
   $('mapOverlay').classList.add('hidden');
   invOpen=false;
-  keys={};btnHeld.break=false;btnHeld.place=false;
+  resetInputs();
   updateHotbar();
 }
 function stationCellHTML(slot,i,sel){
@@ -6123,7 +6471,7 @@ function stationCellHTML(slot,i,sel){
     durHtml='<span class="durBar"><i style="width:'+pct+'%"></i></span>';
   }
   return '<button class="invCell'+(sel?' selCell':'')+'" data-cell="'+i+'" '+
-    'aria-label="'+slotDisplayName(slot)+'" title="'+slotDisplayName(slot)+
+    'aria-label="'+escapeHtml(slotDisplayName(slot))+'" title="'+escapeHtml(slotDisplayName(slot))+
     (enchLabel(slot)?' · '+enchLabel(slot):'')+'" '+
     'style="background-image:url('+iconURL(slot.id)+')">'+
     (slot.ench?'<span class="enchGlint"></span>':'')+
@@ -6180,10 +6528,11 @@ function renderChest(){
           if(freeSlot===-1){toast('Baú cheio!');return;}
           slots[freeSlot]=mine;invSlots[idx-100]=null;
         }else{
+          var beforeCount=mine.count;
           var left=putIntoSlots(slots,mine.id,mine.count);
           mine.count=left;
           if(left<=0)invSlots[idx-100]=null;
-          if(left===mine.count)toast('Baú cheio!');
+          if(left>=beforeCount)toast('Baú cheio!');
         }
       }
       updateHotbar();renderChest();scheduleSave();
@@ -6224,7 +6573,7 @@ function renderEnchant(){
   invSlots.forEach(function(s,i){
     if(!s||!isEnchantable(s.id))return;
     any=true;
-    html+=itemRowHTML(s.id,slotDisplayName(s),
+    html+=itemRowHTML(s.id,escapeHtml(slotDisplayName(s)),
       (enchLabel(s)?'<span class="enchName">'+enchLabel(s)+'</span>':'Sem encantamento')+
       (ITEMS[s.id].dur?' · durabilidade '+(s.dur==null?ITEMS[s.id].dur:s.dur)+'/'+ITEMS[s.id].dur:''),
       stationSel===i?'Escolhido ✓':'Escolher','sel:'+i,false);
@@ -6234,7 +6583,7 @@ function renderEnchant(){
   if(stationSel>=0&&invSlots[stationSel]){
     var slot=invSlots[stationSel];
     html+='<p class="invHint" style="margin:10px 0 6px">Encantar <b>'+
-      slotDisplayName(slot)+'</b>:</p><div class="stationList">';
+      escapeHtml(slotDisplayName(slot))+'</b>:</p><div class="stationList">';
     if(!stationOffers.length)html+='<p class="invHint">Este item já está no máximo!</p>';
     stationOffers.forEach(function(o,oi){
       var canAfford=mode==='creative'||(xpLevel>=o.cost&&countItem(I.LAPIS)>=o.cost);
@@ -6324,7 +6673,7 @@ function renderAnvil(){
     if(!s||!ITEMS[s.id]||!ITEMS[s.id].dur)return;
     any=true;
     var dur=s.dur==null?ITEMS[s.id].dur:s.dur;
-    html+=itemRowHTML(s.id,slotDisplayName(s),
+    html+=itemRowHTML(s.id,escapeHtml(slotDisplayName(s)),
       'Durabilidade '+dur+'/'+ITEMS[s.id].dur+
       (enchLabel(s)?' · <span class="enchName">'+enchLabel(s)+'</span>':''),
       stationSel===i?'Escolhido ✓':'Escolher','sel:'+i,false);
@@ -6338,7 +6687,7 @@ function renderAnvil(){
     var full=dur2>=ITEMS[slot.id].dur;
     var canRepair=!full&&(mode==='creative'||(xpLevel>=1&&countItem(mat)>=1));
     html+='<div class="stationList" style="margin-top:10px">';
-    html+=itemRowHTML(mat,'Reparar '+slotDisplayName(slot),
+    html+=itemRowHTML(mat,'Reparar '+escapeHtml(slotDisplayName(slot)),
       full?'Já está como novo!':
       'Custa 1× '+nameOf(mat)+' + 1 nível de XP (você tem '+countItem(mat)+
       ' e nível '+xpLevel+')',
@@ -6423,7 +6772,7 @@ function renderBrew(){
         if(countItem(I.BOTTLE)<1||countItem(r.ing)<1)return;
         removeItem(I.BOTTLE,1);removeItem(r.ing,1);
       }
-      addItem(r.out,1);
+      giveOrDrop(r.out,1);
       SFX.brew();
       burst(stationPos.x,stationPos.y+1,stationPos.z,B.GLASS,18);
       toast('🧪 Poção pronta: '+nameOf(r.out)+'!');
@@ -6495,7 +6844,7 @@ function renderTrade(){
         if(countItem(t.give[0])<t.give[1])return;
         removeItem(t.give[0],t.give[1]);
       }
-      addItem(t.get[0],t.get[1]);
+      giveOrDrop(t.get[0],t.get[1]);
       SFX.trade();SFX.villager();
       gainXp(1);
       if(tradeVillager)
@@ -6509,6 +6858,7 @@ function renderTrade(){
 /* ---------- mapa ---------- */
 function openMap(){
   if(!playing||dead)return;
+  resetInputs();
   invOpen=true;
   stationKind='map';
   $('invOverlay').classList.add('hidden');
@@ -6590,17 +6940,21 @@ function refreshSettingsUI(){
     var el=$(pair[0]);
     el.textContent=pair[1]?'Ligado':'Desligado';
     el.classList.toggle('on',!!pair[1]);
+    el.setAttribute('aria-pressed',pair[1]?'true':'false');
   });
   $('coordPlate').classList.toggle('hidden',!settings.coords);
 }
 function openSettings(from){
   settingsFrom=from;
   refreshSettingsUI();
+  if(from==='pause')$('pauseOverlay').classList.add('hidden');
   $('settingsOverlay').classList.remove('hidden');
 }
 function closeSettings(){
   $('settingsOverlay').classList.add('hidden');
   saveSettings();
+  if(settingsFrom==='pause'&&playing&&paused)
+    $('pauseOverlay').classList.remove('hidden');
 }
 
 /* ================= Salvar / carregar (v2 + migração v1) ================= */
@@ -6646,10 +7000,19 @@ function mergeWorldSave(data){
   list.forEach(function(w){if(w.id===data.id)existing=w;});
   if(!existing||(data.savedAt||0)>=(existing.savedAt||0))upsertWorldSave(data);
 }
+var saveWarned=false;
 function saveGame(forceCloud){
   if(mpSuppressSave)return; /* convidado: o mundo é do anfitrião, não grava por cima do seu */
   var data=buildSaveData();
-  try{localStorage.setItem(SAVE_KEY,JSON.stringify(data));}catch(e){}
+  try{localStorage.setItem(SAVE_KEY,JSON.stringify(data));}
+  catch(e){
+    if(!saveWarned){
+      saveWarned=true;
+      toast('⚠ Não consegui salvar neste aparelho (memória cheia?). '+
+        (cloudUser?'O salvamento na nuvem continua tentando.':
+        'Apague um mundo antigo ou entre na conta para salvar na nuvem.'));
+    }
+  }
   upsertWorldSave(data);
   refreshMenuButtons();
   queueCloudSave(data,!!forceCloud);
@@ -6739,7 +7102,7 @@ function renderWorldList(){
           var mainSave=loadSave();
           if(mainSave&&migrateSave(mainSave).id===w.id){
             try{localStorage.removeItem(SAVE_KEY);}catch(e){}
-            deleteCloudWorlds();
+            deleteCloudWorlds(w.mode||null);
           }
           refreshMenuButtons();renderWorldList();
           toast('Mundo apagado.');
@@ -6762,7 +7125,7 @@ function parseSeed(text){
 
 /* ================= Fluxo do jogo ================= */
 function clearEntities(){
-  mobs.forEach(function(m){scene.remove(m.group);});mobs=[];
+  mobs.forEach(disposeMob);mobs=[];
   drops.forEach(function(d){scene.remove(d.mesh);d.mesh.material.dispose();});drops=[];
   projectiles.forEach(function(p){scene.remove(p.mesh);});projectiles=[];
   particleData=[];
@@ -6815,21 +7178,22 @@ function startGame(newMode,save,opts){
       player.x=spawn.x;player.y=spawn.y;player.z=spawn.z;
       player.yaw=spawnYaw;player.pitch=-0.25;player.flying=false;
     }
-    health=save.health!=null?save.health:20;
-    hunger=save.hunger!=null?save.hunger:20;
-    xp=save.xp||0;xpLevel=save.xpLevel||0;
+    health=clamp(isFinite(+save.health)?+save.health:20,0,20);
+    hunger=clamp(isFinite(+save.hunger)?+save.hunger:20,0,20);
+    xp=Math.max(0,isFinite(+save.xp)?+save.xp:0);
+    xpLevel=Math.max(0,Math.floor(+save.xpLevel)||0);
     invSlots=new Array(36).fill(null);
     (save.invSlots||[]).forEach(function(s,i){
       if(s&&i<36&&(BLOCKS[s.id]||ITEMS[s.id])&&s.count>0){
-        invSlots[i]={id:s.id,count:Math.min(64,s.count)};
-        if(s.ench)invSlots[i].ench=s.ench;
+        invSlots[i]={id:s.id,count:clamp(Math.floor(s.count)||1,1,64)};
+        if(s.ench&&typeof s.ench==='object')invSlots[i].ench=s.ench;
         if(s.name)invSlots[i].name=String(s.name).slice(0,24);
-        if(s.dur!=null)invSlots[i].dur=s.dur;
+        if(s.dur!=null&&isFinite(+s.dur))invSlots[i].dur=Math.max(1,+s.dur);
       }
     });
-    selected=clamp(save.selected||0,0,8);
-    dayCount=save.dayCount||1;
-    clockHours=save.clockHours!=null?save.clockHours:8;
+    selected=clamp(Math.floor(+save.selected)||0,0,8);
+    dayCount=Math.max(1,Math.floor(+save.dayCount)||1);
+    clockHours=isFinite(+save.clockHours)?((+save.clockHours%24)+24)%24:8;
     if(health<=0){health=20;hunger=20;player.x=spawn.x;player.y=spawn.y;player.z=spawn.z;}
   }else{
     player.x=spawn.x;player.y=spawn.y;player.z=spawn.z;
@@ -6850,17 +7214,18 @@ function startGame(newMode,save,opts){
   /* nunca nasce enterrado (ex.: mundo migrado da versão antiga) */
   var gy=surfaceY(Math.floor(player.x),Math.floor(player.z));
   if(collides(player.x,player.y,player.z)||player.y<gy-6)player.y=gy+.01;
-  $('menuOverlay').classList.add('hidden');
-  $('worldsOverlay').classList.add('hidden');
-  $('mpOverlay').classList.add('hidden');
+  resetInputs();sprintToggled=false;player.sprinting=false;
+  $('sprintBtn').classList.remove('on');
+  ['menuOverlay','worldsOverlay','mpOverlay','cloudOverlay','howtoOverlay',
+   'settingsOverlay','confirmOverlay','pauseOverlay','deathOverlay']
+    .forEach(function(id){$(id).classList.add('hidden');});
+  confirmCallback=null;
   mpCloseChat();
-  $('pauseOverlay').classList.add('hidden');
-  $('deathOverlay').classList.add('hidden');
   $('hud').classList.remove('hidden');
   $('vitals').style.visibility=mode==='survival'?'visible':'hidden';
   $('flyBtn').classList.toggle('hidden',mode!=='creative');
   $('downBtn').classList.toggle('hidden',!(mode==='creative'&&player.flying));
-  $('sneakBtn').classList.toggle('hidden',mode!=='survival');
+  $('sneakBtn').classList.remove('hidden'); /* agachar/descer/escudo nos 2 modos */
   $('modeText').textContent=' · '+(mode==='creative'?'Criativo':'Sobrevivência');
   $('flyLbl').textContent=player.flying?'POUSAR':'VOAR';
   $('jumpLbl').textContent=player.flying?'SUBIR':'PULAR';
@@ -6875,11 +7240,14 @@ function startGame(newMode,save,opts){
 function toMenu(){
   if(playing)saveGame(true);
   mpLeave();
-  playing=false;paused=false;closeInventory();
+  playing=false;paused=false;dead=false;closeInventory();resetInputs();
+  sprintToggled=false;player.sprinting=false;
+  $('sprintBtn').classList.remove('on');
   $('hud').classList.add('hidden');
-  $('pauseOverlay').classList.add('hidden');
-  $('deathOverlay').classList.add('hidden');
-  $('worldsOverlay').classList.add('hidden');
+  ['pauseOverlay','deathOverlay','worldsOverlay','mpOverlay','cloudOverlay',
+   'howtoOverlay','settingsOverlay','confirmOverlay']
+    .forEach(function(id){$(id).classList.add('hidden');});
+  confirmCallback=null;
   $('menuOverlay').classList.remove('hidden');
   if(document.exitPointerLock)document.exitPointerLock();
   refreshMenuButtons();
@@ -7098,15 +7466,19 @@ function doCloudSave(){
   var data=cloudPendingData;cloudPendingData=null;
   lastCloudSaveAt=Date.now();
   setCloudStatus('saving','Salvando seu mundo na nuvem…');
+  var ownerId=cloudUser.id;
   return supabaseClient.from('worlds').upsert({
-    user_id:cloudUser.id,name:'Meu mundo',mode:data.mode||'creative',
+    user_id:ownerId,name:'Meu mundo',mode:data.mode||'creative',
     seed:data.seed,data:data,updated_at:new Date().toISOString()
   },{onConflict:'user_id,name,mode'}).then(function(res){
     if(res.error)throw res.error;
     setCloudStatus('saved','Mundo salvo na nuvem ✓ Você pode continuar em outro aparelho entrando com a mesma conta.');
+    /* chegou salvamento mais novo durante o envio: manda ele também */
+    if(cloudPendingData&&cloudUser&&cloudUser.id===ownerId)doCloudSave();
     return true;
   }).catch(function(){
-    cloudPendingData=data; /* tenta de novo no próximo salvamento ou ao voltar a internet */
+    /* só recoloca na fila se nada mais novo chegou e a conta é a mesma */
+    if(!cloudPendingData&&cloudUser&&cloudUser.id===ownerId)cloudPendingData=data;
     setCloudStatus('error','Não consegui salvar na nuvem agora. Seu mundo está salvo neste aparelho e tentaremos de novo automaticamente.');
     return false;
   });
@@ -7135,6 +7507,10 @@ function loadCloudWorld(){
         setCloudStatus('saving','O mundo deste aparelho é mais novo que o da nuvem, então estamos enviando ele para a nuvem…');
         return;
       }
+      if(playing){
+        setCloudStatus('saved','Conta conectada ✓ Seu mundo atual continua sendo salvo na nuvem.');
+        return;
+      }
       var data=row.data||{};
       if(!data.savedAt)data.savedAt=cloudAt;
       try{localStorage.setItem(SAVE_KEY,JSON.stringify(data));}catch(e){}
@@ -7147,12 +7523,14 @@ function loadCloudWorld(){
       setCloudStatus('error','Não consegui baixar o mundo da nuvem agora. Seu mundo salvo neste aparelho continua intacto.');
     });
 }
-function deleteCloudWorlds(){
+function deleteCloudWorlds(onlyMode){
   cloudPendingData=null;
   if(cloudSaveTimer){clearTimeout(cloudSaveTimer);cloudSaveTimer=null;}
   if(!supabaseClient||!cloudUser)return;
-  supabaseClient.from('worlds').delete()
-    .eq('user_id',cloudUser.id).eq('name','Meu mundo')
+  var q=supabaseClient.from('worlds').delete()
+    .eq('user_id',cloudUser.id).eq('name','Meu mundo');
+  if(onlyMode)q=q.eq('mode',onlyMode);
+  q
     .then(function(){setCloudStatus('saved','Mundo apagado deste aparelho e da nuvem.');})
     .catch(function(){});
 }
@@ -7168,6 +7546,8 @@ function onCloudUser(user){
     }else if(!wasLogged)setCloudStatus(cloudState);
   }else{
     cloudLoadedFor=null;
+    cloudPendingData=null;
+    if(cloudSaveTimer){clearTimeout(cloudSaveTimer);cloudSaveTimer=null;}
     setCloudStatus('ready','Nuvem ativa ✓ Entre ou crie sua conta para salvar o mundo e continuar em outro aparelho. Sem conta, o salvamento neste aparelho continua funcionando.');
   }
 }
@@ -7292,7 +7672,7 @@ function checkApk(){
   }
   if(!isHosted()){unavailable();return;}
   try{
-    fetch('/downloads/craftworld.apk',{method:'HEAD',cache:'no-store'})
+    fetch('downloads/craftworld.apk',{method:'HEAD',cache:'no-store'})
       .then(function(r){
         var type=(r.headers.get('content-type')||'').toLowerCase();
         if(r.ok&&type.indexOf('text/html')===-1){
@@ -7325,7 +7705,7 @@ function initPwa(){
 }
 function initPackage(){
   $('versionTag').textContent='Versão '+GAME_VERSION;
-  $('updateBtn').addEventListener('click',applyUpdate);
+  $('updateBtn').addEventListener('click',function(){ensureAudio();SFX.click();applyUpdate();});
   $('apkBtn').addEventListener('click',function(e){
     if(!apkAvailable){
       e.preventDefault();
@@ -7343,14 +7723,17 @@ function initPackage(){
     toast('🎉 App instalado! Abra o CraftWorld pela tela inicial.');
   });
   $('installBtn').addEventListener('click',function(){
+    ensureAudio();SFX.click();
     if(!deferredInstallPrompt)return;
     deferredInstallPrompt['prompt'](); /* API de instalação do navegador (PWA) */
+    if(!deferredInstallPrompt.userChoice){deferredInstallPrompt=null;return;}
     deferredInstallPrompt.userChoice.then(function(choice){
       if(choice&&choice.outcome==='accepted')$('installBtn').classList.add('hidden');
       deferredInstallPrompt=null;
     }).catch(function(){deferredInstallPrompt=null;});
   });
   $('cloudLoginBtn').addEventListener('click',function(){
+    ensureAudio();SFX.click();
     var cred=cloudCredentials();if(!cred||cloudBusy||!supabaseClient)return;
     setCloudBusy(true);setCloudStatus('busy','Entrando na sua conta…');
     supabaseClient.auth.signInWithPassword(cred).then(function(res){
@@ -7361,6 +7744,7 @@ function initPackage(){
     }).catch(function(err){setCloudBusy(false);setCloudStatus('ready',friendlyAuthError(err));});
   });
   $('cloudSignupBtn').addEventListener('click',function(){
+    ensureAudio();SFX.click();
     var cred=cloudCredentials();if(!cred||cloudBusy||!supabaseClient)return;
     setCloudBusy(true);setCloudStatus('busy','Criando sua conta…');
     supabaseClient.auth.signUp(cred).then(function(res){
@@ -7372,6 +7756,7 @@ function initPackage(){
     }).catch(function(err){setCloudBusy(false);setCloudStatus('ready',friendlyAuthError(err));});
   });
   $('cloudLogoutBtn').addEventListener('click',function(){
+    ensureAudio();SFX.click();
     if(cloudBusy||!supabaseClient)return;
     setCloudBusy(true);
     var finish=function(){
@@ -7451,7 +7836,7 @@ addEventListener('scroll',resetPageScroll,{passive:true});
 document.addEventListener('focusin',function(){setTimeout(resetPageScroll,0);});
 document.addEventListener('click',function(e){
   var b=e.target&&e.target.closest?e.target.closest('button,a'):null;
-  if(b&&b.blur)b.blur();
+  if(b&&b.blur&&e.detail>0)b.blur();
   setTimeout(resetPageScroll,0);
 });
 function updateOrientation(){
@@ -7471,11 +7856,7 @@ function updateOrientation(){
   applyStageSize();
   if(changed){
     /* virou o aparelho: solta entradas presas e salva; o jogo segue igual */
-    keys={};btnHeld={jump:false,down:false,break:false,place:false};
-    joy.x=0;joy.y=0;joy.active=false;
-    var knob=$('joyKnob');if(knob)knob.style.transform='translate(-50%,-50%)';
-    var held=document.querySelectorAll('.actBtn.held');
-    for(var i=0;i<held.length;i++)held[i].classList.remove('held');
+    resetInputs();
     if(playing)saveGame();
   }
   lastTime=performance.now();
@@ -7513,13 +7894,67 @@ function requestLandscapeOnce(){
 
 /* ================= Controles ================= */
 function bindHold(el,onDown){
-  function start(e){e.preventDefault();e.stopPropagation();ensureAudio();el.classList.add('held');onDown(true);}
-  function end(){el.classList.remove('held');onDown(false);}
+  var activeId=null;
+  function start(e){
+    if(activeId!==null)return;
+    if(e.pointerType==='mouse'&&e.button!==0)return;
+    e.preventDefault();e.stopPropagation();ensureAudio();
+    activeId=e.pointerId;
+    try{el.setPointerCapture(e.pointerId);}catch(err){}
+    el.classList.add('held');onDown(true);
+  }
+  function end(e){
+    if(e.pointerId!==activeId)return;
+    activeId=null;el.classList.remove('held');onDown(false);
+  }
   el.addEventListener('pointerdown',start);
   el.addEventListener('pointerup',end);
   el.addEventListener('pointercancel',end);
-  el.addEventListener('pointerleave',end);
+  el.addEventListener('lostpointercapture',end);
   el.addEventListener('contextmenu',function(e){e.preventDefault();});
+}
+/* toque imediato (pointerdown) sem disparar duas vezes: o clique sintético
+   que vem depois é ignorado; clique de teclado (Enter/Espaço) continua valendo */
+function bindTap(el,fn){
+  var activeId=null,suppressUntil=0;
+  el.addEventListener('pointerdown',function(e){
+    if(activeId!==null)return;
+    if(e.pointerType==='mouse'&&e.button!==0)return;
+    e.preventDefault();e.stopPropagation();ensureAudio();
+    activeId=e.pointerId;suppressUntil=Date.now()+700;
+    try{el.setPointerCapture(e.pointerId);}catch(err){}
+    /* se a ação abrir uma tela, o clique que vem logo depois não pode
+       acertar o botão que apareceu embaixo do dedo (ex.: fechar) */
+    var px=e.clientX,py=e.clientY,pt=Date.now();
+    var guard=function(ev){
+      document.removeEventListener('click',guard,true);
+      var t=ev.target&&ev.target.closest?ev.target.closest('button,a'):null;
+      if(t&&t!==el&&Date.now()-pt<650&&
+         Math.hypot(ev.clientX-px,ev.clientY-py)<80){
+        ev.preventDefault();ev.stopPropagation();
+      }
+    };
+    document.addEventListener('click',guard,true);
+    setTimeout(function(){document.removeEventListener('click',guard,true);},700);
+    fn(e);
+  });
+  function end(e){if(e.pointerId===activeId)activeId=null;}
+  el.addEventListener('pointerup',end);
+  el.addEventListener('pointercancel',end);
+  el.addEventListener('click',function(e){
+    if(e.detail===0&&Date.now()>suppressUntil){ensureAudio();fn(e);}
+  });
+  el.addEventListener('contextmenu',function(e){e.preventDefault();});
+}
+function resetInputs(){
+  keys={};btnHeld={jump:false,down:false,break:false,place:false,sneak:false};
+  joy.x=0;joy.y=0;joy.active=false;
+  var knob=$('joyKnob');if(knob)knob.style.transform='translate(-50%,-50%)';
+  var base=$('joyBase');if(base)base.classList.remove('active');
+  var held=document.querySelectorAll('.actBtn.held,.pressed');
+  for(var i=0;i<held.length;i++)held[i].classList.remove('held','pressed');
+  breakTarget=null;breakProgress=0;
+  if(crackMesh)crackMesh.visible=false;
 }
 function toggleFly(){
   if(mode!=='creative'||!playing)return;
@@ -7531,7 +7966,8 @@ function toggleFly(){
   scheduleSave();
 }
 function openPause(){
-  if(!playing||dead)return;
+  if(!playing||dead||paused)return;
+  resetInputs();
   paused=true;saveGame(true);
   $('pauseTitle').textContent=worldName;
   $('pauseInfo').textContent='Modo '+(mode==='creative'?'Criativo':'Sobrevivência')+
@@ -7545,7 +7981,41 @@ function openPause(){
   $('pauseOverlay').classList.remove('hidden');
   if(document.exitPointerLock)document.exitPointerLock();
 }
+function initButtonFeedback(){
+  var onceIds={playBtn:1,continueBtn:1,createWorldBtn:1,mpCreateBtn:1,mpJoinBtn:1,
+    cloudLoginBtn:1,cloudSignupBtn:1,cloudLogoutBtn:1,updateBtn:1,installBtn:1,
+    resumeBtn:1,saveMenuBtn:1,respawnBtn:1,deathMenuBtn:1,confirmYes:1,
+    multiplayerBtn:1,worldsMultiplayerBtn:1};
+  var locks={};
+  document.addEventListener('pointerdown',function(e){
+    var b=e.target&&e.target.closest?e.target.closest('button,a.mcBtn'):null;
+    if(!b||b.disabled)return;
+    b.classList.add('pressed');
+    if(e.pointerType==='touch'&&navigator.vibrate&&
+       (b.classList.contains('mcBtn')||b.classList.contains('hudBtn')||
+        b.classList.contains('tab')))
+      try{navigator.vibrate(6);}catch(err){}
+    var clear=function(){
+      b.classList.remove('pressed');
+      removeEventListener('pointerup',clear,true);
+      removeEventListener('pointercancel',clear,true);
+    };
+    addEventListener('pointerup',clear,true);
+    addEventListener('pointercancel',clear,true);
+  },true);
+  /* botões de navegação/ação única não disparam duas vezes no toque duplo */
+  document.addEventListener('click',function(e){
+    var b=e.target&&e.target.closest?e.target.closest('button,a'):null;
+    if(!b||!onceIds[b.id])return;
+    var now=Date.now();
+    if(locks[b.id]&&now-locks[b.id]<550){
+      e.preventDefault();e.stopPropagation();return;
+    }
+    locks[b.id]=now;
+  },true);
+}
 function initControls(){
+  initButtonFeedback();
   /* joystick */
   var base=$('joyBase'),knob=$('joyKnob'),joyId=null;
   function joyMove(e){
@@ -7557,20 +8027,25 @@ function initControls(){
     knob.style.transform='translate(calc(-50% + '+dx+'px),calc(-50% + '+dy+'px))';
     joy.x=dx/max;joy.y=dy/max;
     if(Math.hypot(joy.x,joy.y)<0.14){joy.x=0;joy.y=0;}
-    /* empurrar o joystick até o fim = correr */
-    player.sprinting=Math.hypot(joy.x,joy.y)>0.92&&joy.y<-0.55;
+    /* empurrar o joystick até o fim = correr (sem apagar o botão CORRER) */
+    joy.sprint=Math.hypot(joy.x,joy.y)>0.92&&joy.y<-0.55;
+    player.sprinting=!!(joy.sprint||sprintToggled);
     $('sprintBtn').classList.toggle('on',player.sprinting);
   }
   base.addEventListener('pointerdown',function(e){
+    if(joyId!==null)return;
     e.preventDefault();ensureAudio();joyId=e.pointerId;joy.active=true;
+    base.classList.add('active');
     try{base.setPointerCapture(e.pointerId);}catch(err){}
     joyMove(e);
   });
   base.addEventListener('pointermove',function(e){if(e.pointerId===joyId)joyMove(e);});
   function joyEnd(e){
     if(e.pointerId!==joyId)return;
-    joyId=null;joy.active=false;joy.x=0;joy.y=0;
-    player.sprinting=false;$('sprintBtn').classList.remove('on');
+    joyId=null;joy.active=false;joy.x=0;joy.y=0;joy.sprint=false;
+    base.classList.remove('active');
+    player.sprinting=!!sprintToggled;
+    $('sprintBtn').classList.toggle('on',player.sprinting);
     knob.style.transform='translate(-50%,-50%)';
   }
   base.addEventListener('pointerup',joyEnd);
@@ -7587,31 +8062,27 @@ function initControls(){
     btnHeld.place=v;
     if(v){doPlace();actionTimer=0.3;}
   });
-  $('sprintBtn').addEventListener('pointerdown',function(e){
-    e.preventDefault();e.stopPropagation();ensureAudio();
-    player.sprinting=!player.sprinting;
+  bindTap($('sprintBtn'),function(){
+    sprintToggled=!sprintToggled;
+    player.sprinting=!!(sprintToggled||joy.sprint);
     $('sprintBtn').classList.toggle('on',player.sprinting);
+    SFX.click();
     toast(player.sprinting?'Correndo!':'Andando normalmente.');
   });
-  $('eatBtn').addEventListener('pointerdown',function(e){
-    e.preventDefault();e.stopPropagation();ensureAudio();
+  bindTap($('eatBtn'),function(){
     var it=ITEMS[selectedId()];
     if(it&&it.potion)drinkPotion();else eatSelected();
   });
-  $('useBtn').addEventListener('pointerdown',function(e){
-    e.preventDefault();e.stopPropagation();ensureAudio();doPlace();
-  });
+  bindTap($('useBtn'),function(){doPlace();});
   $('stationCloseBtn').addEventListener('click',function(){
     SFX.click();closeStation();
   });
   $('mapCloseBtn').addEventListener('click',function(){
     SFX.click();closeStation();
   });
-  $('flyBtn').addEventListener('pointerdown',function(e){
-    e.preventDefault();e.stopPropagation();ensureAudio();toggleFly();
-  });
-  $('invBtn').addEventListener('click',function(){ensureAudio();SFX.click();openInventory();});
-  $('pauseBtn').addEventListener('click',function(){ensureAudio();SFX.click();openPause();});
+  bindTap($('flyBtn'),function(){SFX.click();toggleFly();});
+  bindTap($('invBtn'),function(){SFX.click();openInventory();});
+  bindTap($('pauseBtn'),function(){SFX.click();openPause();});
 
   /* olhar arrastando; toque rápido coloca, segurar quebra (estilo Bedrock) */
   var lookId=null,lastX=0,lastY=0,downAt=0,downX=0,downY=0,lookMoved=0,touchBreaking=false;
@@ -7682,32 +8153,47 @@ function initControls(){
   },90);
 
   addEventListener('keydown',function(e){
-    if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.tagName==='SELECT'))return;
+    if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.tagName==='SELECT')){
+      if(e.code==='Escape')e.target.blur();
+      return;
+    }
     keys[e.code]=true;
-    if(e.code==='Space'&&playing)e.preventDefault();
-    if(!playing)return;
+    if(e.code==='Space'&&playing&&!invOpen&&!paused)e.preventDefault();
+    if(e.repeat)return; /* segurar a tecla não fica ligando/desligando telas */
+    if(e.code==='Escape'||e.code==='KeyP'){
+      if(!$('confirmOverlay').classList.contains('hidden')){
+        $('confirmOverlay').classList.add('hidden');confirmCallback=null;return;
+      }
+      if(!$('settingsOverlay').classList.contains('hidden')){closeSettings();return;}
+      if(playing){
+        if(mpChatOpen)mpCloseChat();
+        else if(invOpen)closeInventory();
+        else if(paused){paused=false;$('pauseOverlay').classList.add('hidden');resetInputs();}
+        else if(!dead)openPause();
+        return;
+      }
+      ['cloudOverlay','howtoOverlay','worldsOverlay','mpOverlay'].forEach(function(id){
+        $(id).classList.add('hidden');
+      });
+      return;
+    }
+    if(!playing||paused||dead)return;
     if(e.code.indexOf('Digit')===0){
       var n=parseInt(e.code.slice(5),10);
       if(n>=1&&n<=9)selectSlot(n-1);
     }
-    if(e.code==='KeyF')toggleFly();
+    if(e.code==='KeyF'&&!invOpen)toggleFly();
     if(e.code==='KeyE'||e.code==='KeyI'){
       if(invOpen)closeInventory();else openInventory();
     }
-    if(e.code==='KeyQ')btnHeld.break=true;
-    if(e.code==='KeyR'){
+    if(e.code==='KeyQ'&&!invOpen)btnHeld.break=true;
+    if(e.code==='KeyR'&&!invOpen){
       var rit=ITEMS[selectedId()];
       if(rit&&rit.potion)drinkPotion();else eatSelected();
     }
     if(e.code==='KeyM'&&countItem(I.MAP)>0&&!invOpen)openMap();
-    if(mpActive&&(e.code==='Enter'||e.code==='KeyT')&&!paused&&!invOpen&&!mpChatOpen){
+    if(mpActive&&(e.code==='Enter'||e.code==='KeyT')&&!invOpen&&!mpChatOpen){
       e.preventDefault();mpOpenChat();return;
-    }
-    if(e.code==='KeyP'||e.code==='Escape'){
-      if(mpChatOpen)mpCloseChat();
-      else if(invOpen)closeInventory();
-      else if(paused){paused=false;$('pauseOverlay').classList.add('hidden');}
-      else openPause();
     }
   });
   addEventListener('keyup',function(e){
@@ -7715,8 +8201,9 @@ function initControls(){
     if(e.code==='KeyQ')btnHeld.break=false;
   });
   document.addEventListener('visibilitychange',function(){
-    if(document.hidden&&playing)saveGame();
+    if(document.hidden){resetInputs();if(playing)saveGame();}
   });
+  addEventListener('blur',function(){resetInputs();});
   addEventListener('beforeunload',function(){if(playing)saveGame();mpLeaveFast();});
 
   /* menus */
@@ -7752,7 +8239,8 @@ function initControls(){
       'Cuidado com a noite!','Diamantes no fundo!','Explore novos biomas!',
       'Sua aventura começa aqui!','Bloco a bloco!','Multiplayer com amigos!',
       'Água que flui de verdade!','Pesque um tesouro!','Redstone ligada!',
-      'Aldeões esperando!','Portal para o inferno!','Escudo levantado!'];
+      'Aldeões esperando!','Portal para o inferno!','Escudo levantado!',
+      'Botões novinhos!','Toque e jogue!'];
     var el=$('splashText'),i=Math.floor(Math.random()*frases.length);
     el.textContent=frases[i];
     setInterval(function(){
@@ -7777,11 +8265,15 @@ function initControls(){
   $('pickSurvival').addEventListener('click',function(){
     createMode='survival';
     $('pickSurvival').classList.add('sel');$('pickCreative').classList.remove('sel');
+    $('pickSurvival').setAttribute('aria-pressed','true');
+    $('pickCreative').setAttribute('aria-pressed','false');
     SFX.click();
   });
   $('pickCreative').addEventListener('click',function(){
     createMode='creative';
     $('pickCreative').classList.add('sel');$('pickSurvival').classList.remove('sel');
+    $('pickCreative').setAttribute('aria-pressed','true');
+    $('pickSurvival').setAttribute('aria-pressed','false');
     SFX.click();
   });
   $('createWorldBtn').addEventListener('click',function(){
@@ -7797,30 +8289,34 @@ function initControls(){
     $(id).addEventListener('keydown',function(e){e.stopPropagation();});
   });
   $('invSearch').addEventListener('input',renderInventory);
-  Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(tab){
+  Array.prototype.forEach.call(document.querySelectorAll('#invOverlay .tab'),function(tab){
     tab.addEventListener('click',function(){
       invTab=tab.getAttribute('data-tab');
-      Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(t){
+      Array.prototype.forEach.call(document.querySelectorAll('#invOverlay .tab'),function(t){
         t.classList.toggle('sel',t===tab);
+        t.setAttribute('aria-pressed',t===tab?'true':'false');
       });
       SFX.click();renderInventory();
     });
   });
   $('invCloseBtn').addEventListener('click',function(){SFX.click();closeInventory();});
   $('resumeBtn').addEventListener('click',function(){
+    ensureAudio();SFX.click();resetInputs();
     requestLandscapeMode();paused=false;$('pauseOverlay').classList.add('hidden');
   });
   $('pauseSettingsBtn').addEventListener('click',function(){SFX.click();openSettings('pause');});
-  $('saveMenuBtn').addEventListener('click',toMenu);
+  $('saveMenuBtn').addEventListener('click',function(){ensureAudio();SFX.click();toMenu();});
   $('settingsBackBtn').addEventListener('click',function(){SFX.click();closeSettings();});
-  $('respawnBtn').addEventListener('click',function(){requestLandscapeMode();respawn();});
-  $('deathMenuBtn').addEventListener('click',toMenu);
+  $('respawnBtn').addEventListener('click',function(){ensureAudio();SFX.click();requestLandscapeMode();respawn();});
+  $('deathMenuBtn').addEventListener('click',function(){ensureAudio();SFX.click();toMenu();});
   $('confirmYes').addEventListener('click',function(){
+    SFX.click();
     $('confirmOverlay').classList.add('hidden');
     if(confirmCallback)confirmCallback();
     confirmCallback=null;
   });
   $('confirmNo').addEventListener('click',function(){
+    SFX.click();
     $('confirmOverlay').classList.add('hidden');confirmCallback=null;
   });
 
@@ -7912,6 +8408,8 @@ function mpOthersCount(){
 function mpSetTab(tab){
   $('mpTabCreate').classList.toggle('sel',tab==='create');
   $('mpTabJoin').classList.toggle('sel',tab==='join');
+  $('mpTabCreate').setAttribute('aria-selected',tab==='create'?'true':'false');
+  $('mpTabJoin').setAttribute('aria-selected',tab==='join'?'true':'false');
   $('mpCreatePane').classList.toggle('hidden',tab!=='create');
   $('mpJoinPane').classList.toggle('hidden',tab!=='join');
 }
@@ -8077,11 +8575,13 @@ function mpLeave(){
   Object.keys(mpRemotes).forEach(mpRemoveRemote);
   mpRemotes={};mpPlayers={};mpKnownIds={};mpRoom=null;mpCode='';
   mpIsHost=false;mpInitialSyncDone=false;mpPendingEdits=[];mpLastSent=null;
+  mpSuppressSave=false;
   mpCloseChat();
   $('chatFeed').innerHTML='';
   $('chatHistory').innerHTML='';
   mpEditsAnnounced=false;
   mpUnread=0;
+  $('chatBadge').classList.add('hidden');
   mpRenderRoomUI();
   mpSetBusy(false);
 }
@@ -8701,7 +9201,7 @@ function mpOpenChat(){
   mpChatOpen=true;
   $('chatPanel').classList.remove('hidden');
   mpUnread=0;$('chatBadge').classList.add('hidden');
-  keys={};btnHeld={jump:false,down:false,break:false,place:false,sneak:false};
+  resetInputs();
   if(document.exitPointerLock)document.exitPointerLock();
   var history=$('chatHistory');
   history.scrollTop=history.scrollHeight;
@@ -8719,7 +9219,7 @@ function mpSendChat(){
   var text=input.value.replace(/\s+/g,' ').trim().slice(0,140);
   if(!text||!mpActive)return;
   var now=Date.now();
-  if(now-mpLastChatAt<600)return;
+  if(now-mpLastChatAt<600){toast('Calma! Espere um instante para mandar outra mensagem.');return;}
   mpLastChatAt=now;
   input.value='';
   mpAppendChat(mpSelfName,text,'self');
@@ -8788,11 +9288,15 @@ function initMultiplayerUI(){
   $('mpPickSurvival').addEventListener('click',function(){
     mpCreateMode='survival';
     $('mpPickSurvival').classList.add('sel');$('mpPickCreative').classList.remove('sel');
+    $('mpPickSurvival').setAttribute('aria-pressed','true');
+    $('mpPickCreative').setAttribute('aria-pressed','false');
     SFX.click();
   });
   $('mpPickCreative').addEventListener('click',function(){
     mpCreateMode='creative';
     $('mpPickCreative').classList.add('sel');$('mpPickSurvival').classList.remove('sel');
+    $('mpPickCreative').setAttribute('aria-pressed','true');
+    $('mpPickSurvival').setAttribute('aria-pressed','false');
     SFX.click();
   });
   $('mpCreateBtn').addEventListener('click',function(){ensureAudio();SFX.click();mpCreateRoom();});
@@ -8810,10 +9314,10 @@ function initMultiplayerUI(){
       }
     });
   });
-  $('roomPlate').addEventListener('click',function(){ensureAudio();mpCopyCode();});
+  bindTap($('roomPlate'),function(){SFX.click();mpCopyCode();});
   $('pauseCopyCodeBtn').addEventListener('click',function(){ensureAudio();SFX.click();mpCopyCode();});
-  $('chatBtn').addEventListener('click',function(){
-    ensureAudio();SFX.click();
+  bindTap($('chatBtn'),function(){
+    SFX.click();
     if(mpChatOpen)mpCloseChat();else mpOpenChat();
   });
   $('chatCloseBtn').addEventListener('click',function(){SFX.click();mpCloseChat();});
@@ -8832,7 +9336,7 @@ function initMultiplayerUI(){
 
 
 /* ================= Loop principal ================= */
-var lastTime=performance.now();
+var lastTime=performance.now(),loopErrorShown=false;
 function loop(now){
   requestAnimationFrame(loop);
   try{
@@ -8904,7 +9408,9 @@ function loop(now){
     updateSky(dt);
     updateParticles(dt);
     renderer.render(scene,camera);
+    if(loopErrorShown){loopErrorShown=false;errBox.style.display='none';}
   }catch(err){
+    loopErrorShown=true;
     errBox.style.display='block';
     errBox.textContent='Ops, algo deu errado: '+err.message;
   }
