@@ -128,7 +128,7 @@
   .overlay{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;
     padding:14px;padding-bottom:calc(max(var(--sa-bottom),var(--bottom-padding,0px)) + 14px);
     background:linear-gradient(180deg,rgba(10,26,40,.18),rgba(6,16,10,.55))}
-  .panel{width:min(560px,calc(var(--stage-w,100vw)*.96));max-height:calc(var(--stage-h,100dvh)*.94);overflow-y:auto;text-align:center;
+  .panel{width:min(560px,calc(var(--stage-w,100vw)*.96));max-height:calc(var(--stage-h,100dvh)*.94);overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;text-align:center;
     background:rgba(14,26,18,.82);border:3px solid rgba(255,255,255,.35);border-radius:20px;
     padding:22px 20px 18px;box-shadow:0 24px 60px rgba(0,0,0,.55);backdrop-filter:blur(6px)}
   h1.logo{margin:0;font-size:clamp(34px,calc(var(--stage-w,100vw)*.09),54px);font-weight:900;letter-spacing:.01em;line-height:1.02;
@@ -317,6 +317,34 @@
   html.landscape-ui.landscape-narrow .modeCard .mDesc{font-size:11px}
   html.landscape-ui.landscape-narrow .howto{font-size:11px}
   html.landscape-ui.landscape-narrow .cloudHead .cTitle{font-size:13.5px}
+  /* paisagem baixa com a conta ativa: três colunas (modos | nuvem | ajuda)
+     para o formulário não empurrar Criativo/Sobrevivência/APK para fora
+     do painel em telas como 844x390 e 740x360 */
+  html.landscape-ui.landscape-short .overlay{padding:6px;
+    padding-left:calc(var(--sa-left) + 6px);
+    padding-right:calc(var(--sa-right) + 6px);
+    padding-bottom:calc(max(var(--sa-bottom),var(--bottom-padding,0px)) + 6px)}
+  html.landscape-ui.landscape-short #menuOverlay .panel{width:min(980px,calc(var(--stage-w,100vw)*.98));
+    max-height:calc(var(--stage-h,100dvh)*.98);padding:10px 12px;column-gap:12px;row-gap:4px;
+    grid-template-columns:minmax(0,1.08fr) minmax(0,.84fr) minmax(0,.72fr);
+    grid-template-areas:"logo cloud howto" "tag cloud howto" "ver cloud howto"
+      "upd cloud howto" "cont cloud howto" "modes cloud howto"
+      "btns cloud howto" "del cloud howto"}
+  html.landscape-ui.landscape-short #menuOverlay #cloudCard{align-self:start}
+  html.landscape-ui.landscape-short #menuOverlay .howto{align-self:stretch;overflow-y:auto;
+    touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  /* no celular deitado, as instruções de computador só ocupam espaço */
+  html.landscape-ui.landscape-short #menuOverlay .howto div:nth-of-type(2){display:none}
+  html.landscape-ui.landscape-short .cloudHead .cTitle{font-size:13.5px}
+  html.landscape-ui.landscape-short .cloudPill{font-size:11px;padding:2px 7px}
+  html.landscape-ui.landscape-short .cloudMsg{font-size:11.5px;line-height:1.4}
+  html.landscape-ui.landscape-short .cloudForm{gap:6px;margin-top:8px}
+  html.landscape-ui.landscape-short .cloudForm input{padding:9px 10px;font-size:13.5px}
+  html.landscape-ui.landscape-short .cloudBtns{gap:6px}
+  html.landscape-ui.landscape-short .cloudBtns button{flex:1 1 88px;padding:9px 6px;font-size:13px}
+  html.landscape-ui.landscape-short .modeCard{min-height:86px}
+  html.landscape-ui.landscape-short.landscape-narrow #menuOverlay .panel{column-gap:8px;padding:9px 10px;
+    grid-template-columns:minmax(0,1.05fr) minmax(0,.86fr) minmax(0,.68fr)}
 </style>
 </head>
 <body>
@@ -361,7 +389,7 @@
   <div class="panel">
     <h1 class="logo">Craft<span class="accent">World</span></h1>
     <p class="tagline">Construa, explore e sobreviva à noite — direto no navegador do celular ou do computador.</p>
-    <div class="versionWrap"><span class="versionTag" id="versionTag">Versão 1.0.3</span></div>
+    <div class="versionWrap"><span class="versionTag" id="versionTag">Versão 1.0.4</span></div>
     <div class="updateBanner hidden" id="updateBanner" role="status">
       <div class="uTitle">🎉 Nova versão disponível!</div>
       <div class="uText" id="updateText">Atualize para jogar com as novidades. Seu mundo salvo não será apagado.</div>
@@ -383,9 +411,9 @@
     <div class="cloudCard" id="cloudCard">
       <div class="cloudHead">
         <span class="cTitle">☁ Conta e salvamento na nuvem</span>
-        <span class="cloudPill" id="cloudPill">Offline</span>
+        <span class="cloudPill ok" id="cloudPill">Nuvem ativa ✓</span>
       </div>
-      <p class="cloudMsg" id="cloudMsg">Nuvem ainda não configurada. Sem problema: seu mundo é salvo automaticamente neste aparelho e o jogo funciona 100% offline.</p>
+      <p class="cloudMsg" id="cloudMsg">Nuvem ativa ✓ Entre ou crie sua conta para salvar o mundo e continuar em outro aparelho. Sem conta, o salvamento neste aparelho continua funcionando.</p>
       <div class="cloudForm hidden" id="cloudForm">
         <input type="email" id="cloudEmail" placeholder="Seu e-mail" autocomplete="email" inputmode="email">
         <input type="password" id="cloudPassword" placeholder="Sua senha (mínimo 6 caracteres)" autocomplete="current-password">
@@ -455,21 +483,20 @@
    CONFIGURAÇÃO DO CRAFTWORLD — é aqui que o Muse mexe nas atualizações
    =====================================================================
    VERSÃO DO JOGO: a cada atualização publicada, troque o número abaixo
-   (ex.: "1.0.3", "1.1.0") E o mesmo número em version.json e no nome do
+   (ex.: "1.0.4", "1.1.0") E o mesmo número em version.json e no nome do
    cache dentro de sw.js. É isso que faz o aviso "Nova versão disponível"
    aparecer para quem já joga.
 
-   NUVEM (Supabase): cole abaixo a Project URL e a Publishable key
-   (ou anon key) do seu projeto Supabase para ligar login + salvamento
-   na nuvem. Enquanto estiver vazio, o jogo roda 100% offline com
-   salvamento neste aparelho.
+   NUVEM (Supabase): login + salvamento na nuvem ativos com a Project URL
+   e a chave publicável do projeto CraftWorld. O salvamento neste aparelho
+   continua como reserva offline.
    ⚠️ NUNCA cole aqui a chave service_role: ela ignora todas as
    proteções do banco. Só a chave publicável/anon pode ficar no jogo.
    ===================================================================== */
-var GAME_VERSION = "1.0.3";
+var GAME_VERSION = "1.0.4";
 window.CRAFTWORLD_CONFIG = {
-  supabaseUrl: "",
-  supabasePublishableKey: ""
+  supabaseUrl: "https://qzpimeqhmisaopjglusq.supabase.co",
+  supabasePublishableKey: "sb_publishable_9n7Ic26lavOXceackZaZbw_69daEX77"
 };
 </script>
 <script>
@@ -1262,16 +1289,16 @@ function cloudConfig(){
 function setCloudStatus(state,msg){
   cloudState=state;
   var pill=$('cloudPill'),labels={
-    unconfigured:'Nuvem ainda não configurada',offline:'Offline',
-    saving:'Salvando…',saved:'Salvo na nuvem ✓',error:'Offline — tentaremos de novo'
+    unconfigured:'Nuvem ainda não configurada',ready:'Nuvem ativa ✓',offline:'Offline',
+    busy:'Conectando…',saving:'Salvando…',saved:'Salvo na nuvem ✓',error:'Offline — tentaremos de novo'
   };
   pill.textContent=labels[state]||'Offline';
-  pill.className='cloudPill'+(state==='saved'?' ok':(state==='saving'?' busy':''));
+  pill.className='cloudPill'+((state==='saved'||state==='ready')?' ok':((state==='saving'||state==='busy')?' busy':''));
   if(msg)$('cloudMsg').textContent=msg;
   var hud=$('cloudHud');
   if(cloudUser){
     hud.classList.remove('hidden');
-    hud.textContent=state==='saved'?'☁✓':(state==='saving'?'☁…':'☁✕');
+    hud.textContent=(state==='saved'||state==='ready')?'☁✓':((state==='saving'||state==='busy')?'☁…':'☁✕');
     hud.title=labels[state]||'';
   }else hud.classList.add('hidden');
   var pc=$('pauseCloud');
@@ -1324,7 +1351,7 @@ function doCloudSave(){
 }
 function loadCloudWorld(){
   if(!supabaseClient||!cloudUser)return;
-  setCloudStatus('saving','Procurando seu mundo na nuvem…');
+  setCloudStatus('busy','Procurando seu mundo na nuvem…');
   supabaseClient.from('worlds')
     .select('name,mode,data,updated_at')
     .eq('user_id',cloudUser.id).eq('name','Meu mundo')
@@ -1377,7 +1404,7 @@ function onCloudUser(user){
     }else if(!wasLogged)setCloudStatus(cloudState);
   }else{
     cloudLoadedFor=null;
-    setCloudStatus('offline','Entre com sua conta para salvar o mundo na nuvem e continuar em outro aparelho. Sem conta, o salvamento neste aparelho continua funcionando.');
+    setCloudStatus('ready','Nuvem ativa ✓ Entre ou crie sua conta para salvar o mundo e continuar em outro aparelho. Sem conta, o salvamento neste aparelho continua funcionando.');
   }
 }
 function setCloudBusy(busy){
@@ -1390,10 +1417,10 @@ function cloudCredentials(){
   var email=$('cloudEmail').value.trim();
   var password=$('cloudPassword').value;
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-    setCloudStatus('offline','Digite um e-mail válido para entrar ou criar sua conta.');return null;
+    setCloudStatus('ready','Digite um e-mail válido para entrar ou criar sua conta.');return null;
   }
   if(password.length<6){
-    setCloudStatus('offline','A senha precisa ter pelo menos 6 caracteres.');return null;
+    setCloudStatus('ready','A senha precisa ter pelo menos 6 caracteres.');return null;
   }
   return {email:email,password:password};
 }
@@ -1405,7 +1432,7 @@ function initCloud(){
     return;
   }
   cloudConfigured=true;refreshCloudUI();
-  setCloudStatus('offline','Conectando com a nuvem…');
+  setCloudStatus('busy','Nuvem ativa ✓ Conectando com a sua conta…');
   var s=document.createElement('script');
   /* biblioteca oficial, versão fixa com hash de integridade */
   s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js';
@@ -1569,24 +1596,24 @@ function initPackage(){
   });
   $('cloudLoginBtn').addEventListener('click',function(){
     var cred=cloudCredentials();if(!cred||cloudBusy||!supabaseClient)return;
-    setCloudBusy(true);setCloudStatus('saving','Entrando na sua conta…');
+    setCloudBusy(true);setCloudStatus('busy','Entrando na sua conta…');
     supabaseClient.auth.signInWithPassword(cred).then(function(res){
       setCloudBusy(false);
-      if(res.error){setCloudStatus('offline',friendlyAuthError(res.error));return;}
+      if(res.error){setCloudStatus('ready',friendlyAuthError(res.error));return;}
       $('cloudPassword').value='';
       onCloudUser(res.data.user);
-    }).catch(function(err){setCloudBusy(false);setCloudStatus('offline',friendlyAuthError(err));});
+    }).catch(function(err){setCloudBusy(false);setCloudStatus('ready',friendlyAuthError(err));});
   });
   $('cloudSignupBtn').addEventListener('click',function(){
     var cred=cloudCredentials();if(!cred||cloudBusy||!supabaseClient)return;
-    setCloudBusy(true);setCloudStatus('saving','Criando sua conta…');
+    setCloudBusy(true);setCloudStatus('busy','Criando sua conta…');
     supabaseClient.auth.signUp(cred).then(function(res){
       setCloudBusy(false);
-      if(res.error){setCloudStatus('offline',friendlyAuthError(res.error));return;}
+      if(res.error){setCloudStatus('ready',friendlyAuthError(res.error));return;}
       $('cloudPassword').value='';
       if(res.data.session){onCloudUser(res.data.session.user);}
-      else setCloudStatus('offline','Conta criada ✓ Enviamos um link de confirmação para seu e-mail. Confirme e depois toque em Entrar.');
-    }).catch(function(err){setCloudBusy(false);setCloudStatus('offline',friendlyAuthError(err));});
+      else setCloudStatus('ready','Conta criada ✓ Toque em Entrar com o mesmo e-mail e senha para abrir sua conta.');
+    }).catch(function(err){setCloudBusy(false);setCloudStatus('ready',friendlyAuthError(err));});
   });
   $('cloudLogoutBtn').addEventListener('click',function(){
     if(cloudBusy||!supabaseClient)return;
